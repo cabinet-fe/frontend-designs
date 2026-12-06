@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "taste-design": {
+      "commit": "15545974e710467808243266def9f8e6184a3678",
+      "computedHash": "d101901322826f194c39909ebd8e6e1826ef454f0cbcd434578f03f32c71e5dd",
+      "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
