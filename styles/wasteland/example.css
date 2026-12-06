@@ -1,0 +1,830 @@
+/*
+ * 废土末日 · 成品示例
+ * 只写这个页面专属的版式与插画；按钮、标签、卡片、菜单等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='wasteland'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ * 插画（example.tsx 里的内联 SVG）按 DESIGN.md 第 8 节用写死的色板值，是唯一的例外。
+ */
+[data-style='wasteland'] {
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+  --cut: 14px;
+  /* 警示条纹：黄黑斜纹，整页共用的一个纹理 */
+  --hazard: repeating-linear-gradient(45deg, var(--color-hazard) 0 10px, var(--color-bg) 10px 20px);
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1240px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  /* 铁板切角：切掉左上与右下两个对角，像被砸过的军械箱 */
+  & .crate {
+    clip-path: polygon(
+      var(--cut) 0,
+      100% 0,
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      0 100%,
+      0 var(--cut)
+    );
+  }
+
+  /* 硬阴影画在包壳上：clip-path 会裁掉 box-shadow，drop-shadow 跟着切角走 */
+  & .crate-wrap {
+    filter: drop-shadow(var(--shadow-card));
+  }
+
+  & .crate svg {
+    max-width: 100%;
+  }
+
+  /* 眉标：等宽大写 + 一小段警示条纹 */
+  & .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  & .eyebrow-flag {
+    flex: none;
+    width: 44px;
+    height: 10px;
+    background: var(--hazard);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  /* 区块头 */
+  & .section-head {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+    margin-bottom: var(--space-xl);
+  }
+
+  & .section-note {
+    max-width: 60ch;
+    color: var(--color-text-muted);
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 64px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  & .brand-mark {
+    width: 22px;
+    height: 22px;
+  }
+
+  & .brand-cn {
+    font: var(--type-h2-weight) 20px / 1 var(--type-display-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  /* 纯拉丁模板字显式 400，Black Ops One 没有粗体，交给浏览器仿粗会把镂空糊死 */
+  & .brand-en {
+    font: 400 14px / 1 var(--font-display);
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-md);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking, 0);
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+  }
+
+  & .menu-link:hover {
+    color: var(--color-primary);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* 文字按钮不带硬阴影，透明的底垫不住阴影 */
+  & .ui-btn.is-ghost {
+    box-shadow: none;
+  }
+
+  & .ui-btn.is-ghost:hover {
+    box-shadow: none;
+  }
+
+  /* Hero：一块立在废墟上的广告铁牌 */
+  & .hero {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    align-content: center;
+    min-height: calc(100dvh - 64px);
+    padding-block: var(--space-2xl) var(--section);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+  }
+
+  & .hero-copy > * {
+    animation: wasteland-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次入场 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  & .hero-copy > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+
+  & .hero h1 {
+    font: var(--type-h1-weight) clamp(2.125rem, 5vw, 3.25rem) / 1.15 var(--type-h1-font);
+    letter-spacing: var(--type-h1-tracking, 0);
+  }
+
+  & .hero .lede {
+    max-width: 34em;
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  & .hero-spec {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking, 0);
+  }
+
+  & .hero-spec::before {
+    content: '>> ';
+    color: var(--color-primary);
+  }
+
+  /* 插画板：切角铁板包着大幅 SVG */
+  & .hero-art {
+    position: relative;
+    aspect-ratio: 720 / 620;
+    min-width: 0;
+  }
+
+  & .hero-plate {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .mask-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 装备库：12 栏网格上的错落卡片，7 + 5 + 通栏 */
+  & .gear {
+    padding-block: var(--section);
+    scroll-margin-top: 80px;
+  }
+
+  & .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-lg);
+  }
+
+  & .gear-grid > * {
+    min-width: 0;
+  }
+
+  & .gear-a {
+    grid-column: span 7;
+  }
+
+  & .gear-b {
+    grid-column: span 5;
+  }
+
+  & .gear-c {
+    grid-column: span 12;
+  }
+
+  & .gear-card {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    height: 100%;
+    padding: var(--space-xl);
+  }
+
+  /* 卡片悬停抬起由底座（ui-card-hover）负责，包壳的硬阴影跟着走 */
+
+  & .gear-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  & .gear-glyph {
+    width: 44px;
+    height: 44px;
+    color: var(--color-on-primary-soft);
+  }
+
+  & .gear-code {
+    /* 编号是一个整体：窄了整个换到标题下一行，不许从连字符处断开 */
+    white-space: nowrap;
+    font: 400 22px / 1 var(--font-display);
+    letter-spacing: 0.08em;
+    color: var(--color-border-hazard);
+  }
+
+  & .gear-note {
+    color: var(--color-text-muted);
+  }
+
+  & .gear-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .gear-dur {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  & .gear-dur-label {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  & .gear-num {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  }
+
+  & .gear-buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-xs);
+  }
+
+  & .gear-price {
+    font: 500 22px / 1 var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 通栏的面具卡：铁牌 + 内容横排 */
+  & .gear-wide {
+    grid-template-columns: 112px 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  & .gear-glyph-box {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    background: var(--color-accent-soft);
+    border: var(--border-width) solid var(--color-olive);
+  }
+
+  & .gear-glyph-box .gear-glyph {
+    width: 52px;
+    height: 52px;
+    color: var(--color-on-accent-soft);
+  }
+
+  & .gear-wide-body {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  & .gear-wide .gear-top {
+    justify-content: flex-start;
+  }
+
+  & .gear-wide .gear-buy {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  & .gear-wide .gear-dur {
+    flex: 1 1 240px;
+  }
+
+  /* 幸存者终端 */
+  & .terminal {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 80px;
+  }
+
+  & .term-wrap {
+    max-width: 880px;
+  }
+
+  & .term-card {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+  }
+
+  & .term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  & .term-title {
+    color: var(--color-text);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  /* 警示灯：慢闪的红点 */
+  & .term-lamp {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-danger);
+    animation: wasteland-lamp 2.8s ease-in-out infinite;
+  }
+
+  & .term-tabs button {
+    min-height: 44px;
+  }
+
+  /* 屏幕：凹进去一块焦土黑，扫描线在缓爬 */
+  & .term-screen {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .term-scan {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-on-accent-soft) 8%, transparent) 50%,
+      transparent 100%
+    );
+    transform: translateY(-100%);
+    animation: wasteland-scan 7s linear infinite;
+  }
+
+  & .term-panel {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-lg);
+    align-content: start;
+  }
+
+  & .term-readout {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  & .term-readout-num {
+    font: var(--type-readout-weight) var(--type-readout-size) / var(--type-readout-line) var(--type-readout-font);
+    letter-spacing: var(--type-readout-tracking, 0);
+    color: var(--color-on-primary-soft);
+  }
+
+  & .term-readout-label {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking, 0);
+  }
+
+  & .term-supply {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  & .term-row {
+    display: grid;
+    grid-template-columns: 4.5em 1fr 4em;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  & .term-row > span:first-child {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  }
+
+  & .term-num {
+    color: var(--color-text);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    text-align: right;
+  }
+
+  & .term-checks {
+    gap: var(--space-md);
+  }
+
+  & .term-empty {
+    justify-items: start;
+    text-align: left;
+  }
+
+  & .term-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  & .term-foot .ui-toast {
+    max-width: 100%;
+  }
+
+  /* 规格对比：左边一段话，右边一张军规表格 */
+  & .specs {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 80px;
+  }
+
+  & .specs-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  & .specs-grid > * {
+    min-width: 0;
+  }
+
+  & .specs-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .specs-copy p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .specs-flag {
+    width: 96px;
+    height: 10px;
+    margin-top: var(--space-sm);
+    background: var(--hazard);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .specs-card {
+    padding: var(--space-lg);
+  }
+
+  /* 窄屏不把四列硬挤变形：表格保持自然宽度，在容器里横向滚动 */
+  & .table-scroll {
+    overflow-x: auto;
+  }
+
+  & .table-scroll .ui-table {
+    min-width: 480px;
+  }
+
+  & .specs-footnote {
+    margin-top: var(--space-md);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-font);
+  }
+
+  /* 证言：一张用胶带贴上来的便签 */
+  & .voice {
+    padding-block: 0 var(--section);
+  }
+
+  & .voice-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    max-width: 760px;
+    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .voice-card::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    right: 32px;
+    width: 120px;
+    height: 28px;
+    background: color-mix(in srgb, var(--color-text) 14%, transparent);
+    transform: rotate(4deg);
+  }
+
+  & .voice-flag {
+    width: 44px;
+    height: 10px;
+    background: var(--hazard);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .voice-card blockquote {
+    font: 500 20px / 32px var(--font-body);
+  }
+
+  & .voice-card figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 补货预约：军绿深底上的一块警示面板 */
+  & .restock {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 80px;
+  }
+
+  & .restock-card {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: var(--color-accent-soft);
+    border: var(--border-width) solid var(--color-olive);
+  }
+
+  & .restock-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .restock-copy .eyebrow {
+    color: var(--color-on-accent-soft);
+  }
+
+  & .restock-copy h2 {
+    color: var(--color-on-accent-soft);
+  }
+
+  & .restock-copy p:not(.eyebrow) {
+    color: var(--color-on-accent-soft);
+  }
+
+  & .restock-form {
+    display: grid;
+    gap: var(--space-md);
+    align-content: center;
+  }
+
+  & .restock-form .ui-btn {
+    width: 100%;
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .footer-brand {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .footer-brand p {
+    color: var(--color-text-muted);
+  }
+
+  & .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking, 0);
+  }
+
+  & .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .footer-links a:hover {
+    color: var(--color-text);
+  }
+
+  & .colophon {
+    padding-bottom: var(--space-2xl);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      min-height: 0;
+      padding-block: var(--space-xl) var(--section);
+    }
+
+    & .hero-art {
+      max-width: 540px;
+      justify-self: center;
+      width: 100%;
+    }
+
+    & .gear-a,
+    & .gear-b,
+    & .gear-c {
+      grid-column: span 12;
+    }
+
+    & .specs-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    & .restock-card {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3rem, 10vw, 4rem);
+      --cut: 10px;
+    }
+
+    & .hero .ui-btn,
+    & .restock .ui-btn {
+      width: 100%;
+    }
+
+    & .gear-card {
+      padding: var(--space-lg);
+    }
+
+    & .gear-wide {
+      grid-template-columns: 72px 1fr;
+      gap: var(--space-md);
+    }
+
+    /* 通栏卡的购买行窄屏分两行：耐久一行，价格 + 按钮一行 */
+    & .gear-wide .gear-dur {
+      flex: 1 1 100%;
+    }
+
+    & .gear-wide .gear-buy .ui-btn {
+      margin-left: auto;
+    }
+
+    & .term-card {
+      padding: var(--space-lg);
+    }
+
+    & .term-screen {
+      padding: var(--space-md);
+      min-height: 340px;
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@keyframes wasteland-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes wasteland-lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* 扫描线整条滑过屏幕，只动 transform */
+@keyframes wasteland-scan {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}

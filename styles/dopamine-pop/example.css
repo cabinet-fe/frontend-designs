@@ -1,0 +1,824 @@
+/*
+ * 热烈多巴胺 · 成品示例（快乐补给站）
+ * 只写这个页面专属的版式与插画；按钮、标签、卡片、清单、菜单等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='dopamine-pop'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量，SVG 里的色值见 DESIGN.md 的插画色板。
+ */
+[data-style='dopamine-pop'] {
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --section: var(--space-section);
+
+  & .eyebrow {
+    color: var(--color-primary);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  & :is(#hot, #how, #say, #mail) {
+    scroll-margin-top: 96px;
+  }
+
+  /* 按钮：贴纸手感——悬停放大带一点歪，按下按平 */
+  & .ui-btn:hover {
+    transform: scale(1.05) rotate(-2deg);
+  }
+
+  & .ui-btn:active {
+    transform: var(--control-press);
+  }
+
+  /* 字标：快乐体 + 菠萝黄笑脸 */
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text);
+    font: var(--type-h3-weight) 22px / 1 var(--type-display-font);
+  }
+
+  & .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* 导航：吸顶的白色胖药丸 */
+  & .nav-wrap {
+    position: sticky;
+    top: var(--space-sm);
+    z-index: 10;
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    height: 72px;
+    padding-inline: var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .nav-links a {
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline wavy var(--color-lime);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    display: block;
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：左边大嗓门标题，右边贴纸拼贴画板 */
+  & .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--space-2xl) var(--space-lg);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+  }
+
+  & .hero-copy > * {
+    animation: dopamine-pop-pop-in var(--motion-slow) var(--motion-ease) backwards;
+  }
+
+  /* 依次弹入 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  & .hero-copy > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+
+  & .hero h1 {
+    font-size: clamp(2.75rem, 6.5vw, 4.25rem);
+    line-height: 1.12;
+  }
+
+  /* 第二行换色，加一条青柠波浪线 */
+  & .hero-line2 {
+    color: var(--color-primary);
+    text-decoration: underline wavy var(--color-lime);
+    text-decoration-thickness: 5px;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.14em;
+  }
+
+  /* 日期贴纸：各自歪一点 */
+  & .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .hero-chips .ui-chip:nth-child(odd) {
+    transform: rotate(-2deg);
+  }
+
+  & .hero-chips .ui-chip:nth-child(even) {
+    transform: rotate(1.5deg);
+  }
+
+  /* 拼贴画板：柠檬糖底 + 波点，装贴纸 SVG */
+  & .hero-art {
+    position: relative;
+    aspect-ratio: 720 / 560;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-sticker);
+    border-radius: var(--radius-xl);
+    background: var(--color-accent-soft);
+    box-shadow: var(--shadow-card);
+    animation:
+      dopamine-pop-pop-in var(--motion-slow) var(--motion-ease) 120ms backwards,
+      dopamine-pop-lean 8s ease-in-out 1.4s infinite;
+  }
+
+  & .hero-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      color-mix(in srgb, var(--color-tangerine) var(--effect-dot), transparent) 3px,
+      transparent 3.5px
+    );
+    background-size: 30px 30px;
+  }
+
+  & .collage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 画板里的常驻微循环：太阳光芒慢转、气球浮动、票根摇摆 */
+  & .sun-rays {
+    animation: dopamine-pop-spin 26s linear infinite;
+  }
+
+  & .balloon {
+    animation: dopamine-pop-float 5.5s ease-in-out infinite;
+  }
+
+  & .balloon-2 {
+    animation-delay: 900ms;
+  }
+
+  & .balloon-3 {
+    animation-delay: 1800ms;
+  }
+
+  & .ticket-sticker {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dopamine-pop-sway 6s ease-in-out infinite;
+  }
+
+  /* 跑马灯带：梅子夜底，整体歪一点，慢慢爬 */
+  & .ticker {
+    overflow: hidden;
+    padding-block: var(--space-lg);
+  }
+
+  & .ticker-band {
+    display: flex;
+    width: 104%;
+    margin-inline: -2%;
+    overflow: hidden;
+    padding-block: var(--space-sm);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    transform: rotate(-1.2deg);
+  }
+
+  & .ticker-track {
+    display: flex;
+    flex: none;
+    gap: var(--space-2xl);
+    padding-inline-end: var(--space-2xl);
+    animation: dopamine-pop-marquee 26s linear infinite;
+  }
+
+  & .ticker-item {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-sm);
+    font: 700 16px / 1 var(--type-label-font);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  & .ticker-smile {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* 区块标题 */
+  & .section-head {
+    display: grid;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  & .section-head h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  & .hot {
+    padding-block: var(--section);
+  }
+
+  /* 票根卡：大小、颜色、角度都不一样 */
+  & .tickets {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.9fr;
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  & .tickets > * {
+    min-width: 0;
+  }
+
+  & .ticket {
+    overflow: hidden;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--motion-base) var(--motion-ease);
+  }
+
+  & .ticket:nth-child(1) {
+    transform: rotate(-1.6deg);
+  }
+
+  & .ticket:nth-child(2) {
+    margin-top: var(--space-xl);
+    transform: rotate(1.2deg);
+  }
+
+  & .ticket:nth-child(3) {
+    margin-top: var(--space-2xl);
+    transform: rotate(-0.8deg);
+  }
+
+  /* 悬停：贴纸翻起来 */
+  & .ticket:hover {
+    transform: scale(1.04) rotate(-2deg);
+  }
+
+  & .ticket-sky {
+    --ticket: var(--color-sky);
+    --on-ticket: var(--color-on-sky);
+  }
+
+  & .ticket-sun {
+    --ticket: var(--color-sun);
+    --on-ticket: var(--color-on-sun);
+  }
+
+  & .ticket-tangerine {
+    --ticket: var(--color-tangerine);
+    --on-ticket: var(--color-on-tangerine);
+  }
+
+  & .ticket-head {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-lg);
+    background: var(--ticket);
+    color: var(--on-ticket);
+  }
+
+  & .ticket-day {
+    justify-self: start;
+    padding: 4px 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-radius: var(--radius-control);
+    font: 700 12px / 1.4 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .ticket-name {
+    color: var(--on-ticket);
+    font: var(--type-h2-weight) var(--type-h2-size) / 1.2 var(--type-h2-font);
+  }
+
+  /* 票根接缝：虚线 + 两侧半圆缺口（外半被卡片裁掉） */
+  & .ticket-body {
+    position: relative;
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-top: 2px dashed var(--color-bg);
+  }
+
+  & .ticket-body::before,
+  & .ticket-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    background: var(--color-bg);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+
+  & .ticket-body::before {
+    left: -13px;
+  }
+
+  & .ticket-body::after {
+    right: -13px;
+  }
+
+  & .ticket-meta {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-font);
+    overflow-wrap: anywhere;
+  }
+
+  & .ticket-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .ticket-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  & .ticket-price {
+    color: var(--color-primary);
+    font: var(--type-h2-weight) var(--type-h2-size) / 1 var(--type-h2-font);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 怎么玩：左边三步，右边快乐清单 */
+  & .how {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--section);
+    border-top: 2px dashed var(--color-border);
+  }
+
+  & .how > * {
+    min-width: 0;
+  }
+
+  & .how-copy {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  & .steps {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-sm);
+  }
+
+  & .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md);
+    align-items: start;
+  }
+
+  & .step-num {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    background: var(--num);
+    color: var(--on-num);
+    border: var(--border-width) solid var(--color-sticker);
+    border-radius: 50%;
+    font: var(--type-h2-weight) 24px / 1 var(--type-h2-font);
+  }
+
+  & .step:nth-child(1) {
+    --num: var(--color-primary);
+    --on-num: var(--color-on-primary);
+  }
+
+  & .step:nth-child(2) {
+    --num: var(--color-tangerine);
+    --on-num: var(--color-on-tangerine);
+  }
+
+  & .step:nth-child(3) {
+    --num: var(--color-sky);
+    --on-num: var(--color-on-sky);
+  }
+
+  & .step p {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  /* 快乐清单卡：彩底上的安静贴纸 */
+  & .kit-card {
+    display: grid;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .kit-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  & .kit-list {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  /* 划掉的清单项退成装饰色 */
+  & .kit-list li:has(:checked) {
+    color: var(--color-text-faint);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  & .kit-toggles {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-surface-muted);
+    border-radius: var(--radius-md);
+  }
+
+  & .kit-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    font: 500 var(--type-body-size) / 1.4 var(--type-body-font);
+  }
+
+  & .kit-progress {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .kit-progress-label {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  }
+
+  /* 证言：歪贴的粉色大贴纸，角上骑一枚笑脸 */
+  & .quote {
+    padding-block: 0 var(--section);
+  }
+
+  & .quote-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    max-width: 720px;
+    margin-inline: auto;
+    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
+    background: var(--color-primary-soft);
+    border: 3px solid var(--color-sticker);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-float);
+    transform: rotate(-1.2deg);
+  }
+
+  & .quote-sticker {
+    position: absolute;
+    top: -24px;
+    left: 32px;
+    width: 56px;
+    height: 56px;
+    transform: rotate(-10deg);
+  }
+
+  & .quote-card blockquote {
+    font: var(--type-h2-weight) var(--type-h2-size) / 1.6 var(--type-h2-font);
+    overflow-wrap: anywhere;
+  }
+
+  & .quote-card figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-on-primary-soft);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 订阅：棋盘格底上放一张白卡 */
+  & .cta {
+    padding-block: 0 var(--section);
+  }
+
+  & .cta-panel {
+    overflow: hidden;
+    padding: clamp(2.5rem, 7vw, 5rem) var(--space-lg);
+    background: repeating-conic-gradient(
+      color-mix(in srgb, var(--color-sky) var(--effect-checker), transparent) 0% 25%,
+      transparent 0% 50%
+    );
+    background-size: 44px 44px;
+    border: var(--border-width) solid var(--color-sticker);
+    border-radius: var(--radius-xl);
+  }
+
+  & .cta-card {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 640px;
+    margin-inline: auto;
+    padding: var(--space-2xl) var(--space-xl);
+    text-align: center;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .cta-card h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  & .cta-copy {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  & .cta-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-md);
+    align-items: end;
+    width: 100%;
+    max-width: 520px;
+    text-align: left;
+  }
+
+  & .cta-toast {
+    justify-self: center;
+    animation: dopamine-pop-toast-in var(--motion-base) var(--motion-ease) backwards;
+  }
+
+  /* 页脚：整条梅子夜 */
+  & .footer {
+    margin-top: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-lg);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+  }
+
+  & .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 2px dashed color-mix(in srgb, var(--color-on-inverse) 35%, transparent);
+  }
+
+  & .footer .brand {
+    color: var(--color-on-inverse);
+  }
+
+  & .footer-brand {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+    align-items: start;
+    font: var(--type-label-weight) var(--type-label-size) / 1.6 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .footer-links a {
+    color: var(--color-on-inverse);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .footer-links a:hover {
+    color: var(--color-lime);
+  }
+
+  & .colophon {
+    padding-top: var(--space-lg);
+    color: var(--color-on-inverse);
+    opacity: 0.75;
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  @media (min-width: 901px) {
+    & .hero {
+      min-height: calc(100dvh - 128px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    & .tickets {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    /* 纵向排队时取消错位，角度收小 */
+    & .ticket:nth-child(2),
+    & .ticket:nth-child(3) {
+      margin-top: 0;
+    }
+
+    & .ticket:nth-child(1) {
+      transform: rotate(-1deg);
+    }
+
+    & .ticket:nth-child(2) {
+      transform: rotate(0.8deg);
+    }
+
+    & .ticket:nth-child(3) {
+      transform: rotate(-0.6deg);
+    }
+
+    & .how {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(2.75rem, 9vw, 4rem);
+    }
+
+    & .nav {
+      height: 64px;
+    }
+
+    & .hero .ui-btn,
+    & .cta .ui-btn {
+      width: 100%;
+    }
+
+    & .ticket:nth-child(1) {
+      transform: rotate(-0.7deg);
+    }
+
+    & .ticket:nth-child(2) {
+      transform: rotate(0.6deg);
+    }
+
+    & .ticket:nth-child(3) {
+      transform: rotate(-0.5deg);
+    }
+
+    & .quote-card {
+      transform: rotate(-0.8deg);
+    }
+
+    & .cta-form {
+      grid-template-columns: 1fr;
+    }
+
+    & .footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@keyframes dopamine-pop-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes dopamine-pop-lean {
+  50% {
+    transform: rotate(0.7deg) translateY(-4px);
+  }
+}
+
+@keyframes dopamine-pop-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dopamine-pop-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes dopamine-pop-sway {
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes dopamine-pop-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes dopamine-pop-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}

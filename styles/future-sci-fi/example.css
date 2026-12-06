@@ -1,0 +1,852 @@
+/*
+ * 未来科幻 · 成品示例（朔望一号轨道实验舱）
+ * 只写这个页面专属的版式与插画；按钮、卡片、输入框、菜单、表格等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='future-sci-fi'] 下，与其它风格隔离；
+ * 颜色、字体、间距、阴影、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ * SVG 里的色值写在 example.tsx 内，色板清单见 DESIGN.md「插画与图像」。
+ */
+[data-style='future-sci-fi'] {
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+
+  /* 页面顶部的一束光源：压在底色之上、内容之下，只染最上面一屏 */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(760px, 100%);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--effect-glow);
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  /* 眉标：一段青色细线 + 等宽大写小字 */
+  & .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  & .eyebrow::before {
+    content: '';
+    flex: none;
+    width: var(--space-lg);
+    height: var(--border-width);
+    background: var(--color-primary);
+  }
+
+  & .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  /* 丝印字：代号、读数、单位 */
+  & .mono {
+    font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line) var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  /* 角标：左上、右下各一段 2px 青色折线，压在面板描边的内侧 */
+  & .bracket {
+    position: relative;
+  }
+
+  & .bracket::before,
+  & .bracket::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    border: 0 solid var(--color-primary);
+  }
+
+  & .bracket::before {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  & .bracket::after {
+    right: 0;
+    bottom: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  /* 导航：吸顶，深空底 + 一条发丝线 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 72px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font: var(--type-h3-weight) 20px / 1 var(--type-display-font);
+    letter-spacing: 0.04em;
+  }
+
+  & .brand-mark {
+    width: 26px;
+    height: 26px;
+    color: var(--color-primary);
+  }
+
+  & .brand-beacon {
+    fill: var(--color-amber);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：左文右图，文字落在干净的深空上 */
+  & .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
+    align-items: center;
+    min-height: calc(100dvh - 72px);
+    padding-block: var(--space-2xl) var(--section);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .hero-copy > * {
+    animation: future-sci-fi-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次入场 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  & .hero-copy > :nth-child(5) {
+    animation-delay: 240ms;
+  }
+
+  & .hero h1 {
+    font: var(--type-display-weight) clamp(2.4rem, 5vw, 3.6rem) / 1.12 var(--type-display-font);
+    letter-spacing: var(--type-display-tracking, 0);
+  }
+
+  & .hero .lede {
+    max-width: 32em;
+  }
+
+  & .hero-chips,
+  & .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .hero-actions {
+    gap: var(--space-md);
+  }
+
+  /* 轨道图面板：舱壁 + 发丝线 + 角标 + 向下渐隐的网格 */
+  & .hero-art {
+    min-width: 0;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    animation: future-sci-fi-fade var(--motion-slow) var(--motion-ease) both;
+  }
+
+  & .grid-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--effect-grid);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  }
+
+  & .hero-art > svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* 引线标注 */
+  & .callout line {
+    stroke: var(--color-primary);
+    stroke-opacity: 0.6;
+    stroke-width: 1;
+  }
+
+  & .callout circle {
+    fill: var(--color-primary);
+  }
+
+  & .callout-zh {
+    font: 600 13px / 1 var(--font-body);
+    fill: var(--color-text);
+  }
+
+  & .callout-en {
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    fill: var(--color-text-muted);
+  }
+
+  /* 轨道图里的常驻微循环：虚线流动、信标呼吸、舱门核心呼吸、天线闪烁 */
+  & .orbit-flow {
+    animation: future-sci-fi-flow 18s linear infinite;
+  }
+
+  & .beacon-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: future-sci-fi-pulse 3s ease-in-out infinite;
+  }
+
+  & .hatch-core {
+    animation: future-sci-fi-breathe 4s ease-in-out infinite;
+  }
+
+  & .antenna-dot {
+    animation: future-sci-fi-blink 2.4s ease-in-out infinite;
+  }
+
+  /* 区块：一条发丝线分界 */
+  & .sec {
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 88px;
+  }
+
+  & .sec-head {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    max-width: 640px;
+    margin-bottom: var(--space-2xl);
+  }
+
+  & .sec-head h2 {
+    font: var(--type-h2-weight) clamp(1.75rem, 3vw, 2.4rem) / 1.2 var(--type-h2-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  /* 舱段卡：不等宽错落（7 + 5 一行，第二行 5 + 7） */
+  & .mods-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-lg);
+  }
+
+  & .mod {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    min-width: 0;
+    padding: var(--space-xl);
+  }
+
+  & .mod:nth-child(1) {
+    grid-column: 1 / 8;
+  }
+
+  & .mod:nth-child(2) {
+    grid-column: 8 / 13;
+    margin-top: var(--space-xl);
+  }
+
+  & .mod:nth-child(3) {
+    grid-column: 1 / 6;
+  }
+
+  & .mod-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  & .mod-code {
+    color: var(--color-primary);
+  }
+
+  & .mod h3 {
+    font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-font);
+    letter-spacing: var(--type-h3-tracking, 0);
+  }
+
+  & .mod p {
+    color: var(--color-text-muted);
+  }
+
+  & .mod-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  /* 读数条：标签左、数值右，下面一条进度 */
+  & .meter {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .meter-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* 发射窗口清单：青色暗舱面板 + 角标 */
+  & .mods-note {
+    grid-column: 6 / 13;
+    display: grid;
+    gap: var(--space-md);
+    align-content: center;
+    min-width: 0;
+    padding: var(--space-xl);
+    background: var(--color-primary-soft);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  & .note-title {
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+    color: var(--color-on-primary-soft);
+  }
+
+  & .mods-note li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    padding-block: var(--space-xs);
+    color: var(--color-on-primary-soft);
+  }
+
+  & .mods-note li .mono {
+    flex: none;
+    width: 5.5em;
+    color: var(--color-primary);
+  }
+
+  & .note-foot {
+    color: var(--color-on-primary-soft);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--font-body);
+  }
+
+  /* 遥测：左文案右面板 */
+  & .tele {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  & .tele-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .tele-copy h2 {
+    font: var(--type-h2-weight) clamp(1.75rem, 3vw, 2.4rem) / 1.2 var(--type-h2-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  & .tele-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .tele-card {
+    display: grid;
+    gap: var(--space-lg);
+    min-width: 0;
+    padding: var(--space-xl);
+  }
+
+  & .tele-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .tele-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-success);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .tele-status i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  & .tab-body {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  /* 读数格：暗舱底 + 发丝线 */
+  & .readouts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  & .readouts > div {
+    display: grid;
+    gap: var(--space-xs);
+    min-width: 0;
+    padding: var(--space-md);
+    background: var(--color-surface-muted);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  & .readouts dt {
+    color: var(--color-text-muted);
+  }
+
+  & .readouts dd {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+  }
+
+  & .readout-num {
+    font: var(--type-readout-weight) var(--type-readout-size) / 1 var(--type-readout-font);
+    letter-spacing: var(--type-readout-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .readout-unit {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-xs);
+  }
+
+  & .prog-checks {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  & .log-empty {
+    color: var(--color-text-muted);
+  }
+
+  & .load-note {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: var(--border-width) dashed var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  & .load-note .mono {
+    color: var(--color-text-muted);
+  }
+
+  & .tele-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    padding-top: var(--space-md);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .tele-foot .mono {
+    color: var(--color-text-muted);
+  }
+
+  /* Toast：从底部滑入，钉在面板下缘 */
+  & .app-toast {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-lg);
+    max-width: calc(100% - 2 * var(--space-lg));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: translateX(-50%);
+    box-shadow: var(--shadow-float);
+    animation: future-sci-fi-toast var(--motion-base) var(--motion-ease) both;
+  }
+
+  /* 规格表：带角标的面板，窄屏在面板内横向滚动 */
+  & .table-scroll {
+    min-width: 0;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+  }
+
+  & .table-scroll .ui-table {
+    min-width: 600px;
+  }
+
+  & .table-scroll .ui-table td {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  /* 证言 */
+  & .quote {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 780px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  & .quote blockquote {
+    max-width: 19em;
+    font: var(--type-h2-weight) clamp(1.4rem, 2.6vw, 1.9rem) / 1.5 var(--type-h2-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  & .quote figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 行动号召：青色暗舱 + 角标 */
+  & .cta-card {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+    padding: clamp(2.5rem, 6vw, 4rem);
+    background: var(--color-primary-soft);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  & .cta-card h2 {
+    font: var(--type-h1-weight) clamp(1.9rem, 3.6vw, 2.6rem) / 1.15 var(--type-h1-font);
+    letter-spacing: var(--type-h1-tracking, 0);
+  }
+
+  & .cta-form {
+    display: grid;
+    gap: var(--space-md);
+    width: 100%;
+    max-width: 460px;
+  }
+
+  /* 页脚：发丝线下，遥测小字 + 等宽链接 */
+  & .footer {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .foot-brand {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .foot-code,
+  & .foot-note {
+    color: var(--color-text-muted);
+  }
+
+  & .foot-note {
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--font-body);
+  }
+
+  & .foot-side {
+    display: grid;
+    gap: var(--space-lg);
+    align-content: start;
+    justify-items: end;
+    min-width: 0;
+  }
+
+  & .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+    justify-content: flex-end;
+    font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .foot-links a {
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .foot-links a:hover {
+    color: var(--color-primary);
+  }
+
+  & .foot-copy {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--font-body);
+    text-align: right;
+  }
+
+  /* 平板：分栏塌单栏，导航收进菜单，阶梯清零 */
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      min-height: 0;
+      padding-block: var(--space-xl) var(--section);
+    }
+
+    /* 舱段卡全部通栏；nth-child 与桌面规则同特异性，确保覆盖 */
+    & .mod:nth-child(1),
+    & .mod:nth-child(2),
+    & .mod:nth-child(3),
+    & .mods-note {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    & .tele {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+
+    & .foot-side {
+      justify-items: start;
+    }
+
+    & .foot-links {
+      justify-content: flex-start;
+    }
+
+    & .foot-copy {
+      text-align: left;
+    }
+  }
+
+  /* 手机：节奏收紧，操作通栏，内边距降一档 */
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3rem, 10vw, 4rem);
+    }
+
+    & .hero .ui-btn,
+    & .cta-form .ui-btn {
+      width: 100%;
+    }
+
+    & .hero-art,
+    & .mod,
+    & .mods-note,
+    & .tele-card {
+      padding: var(--space-lg);
+    }
+
+    & .app-toast {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 420px) {
+    & .readouts {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* 底座统一把时长压到 0.01ms；常驻微循环再显式停掉 */
+  @media (prefers-reduced-motion: reduce) {
+    & .orbit-flow,
+    & .beacon-halo,
+    & .hatch-core,
+    & .antenna-dot {
+      animation: none;
+    }
+  }
+}
+
+@keyframes future-sci-fi-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes future-sci-fi-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 虚线周期是 12（2 + 10），位移取它的整数倍，循环无缝 */
+@keyframes future-sci-fi-flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes future-sci-fi-pulse {
+  0%,
+  100% {
+    transform: scale(0.55);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.1;
+  }
+}
+
+@keyframes future-sci-fi-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes future-sci-fi-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes future-sci-fi-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}

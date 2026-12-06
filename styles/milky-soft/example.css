@@ -1,0 +1,707 @@
+/*
+ * 奶乎乎治愈 · 成品示例
+ * 只写这个页面专属的版式与插画；按钮、表单、卡片、菜单、头像等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='milky-soft'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量（SVG 里的色值见 DESIGN.md 插画色板）。
+ */
+[data-style='milky-soft'] {
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+
+  & .eyebrow {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1140px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  /* 插画只缩不放 */
+  & svg {
+    max-width: 100%;
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 76px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font: var(--type-h3-weight) 22px / 1 var(--type-display-font);
+  }
+
+  & .brand-drop {
+    width: 22px;
+    height: 22px;
+    color: var(--color-primary);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .nav-links a {
+    display: inline-block;
+    padding-block: 12px;
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：文案偏左，右边一块团子形画板 */
+  & .hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-content: center;
+    min-height: calc(100dvh - 76px);
+    padding-block: var(--space-xl) var(--section);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    align-content: center;
+    justify-items: start;
+  }
+
+  & .hero-copy > * {
+    animation: milky-soft-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次入场 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  & .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 3.25rem);
+    line-height: 1.25;
+  }
+
+  & .hero-lede {
+    color: var(--color-text-muted);
+  }
+
+  /* 标题里的行内插画：与字同高的小团子，嵌在词与词之间 */
+  & .chip {
+    display: inline-flex;
+    width: 1.6em;
+    height: 0.92em;
+    margin-inline: 0.08em;
+    border-radius: 0.5em;
+    overflow: hidden;
+    vertical-align: -0.1em;
+  }
+
+  & .chip svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 团子形画板：四角不同的有机圆角 */
+  & .hero-art {
+    position: relative;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    border-radius: 38% 46% 52% 40% / 34% 30% 42% 38%;
+    background: var(--color-primary-soft);
+    box-shadow: var(--shadow-card);
+    animation: milky-soft-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  & .art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  & .hero-art .art {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* 团子打瞌睡般的压缩回弹，底部固定 */
+  & .milky-bun,
+  & .milky-mini {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: milky-soft-squish 7s var(--motion-ease) infinite;
+  }
+
+  & .milky-mini {
+    animation-delay: 1.6s;
+  }
+
+  & .milky-drop {
+    animation: milky-soft-drift 8s ease-in-out infinite;
+  }
+
+  & .milky-drop.is-d1 {
+    animation-delay: 2.6s;
+  }
+
+  & .milky-drop.is-d2 {
+    animation-delay: 5.2s;
+  }
+
+  & .milky-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: milky-soft-twinkle 4s ease-in-out infinite;
+  }
+
+  & .milky-star.is-d1 {
+    animation-delay: 1.4s;
+  }
+
+  & .milky-star.is-d2 {
+    animation-delay: 2.8s;
+  }
+
+  /* 人气捏捏：两大一小，高低错开 */
+  & .products {
+    display: grid;
+    gap: var(--space-2xl);
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .products-head {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 560px;
+  }
+
+  & .products-lede {
+    color: var(--color-text-muted);
+  }
+
+  & .products-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  & .product {
+    min-width: 0;
+    display: grid;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    animation: milky-soft-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 三只团子滚在地上：5 / 4 / 3，越靠右沉得越低 */
+  & .product:nth-child(1) {
+    grid-column: span 5;
+  }
+
+  & .product:nth-child(2) {
+    grid-column: span 4;
+    margin-top: var(--space-2xl);
+    animation-delay: 90ms;
+  }
+
+  & .product:nth-child(3) {
+    grid-column: span 3;
+    margin-top: calc(var(--space-2xl) * 2);
+    animation-delay: 180ms;
+  }
+
+  /* 悬停胖一圈，不抬起 */
+  & .ui-card-hover:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-float);
+  }
+
+  & .product-media {
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+  }
+
+  & .is-strawberry .product-media {
+    background: var(--color-primary-soft);
+  }
+
+  & .is-custard .product-media {
+    background: var(--color-accent-soft);
+  }
+
+  & .is-matcha .product-media {
+    background: var(--color-mint);
+  }
+
+  & .dumpling {
+    width: min(100%, 190px);
+    height: auto;
+  }
+
+  & .product-body {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  & .product-note,
+  & .product-price {
+    overflow-wrap: anywhere;
+  }
+
+  & .product-note {
+    color: var(--color-text-muted);
+  }
+
+  & .product-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  /* 软硬度：比默认更胖的一条，像奶油挤出来 */
+  & .product-soft {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .product-soft .t-label {
+    color: var(--color-text-muted);
+  }
+
+  & .product-soft .ui-progress {
+    height: 12px;
+  }
+
+  & .product-soft .t-caption {
+    color: var(--color-text-muted);
+  }
+
+  & .product-buy {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  & .product-buy .ui-btn {
+    flex: 1;
+  }
+
+  & .product-price {
+    font: var(--type-label-weight) 26px / 1 var(--type-label-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+
+  /* 怎么做软：剖面画板在左，工序在右 */
+  & .craft {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+
+  & .craft-art {
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-muted);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .craft-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-xl);
+    padding: var(--space-lg) var(--space-xs) 0;
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  & .craft-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  & .dot {
+    width: 14px;
+    height: 14px;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 50%;
+  }
+
+  & .dot.is-skin {
+    background: var(--color-surface);
+  }
+
+  & .dot.is-cream {
+    background: var(--color-primary-soft);
+  }
+
+  & .dot.is-jam {
+    background: var(--color-primary);
+  }
+
+  & .craft-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .craft-lede {
+    color: var(--color-text-muted);
+  }
+
+  & .craft-steps {
+    display: grid;
+    gap: var(--space-md);
+    margin-block: var(--space-sm);
+  }
+
+  /* 定制奶团：说明在左，一张界面卡在右 */
+  & .custom {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+
+  & .custom-copy {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  & .custom-lede {
+    color: var(--color-text-muted);
+  }
+
+  & .custom-card {
+    display: grid;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    min-width: 0;
+  }
+
+  & .custom-flavors {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  & .custom-flavors .t-label {
+    color: var(--color-text-muted);
+  }
+
+  & .custom-scent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  & .custom-scent-note {
+    margin-right: auto;
+    color: var(--color-text-muted);
+  }
+
+  & .custom-card .ui-btn {
+    width: 100%;
+  }
+
+  /* 证言 */
+  & .quote {
+    padding-block: 0 var(--section);
+  }
+
+  & .quote-card {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 760px;
+    margin-inline: auto;
+    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
+    text-align: center;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 44px 60px 40px 68px / 56px 44px 60px 44px;
+    box-shadow: var(--shadow-card);
+  }
+
+  & .quote-card blockquote {
+    font: var(--type-h2-weight) var(--type-h2-size) / 1.7 var(--type-display-font);
+  }
+
+  & .quote-card figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 行动号召：蛋黄奶黄的团子板，后面一团慢慢呼吸的奶油 */
+  & .cta {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 96px;
+  }
+
+  & .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-md);
+    justify-items: center;
+    padding: clamp(2.75rem, 7vw, 4.5rem) var(--space-xl);
+    text-align: center;
+    background: var(--color-accent-soft);
+    border-radius: 48px 76px 44px 84px / 64px 48px 76px 52px;
+  }
+
+  & .cta-card::before {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    background: radial-gradient(circle at center, var(--color-surface), transparent 62%);
+    animation: milky-soft-glow 9s ease-in-out infinite;
+  }
+
+  & .cta-card > * {
+    position: relative;
+  }
+
+  & .cta-card p {
+    max-width: 42ch;
+    color: var(--color-on-accent-soft);
+  }
+
+  & .cta-drop {
+    width: 36px;
+    height: 36px;
+    color: var(--color-primary);
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .footer > div {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .footer p,
+  & .footer-links a {
+    color: var(--color-text-muted);
+  }
+
+  & .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  }
+
+  /* 内边距补足 44px 触控目标 */
+  & .footer-links a {
+    padding-block: 12px;
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .footer-links a:hover {
+    color: var(--color-text);
+  }
+
+  & .colophon {
+    padding-bottom: var(--space-2xl);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  /* 平板：产品卡先塌成两栏，小卡压轴居中 */
+  @media (max-width: 1080px) {
+    & .products-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    & .product:nth-child(1),
+    & .product:nth-child(2),
+    & .product:nth-child(3) {
+      grid-column: auto;
+      margin-top: 0;
+    }
+
+    & .product:nth-child(3) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, 420px);
+    }
+  }
+
+  /* 窄屏：全部单栏，插画与文字上下叠放 */
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      min-height: 0;
+      padding-block: var(--space-xl) var(--section);
+    }
+
+    & .craft,
+    & .custom {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+
+  @media (max-width: 700px) {
+    & .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    & .product:nth-child(3) {
+      justify-self: stretch;
+      width: auto;
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3rem, 10vw, 4rem);
+    }
+
+    & .hero .ui-btn,
+    & .cta .ui-btn {
+      width: 100%;
+    }
+
+    & .hero-art {
+      aspect-ratio: 1 / 1;
+    }
+
+    & .product {
+      padding: var(--space-lg);
+    }
+
+    & .product-media {
+      padding: var(--space-md);
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@keyframes milky-soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes milky-soft-squish {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+
+  50% {
+    transform: scale(1.045, 0.94);
+  }
+}
+
+@keyframes milky-soft-drift {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes milky-soft-twinkle {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes milky-soft-glow {
+  50% {
+    opacity: 0.65;
+    transform: scale(1.1);
+  }
+}

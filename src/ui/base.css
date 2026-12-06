@@ -1,0 +1,87 @@
+/*
+ * 底座：带 data-surface 的根元素就是一块「按某套风格渲染的表面」，风格样板页与成品示例共用。
+ * 底色、文字、纸纹、元素复位与标题字阶全部取自当前风格的 token（CSS 变量）。
+ * 复位一律包在 :where() 里保持零优先级，组件自己的类名总能覆盖它。
+ *
+ * 注意与 data-style 分工：data-style="<slug>" 只用来限定某套成品示例自己的 CSS，
+ * 样板页不能带它，否则示例的规则会漏进样板页。
+ */
+[data-surface] {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font-body);
+  letter-spacing: var(--type-body-tracking, 0);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 纸纹：风格定义了 effect.grain 才会出现 */
+[data-surface]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--effect-grain, 0);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:where([data-surface]) :is(h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+:where([data-surface]) :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-surface]) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where([data-surface]) button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where([data-surface]) :focus-visible {
+  outline: var(--control-focus-width) solid var(--color-primary);
+  outline-offset: var(--control-focus-offset);
+}
+
+:where([data-surface]) ::selection {
+  background: var(--color-primary-soft);
+}
+
+/* 标题默认落在同名字阶上 */
+:where([data-surface]) h1 {
+  font: var(--type-display-weight) var(--type-display-size) / var(--type-display-line) var(--type-display-font);
+}
+
+:where([data-surface]) h2 {
+  font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-font);
+}
+
+:where([data-surface]) h3 {
+  font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-font);
+}
+
+/* 标题均衡换行，不留孤字 */
+:where([data-surface]) :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-surface] *,
+  [data-surface] *::before,
+  [data-surface] *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

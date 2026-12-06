@@ -1,0 +1,336 @@
+/*
+ * 展示站外壳：单栏内容区 + 底部悬浮的风格选择器。
+ * 外壳不保持中性：根节点带 data-surface，整页底色、文字、字体、圆角、阴影都取当前风格的 token，
+ * 换风格后页面本身就是那套风格，选择器也跟着换肤。
+ *
+ * 类名一律带 shell- 前缀：成品示例和外壳渲染在同一个文档里，外壳的全局规则不能漏进示例
+ * （示例自己的规则都收在 [data-style] 下，示例里的 .brand、.board 之类是它们自己的）。
+ *
+ * 注意：base.css 在 chrome.css 之后载入，所以要覆盖 [data-surface] 的 position 时得写复合选择器。
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  /* 首帧底色；挂载后由 App 改成当前风格的 color.bg */
+  background: #f4f4f3;
+}
+
+/* 整页就是一块当前风格的表面 */
+.shell-app {
+  min-height: 100dvh;
+}
+
+.shell-main {
+  display: grid;
+  gap: var(--space-2xl);
+  align-content: start;
+  max-width: 1200px;
+  margin-inline: auto;
+  /* 底部留出选择器浮层的位置，内容不会被它压住 */
+  padding: clamp(var(--space-xl), 6vw, 80px) clamp(var(--space-md), 4vw, 48px) 136px;
+}
+
+.shell-block {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.shell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.shell-head h2 {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--type-label-font);
+  letter-spacing: var(--type-label-tracking, 0);
+  text-transform: var(--control-label-transform, none);
+}
+
+.shell-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--control-padding-x);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  letter-spacing: var(--type-label-tracking, 0);
+  text-transform: var(--control-label-transform, none);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+
+.shell-btn:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-text-faint);
+}
+
+/* 面板：样板与成品示例各自成框，边框 / 圆角 / 阴影都跟当前风格走 */
+.shell-panel {
+  overflow: hidden;
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card, none);
+}
+
+/* 风格描述：直接排在页面上，像风格页自己的开场 */
+.shell-desc {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.shell-eyebrow {
+  color: var(--color-text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.shell-summary {
+  max-width: 36em;
+  color: var(--color-text-muted);
+}
+
+.shell-dials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg) var(--space-xl);
+  margin-top: var(--space-sm);
+}
+
+.shell-dials > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.shell-dials dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.shell-meter {
+  width: 120px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface-strong);
+}
+
+.shell-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+/* DESIGN.md 原文 */
+.shell-doc {
+  margin-top: var(--space-sm);
+  border-top: var(--border-width) solid var(--color-border);
+  padding-top: var(--space-md);
+}
+
+.shell-doc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--color-text-muted);
+  font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--font-body);
+  cursor: pointer;
+}
+
+.shell-doc pre {
+  max-height: 60dvh;
+  margin: var(--space-md) 0 0;
+  padding: var(--space-md);
+  overflow: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font: 12px/1.7 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 成品示例：缩略预览，按固定宽度排版后整体缩放，容器自己滚动 */
+.shell-preview {
+  max-height: min(560px, 70dvh);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.shell-sizer {
+  overflow: hidden;
+}
+
+.shell-page {
+  transform-origin: top left;
+}
+
+/* 全屏预览 */
+.shell-lightbox[data-surface] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--color-bg);
+}
+
+.shell-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+  font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--font-label);
+  letter-spacing: var(--type-label-tracking, 0);
+}
+
+.shell-lightbox-page {
+  overflow: auto;
+}
+
+/* 风格选择器：底部中央的浮层，叠在全屏预览之上 */
+.shell-picker[data-surface] {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--space-md), env(safe-area-inset-bottom));
+  z-index: 1100;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  translate: -50% 0;
+}
+
+.shell-picker-trigger,
+.shell-picker-panel {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-float, none);
+  backdrop-filter: var(--effect-surface, none);
+}
+
+.shell-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  letter-spacing: var(--type-label-tracking, 0);
+  text-transform: var(--control-label-transform, none);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+
+.shell-picker-trigger:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-text-faint);
+}
+
+.shell-chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.shell-picker-trigger[aria-expanded='true'] .shell-chevron {
+  transform: rotate(180deg);
+}
+
+.shell-picker-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-xs);
+  width: min(92vw, 600px);
+  max-height: min(60dvh, 440px);
+  padding: var(--space-sm);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  scrollbar-width: thin;
+}
+
+.shell-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.shell-option:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.shell-option.is-active {
+  background: var(--color-primary-soft);
+  color: var(--color-on-primary-soft);
+}
+
+.shell-dots {
+  display: flex;
+  grid-row: span 2;
+}
+
+.shell-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+
+.shell-dots i + i {
+  margin-left: -4px;
+}
+
+.shell-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell-en {
+  overflow: hidden;
+  opacity: 0.7;
+  font: var(--type-caption-weight) var(--type-caption-size) / 1.3 var(--font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

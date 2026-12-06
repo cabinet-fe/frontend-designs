@@ -1,0 +1,672 @@
+/*
+ * 吉卜力 · 成品示例（稻香小院）
+ * 只写这个页面专属的版式与插画；按钮、标签、卡片、菜单、头像等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='ghibli'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量，SVG 里的色值出自插画色板。
+ */
+[data-style='ghibli'] {
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+  /* 手绘勾线：深苔绿兑透明，和插画里 1.5–2px 的线是一支笔 */
+  --line-hand: color-mix(in srgb, var(--color-text) 30%, transparent);
+  /* 木牌与画框的四角刻意不一致 */
+  --radius-sign: 28px 36px 30px 42px;
+
+  & .eyebrow {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，长英文与数字不断行溢出 */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* 导航：一块挂着的木牌 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 76px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-md);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--line-hand);
+    border-radius: 16px 22px 14px 24px;
+    box-shadow: var(--shadow-control);
+    transform: rotate(-0.6deg);
+    font: var(--type-h3-weight) 22px / 1 var(--type-display-font);
+  }
+
+  & .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .nav-links a {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: var(--space-md);
+    color: var(--color-text-muted);
+    text-underline-offset: 6px;
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  /* 悬停时一道歪歪的铅笔线 */
+  & .nav-links a:hover {
+    color: var(--color-text);
+    text-decoration: underline wavy;
+    text-decoration-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：整幅风景，标题落在天空的留白处 */
+  & .hero {
+    position: relative;
+    height: clamp(560px, 92dvh, 880px);
+    overflow: hidden;
+  }
+
+  & .hero-art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+  }
+
+  & .hero-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-lg);
+    align-content: start;
+    justify-items: start;
+    width: min(100% - 2 * var(--gutter), 640px);
+    margin: clamp(4rem, 15vh, 9rem) 0 0 var(--gutter);
+    padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
+    background: color-mix(in srgb, var(--color-cloud) 52%, transparent);
+    border-radius: var(--radius-sign);
+  }
+
+  & .hero-copy > * {
+    animation: ghibli-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次入场 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  & .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 3.25rem);
+    line-height: 1.15;
+  }
+
+  /* 风一直在吹：云飘、田摆、床单动、鸟飞 */
+  & .gh-cloud-1 {
+    animation: ghibli-drift 34s ease-in-out infinite alternate;
+  }
+
+  & .gh-cloud-2 {
+    animation: ghibli-drift 27s ease-in-out -9s infinite alternate;
+  }
+
+  & .gh-cloud-3 {
+    animation: ghibli-drift 40s ease-in-out -18s infinite alternate;
+  }
+
+  & .gh-bird {
+    animation: ghibli-fly 16s ease-in-out infinite alternate;
+  }
+
+  & .gh-field {
+    transform-origin: 720px 760px;
+    animation: ghibli-sway 9s ease-in-out infinite;
+  }
+
+  & .gh-sheet-1 {
+    transform-origin: 738px 494px;
+    animation: ghibli-flap 5.5s ease-in-out infinite;
+  }
+
+  & .gh-sheet-2 {
+    transform-origin: 848px 492px;
+    animation: ghibli-flap 4.6s ease-in-out -2.2s infinite;
+  }
+
+  & .gh-steam path {
+    opacity: 0;
+    animation: ghibli-steam 7s ease-in-out infinite;
+  }
+
+  & .gh-steam path:nth-child(2) {
+    animation-delay: 2.4s;
+  }
+
+  & .gh-bug {
+    animation: ghibli-bob 4.2s ease-in-out infinite;
+  }
+
+  & .gh-stars {
+    animation: ghibli-twinkle 5s ease-in-out infinite alternate;
+  }
+
+  & .gh-firefly {
+    animation: ghibli-flicker 3.4s ease-in-out infinite;
+  }
+
+  & .gh-firefly-2 {
+    animation-delay: -0.8s;
+  }
+
+  & .gh-firefly-3 {
+    animation-delay: -1.7s;
+  }
+
+  & .gh-firefly-4 {
+    animation-delay: -2.6s;
+  }
+
+  /* 在这里的日子：左右交错，画框像挂歪了一点的小木牌 */
+  & .days {
+    display: grid;
+    gap: var(--section);
+    padding-block: var(--section);
+    scroll-margin-top: 96px;
+  }
+
+  & .days-head {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 640px;
+  }
+
+  & .days-head h2 {
+    font: var(--type-h1-weight) var(--type-h1-size) / var(--type-h1-line) var(--type-h1-font);
+  }
+
+  & .day {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  & .day:nth-of-type(even) {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  & .day:nth-of-type(even) .day-art {
+    order: -1;
+    transform: rotate(0.6deg);
+  }
+
+  & .day-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .day-copy h3 {
+    font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-font);
+  }
+
+  & .day-copy p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .day-art {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--line-hand);
+    border-radius: var(--radius-sign);
+    box-shadow: var(--shadow-card);
+    transform: rotate(-0.7deg);
+  }
+
+  & .day-art .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  /* 挑一间房 */
+  & .book {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--section);
+    scroll-margin-top: 96px;
+  }
+
+  & .book-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .book-copy p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .book-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    width: min(100%, 560px);
+    justify-self: end;
+    padding: clamp(var(--space-lg), 4vw, var(--space-xl));
+    border: calc(var(--border-width) + 0.5px) solid var(--line-hand);
+    border-radius: var(--radius-sign);
+  }
+
+  & .book-title {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .book-tabs {
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  /* 标签页的按钮抬高到触控尺寸 */
+  & .book-tabs button {
+    min-height: 44px;
+    padding-block: var(--space-md);
+  }
+
+  & .book-room {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .book-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  & .book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) var(--space-lg);
+  }
+
+  & .book-note {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-font);
+  }
+
+  /* Toast 是压在卡片角上的字条 */
+  & .book-toast {
+    position: absolute;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+    z-index: 2;
+    animation: ghibli-rise var(--motion-base) var(--motion-ease) both;
+  }
+
+  /* 证言 */
+  & .quote {
+    padding-block: 0 var(--section);
+  }
+
+  & .quote-card {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 760px;
+    margin-inline: auto;
+    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
+    text-align: center;
+    background: var(--color-surface);
+    border: calc(var(--border-width) + 0.5px) solid var(--line-hand);
+    border-radius: var(--radius-sign);
+    box-shadow: var(--shadow-card);
+    transform: rotate(-0.4deg);
+  }
+
+  & .quote-card blockquote {
+    font: var(--type-h2-weight) var(--type-h2-size) / 1.7 var(--type-display-font);
+  }
+
+  & .quote-card figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 行动号召：一块淡天蓝的招牌 */
+  & .cta {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 96px;
+  }
+
+  & .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-md);
+    justify-items: center;
+    padding: clamp(3rem, 7vw, 5rem) var(--space-lg);
+    text-align: center;
+    background: var(--color-primary-soft);
+    border: calc(var(--border-width) + 0.5px) solid color-mix(in srgb, var(--color-on-primary-soft) 26%, transparent);
+    border-radius: var(--radius-sign);
+  }
+
+  /* 一团柔边的云飘在招牌角落 */
+  & .cta-card::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -10%;
+    width: 55%;
+    height: 80%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-cloud) 70%, transparent), transparent 68%);
+  }
+
+  & .cta-card > * {
+    position: relative;
+  }
+
+  & .cta-card h2 {
+    color: var(--color-on-primary-soft);
+  }
+
+  & .cta-card p {
+    max-width: 32em;
+    color: var(--color-on-primary-soft);
+  }
+
+  & .cta-sun {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .footer > div {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .footer .brand {
+    transform: none;
+  }
+
+  & .footer p {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-font);
+  }
+
+  & .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+    align-items: center;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .footer-links a {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: var(--space-md);
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .footer-links a:hover {
+    color: var(--color-text);
+  }
+
+  & .colophon {
+    padding-bottom: var(--space-2xl);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-font);
+  }
+
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    /* Hero 变成文字在上、风景在下 */
+    & .hero {
+      display: grid;
+      gap: var(--space-lg);
+      height: auto;
+      padding-block: var(--space-xl) 0;
+    }
+
+    & .hero-copy {
+      width: min(100% - 2 * var(--gutter), 640px);
+      margin: 0 auto;
+      /* 手机上文字直接坐在画布上，不再垫云雾底板 */
+      background: none;
+      padding: 0;
+    }
+
+    & .hero-art {
+      position: relative;
+      inset: auto;
+      width: calc(100% - 2 * var(--gutter));
+      height: auto;
+      margin-inline: auto;
+      aspect-ratio: 1440 / 760;
+      border: var(--border-width) solid var(--line-hand);
+      border-radius: var(--radius-sign);
+    }
+
+    & .day,
+    & .day:nth-of-type(even),
+    & .book {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    & .day:nth-of-type(even) .day-art {
+      order: 0;
+    }
+
+    & .book-card {
+      justify-self: stretch;
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3rem, 10vw, 4rem);
+      --radius-sign: 22px 28px 24px 32px;
+    }
+
+    & .hero .ui-btn,
+    & .cta .ui-btn {
+      width: 100%;
+    }
+
+    & .day-art {
+      padding: var(--space-sm);
+    }
+
+    & .book-fields {
+      grid-template-columns: 1fr;
+    }
+
+    & .book-toast {
+      right: var(--space-md);
+      bottom: var(--space-md);
+    }
+
+    & .quote-card {
+      transform: none;
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@keyframes ghibli-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes ghibli-drift {
+  to {
+    transform: translateX(36px);
+  }
+}
+
+@keyframes ghibli-fly {
+  to {
+    transform: translate(88px, -24px);
+  }
+}
+
+@keyframes ghibli-sway {
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes ghibli-flap {
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes ghibli-bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ghibli-twinkle {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ghibli-flicker {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ghibli-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  35% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}

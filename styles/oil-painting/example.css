@@ -1,0 +1,677 @@
+/*
+ * 艺术油画 · 成品示例
+ * 只写这个页面专属的版式与插画；按钮、卡片、输入框、菜单等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='oil-painting'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量，本地只派生 --gutter、--section、--frame-w。
+ */
+[data-style='oil-painting'] {
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+  --frame-w: 12px;
+
+  & .eyebrow {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1180px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  & svg {
+    max-width: 100%;
+  }
+
+  /* 画框：深木外框 + 铅白卡纸 + 一圈金线。界面卡复用同一套框法 */
+  & .frame {
+    padding: var(--frame-w);
+    background: var(--color-frame);
+    border-radius: var(--radius-card);
+    box-shadow:
+      var(--shadow-card),
+      inset 0 1px 0 color-mix(in srgb, var(--color-gilt) 28%, transparent),
+      inset 0 -2px 0 color-mix(in srgb, var(--color-burnt) 50%, transparent);
+  }
+
+  & .mat {
+    position: relative;
+    padding: clamp(14px, 2vw, 24px);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-gilt);
+  }
+
+  /* 画芯上的质感：织纹与上光油的反光，只上在画上，不上在界面卡上 */
+  & .frame .mat::before,
+  & .frame .mat::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  & .frame .mat::before {
+    opacity: var(--effect-weave);
+    background:
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-burnt) 60%, transparent) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-burnt) 60%, transparent) 0 1px, transparent 1px 4px);
+  }
+
+  & .frame .mat::after {
+    background: var(--effect-varnish);
+  }
+
+  & .frame .mat > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 画框悬停：上浮、阴影加深、略倾 */
+  & .hero-art:hover .frame,
+  & .artwork:hover .frame {
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow:
+      var(--shadow-float),
+      inset 0 1px 0 color-mix(in srgb, var(--color-gilt) 28%, transparent),
+      inset 0 -2px 0 color-mix(in srgb, var(--color-burnt) 50%, transparent);
+  }
+
+  & .hero-art .frame,
+  & .artwork .frame {
+    transition:
+      transform var(--motion-base) var(--motion-ease),
+      box-shadow var(--motion-base) var(--motion-ease);
+  }
+
+  /* 展签：作品名、画家与年份、尺寸与材质，左缘一条金色色标线 */
+  & .plate {
+    display: grid;
+    gap: 4px;
+    margin-top: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-left: 2px solid var(--color-gilt);
+    border-radius: var(--radius-sm);
+  }
+
+  & .plate strong {
+    font: var(--type-h3-weight) var(--type-h3-size) / 1.3 var(--type-h3-font);
+  }
+
+  & .plate span {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+    overflow-wrap: anywhere;
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 76px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font: var(--type-h3-weight) 21px / 1 var(--type-display-font);
+  }
+
+  & .brand svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .nav-links a {
+    padding-block: var(--space-md);
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：左文右画，文字永远落在干净的亚麻底上 */
+  & .hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--space-2xl) var(--section);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+  }
+
+  & .hero-copy > * {
+    animation: oil-painting-seep var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次晕开 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  & .hero-copy > :nth-child(5) {
+    animation-delay: 360ms;
+  }
+
+  & .hero h1 {
+    font-size: clamp(2.4rem, 5.4vw, 3.4rem);
+    line-height: 1.12;
+  }
+
+  & .hero .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  & .hero-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .hero-art {
+    display: grid;
+    gap: 0;
+    justify-items: stretch;
+    animation: oil-painting-seep var(--motion-slow) var(--motion-ease) 120ms both;
+  }
+
+  /* 画中的光缓慢漂移：全页唯一的常驻微循环，且在滤镜组外 */
+  & .hero-light {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: oil-painting-drift 12s ease-in-out infinite;
+  }
+
+  /* 画廊墙：两大一小，不等宽，错落挂 */
+  & .works {
+    display: grid;
+    gap: var(--space-2xl);
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .works-head {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    max-width: 560px;
+  }
+
+  & .works-head p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .wall {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-xl) var(--space-lg);
+  }
+
+  & .artwork {
+    min-width: 0;
+  }
+
+  & .work-1 {
+    grid-column: 1 / span 7;
+  }
+
+  & .work-2 {
+    grid-column: 8 / span 5;
+    margin-top: var(--space-2xl);
+  }
+
+  & .work-3 {
+    grid-column: 2 / span 5;
+  }
+
+  /* 引语卡与第三幅画顶边对齐，填掉右侧空块 */
+  & .wall-note {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    align-self: start;
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-2xl) var(--space-xl);
+    background: var(--color-accent-soft);
+    color: var(--color-on-accent-soft);
+    border-radius: var(--radius-card);
+    font: var(--type-h3-weight) var(--type-h3-size) / 1.6 var(--type-h3-font);
+  }
+
+  & .wall-note-small {
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.6 var(--type-caption-font);
+  }
+
+  /* 导览与门票：4/8 分栏，界面卡装在画框里 */
+  & .tickets {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: var(--space-2xl);
+    align-items: start;
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+
+  & .tickets-head {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .tickets-head p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .hall-card.ui-card {
+    border: 0;
+  }
+
+  & .hall-mat {
+    display: grid;
+    gap: var(--space-lg);
+    padding: clamp(20px, 3vw, 36px);
+  }
+
+  & .hall-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) var(--space-xl);
+  }
+
+  /* 标签页按钮垫到 44px 触控高度 */
+  & .hall-tabs button {
+    padding-block: var(--space-md);
+  }
+
+  & .hall-top .ui-alert {
+    flex: 1 1 260px;
+  }
+
+  & .hall-pane {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  & .hall-rooms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .hall-progress {
+    display: grid;
+    gap: var(--space-sm);
+    max-width: 460px;
+  }
+
+  & .hall-progress p {
+    color: var(--color-text-muted);
+  }
+
+  & .hall-tours {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  & .hall-tours li {
+    display: grid;
+    gap: 2px;
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--color-ochre);
+  }
+
+  & .hall-tours strong {
+    font: var(--type-h3-weight) var(--type-h3-size) / 1.4 var(--type-h3-font);
+  }
+
+  & .hall-tours span {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+    overflow-wrap: anywhere;
+  }
+
+  & .hall-fare {
+    padding-top: var(--space-md);
+    border-top: var(--border-width) solid var(--color-border);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  /* 到访：表头文案在左，场次表在右 */
+  & .visit {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: start;
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+
+  & .visit-head {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .visit-head p:not(.eyebrow) {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  & .table-scroll {
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  & .table-scroll .ui-table {
+    min-width: 540px;
+  }
+
+  /* 艺评：斜体引言 */
+  & .review {
+    display: grid;
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .review-card {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 780px;
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-lg);
+    text-align: center;
+  }
+
+  & .review-card::before {
+    content: '';
+    width: 48px;
+    height: 2px;
+    background: var(--color-gilt);
+  }
+
+  /* 引言：中文一律正体，层级靠字号、引号与颜色；斜体只给拉丁字母 */
+  & .review-card blockquote {
+    font: var(--type-lede-weight) clamp(19px, 2vw, 22px) / 1.7 var(--type-lede-font);
+  }
+
+  & .review-card figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 预约：一面深色的墙 */
+  & .cta {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 96px;
+  }
+
+  & .cta-wall {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    border-radius: var(--radius-card);
+    box-shadow:
+      var(--shadow-float),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-gilt) 35%, transparent);
+  }
+
+  & .cta-head {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .cta-wall :is(.eyebrow, p) {
+    color: color-mix(in srgb, var(--color-on-inverse) 76%, transparent);
+  }
+
+  & .cta-wall .ui-field :is(.ui-field-label, .ui-field-helper) {
+    color: color-mix(in srgb, var(--color-on-inverse) 76%, transparent);
+  }
+
+  & .cta-form {
+    display: grid;
+    gap: var(--space-md);
+    padding-left: var(--space-2xl);
+    border-left: var(--border-width) solid color-mix(in srgb, var(--color-gilt) 35%, transparent);
+  }
+
+  & .cta-form .ui-btn {
+    justify-self: start;
+  }
+
+  & .cta-toast {
+    position: fixed;
+    inset-block-end: 32px;
+    inset-inline: 0;
+    z-index: 30;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+    margin-inline: auto;
+    animation: oil-painting-toast-in var(--motion-base) var(--motion-ease);
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-lg) var(--space-2xl);
+    padding-block: var(--space-2xl) 0;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .footer-brand {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .footer-brand p {
+    color: var(--color-text-muted);
+  }
+
+  & .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-lg);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .footer-links a:hover {
+    color: var(--color-primary);
+  }
+
+  & .footer-note {
+    grid-column: 1 / -1;
+    padding-top: var(--space-md);
+    border-top: var(--border-width) solid var(--color-border);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  & .colophon {
+    padding-block: var(--space-lg) var(--space-2xl);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  @media (min-width: 960px) {
+    & .hero {
+      min-height: min(88dvh, 860px);
+    }
+  }
+
+  @media (max-width: 960px) {
+    & .tickets,
+    & .visit {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    & .cta-wall {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    & .cta-form {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      padding-block: var(--space-xl) var(--section);
+    }
+
+    & .wall {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    & .work-1,
+    & .work-2,
+    & .work-3,
+    & .wall-note {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3.5rem, 10vw, 5rem);
+      --frame-w: 9px;
+    }
+
+    & .hero .ui-btn,
+    & .hall-pane .ui-btn,
+    & .cta-form .ui-btn {
+      width: 100%;
+    }
+
+    & .hall-mat {
+      padding: var(--space-lg);
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@keyframes oil-painting-seep {
+  from {
+    opacity: 0;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes oil-painting-drift {
+  50% {
+    transform: translate(14px, -10px) scale(1.05);
+  }
+}
+
+@keyframes oil-painting-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

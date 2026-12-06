@@ -1,0 +1,244 @@
+/*
+ * 风格样板：一张紧凑看板，全部由 token 驱动——四张色卡（带色阶）、三个字族、
+ * 形状，以及几个基础组件。颜色、字体、间距、圆角、阴影都取自当前风格的 CSS 变量。
+ * 版式跟着容器宽度走（容器查询），不跟视口：面板宽度不该让看板变形。
+ */
+.board-frame {
+  container-type: inline-size;
+}
+
+.board-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, minmax(168px, auto));
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: clamp(var(--space-md), 2.5vw, var(--space-xl));
+}
+
+/* 组件格：内容居中 */
+.board-tile {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+  min-height: 168px;
+  padding: var(--space-lg);
+}
+
+/* 带抬头和脚注的格：抬头贴顶、脚注贴底 */
+.board-tile-head {
+  align-content: space-between;
+}
+
+/* 四栏里圆角色块占两行高，把最后一行的空位补上 */
+.board-span {
+  grid-row: span 2;
+}
+
+.board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.board-head b {
+  font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+}
+
+.board-head span,
+.board-tile footer {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.board-head span {
+  text-align: right;
+}
+
+.board-tile svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* 色卡：上半是 token 本身，下半是它的色阶 */
+.board-color {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  min-height: 168px;
+}
+
+.board-color header {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--c);
+  color: var(--on-c);
+}
+
+.board-color header div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.board-color b {
+  font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+}
+
+.board-color span,
+.board-color code {
+  font: var(--type-caption-weight) var(--type-caption-size) / 1.3 var(--font-body);
+}
+
+.board-color code {
+  opacity: 0.75;
+}
+
+.board-ramp {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  height: 44px;
+}
+
+/* 字体卡 */
+.board-type-sample {
+  font-size: clamp(56px, 9cqi, 104px);
+  line-height: 1;
+}
+
+/* 形状卡 */
+.board-shape {
+  width: min(100%, 180px);
+  height: 72px;
+  background: var(--color-primary-soft);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card, none);
+}
+
+/* 按钮：两列两行。格子窄，按钮左右内边距收一档，文字不换行 */
+.board-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.board-buttons .ui-btn {
+  padding-inline: var(--space-md);
+  white-space: nowrap;
+}
+
+/* 搜索框 */
+.board-search {
+  position: relative;
+  width: 100%;
+}
+
+.board-search svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-md);
+  translate: 0 -50%;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.board-search .ui-input {
+  padding-left: calc(var(--space-md) + 28px);
+}
+
+/* 进度 */
+.board-bars {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+/* 图标导航 */
+.board-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-control);
+}
+
+.board-pill span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+}
+
+.board-pill .is-active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.board-pill svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 方形图标按钮 */
+.board-icon {
+  width: var(--control-height);
+  padding: 0;
+}
+
+.board-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 圆形图标色块：主色、中性、点缀、危险各一个 */
+.board-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.board-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* 四栏排不下就退成两栏、一栏：色卡不再纵向成列，圆角色块横跨整行 */
+@container (max-width: 880px) {
+  .board-grid {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-span {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 480px) {
+  .board-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board-span {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,916 @@
+/*
+ * 潮流机玩 · 成品示例
+ * 只写这个页面专属的版式与插画；按钮、标签、卡片、菜单、表格等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='tech-toy'] 下，与其它风格隔离；
+ * 颜色、字体、间距、阴影、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ * SVG 里的色值写在 example.tsx 内，色板清单见 DESIGN.md「插画与图像」。
+ */
+[data-style='tech-toy'] {
+  /* Anton 只有 400 一档真字重，关掉合成加粗，中文标题交给 Noto Sans SC 的真 900 */
+  font-synthesis-weight: none;
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  /* 眉标：安全橙小方块 + Space Mono 大写小字 */
+  & .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .eyebrow::before {
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--color-pop-orange);
+  }
+
+  & .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  /* 丝印字：编号、读数、清单 */
+  & .mono {
+    font: var(--type-spec-weight) var(--type-spec-size) / var(--type-spec-line) var(--type-spec-font);
+    letter-spacing: var(--type-spec-tracking);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  /* 导航：底部一条碳黑封条线 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-strong) solid var(--color-outline);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 76px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font: var(--type-h3-weight) 22px / 1 var(--type-display-font);
+    letter-spacing: var(--type-h3-tracking, 0);
+  }
+
+  & .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-radius: var(--radius-sm);
+    font: var(--type-label-weight) 15px / 1 var(--type-label-font);
+    letter-spacing: var(--type-spec-tracking);
+    transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 var(--color-pop-orange);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: 600 var(--type-label-size) / 1 var(--font-hud);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .nav-links a {
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: var(--border-strong);
+    text-decoration-color: var(--color-pop-orange);
+    text-underline-offset: 6px;
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：左文右图，文字落在干净的盒白上 */
+  & .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
+    align-items: center;
+    min-height: calc(100dvh - 76px);
+    padding-block: var(--space-2xl) var(--section);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .hero-copy > * {
+    animation: tech-toy-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次入场 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  & .hero-copy > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+
+  & .hero h1 {
+    font: var(--type-display-weight) clamp(2.6rem, 5.6vw, 4rem) / 1.08 var(--type-display-font);
+    letter-spacing: var(--type-display-tracking, 0);
+  }
+
+  & .hero-chips,
+  & .hero-actions,
+  & .hero-art {
+    display: flex;
+  }
+
+  & .hero-chips,
+  & .hero-actions {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .hero-actions {
+    gap: var(--space-md);
+  }
+
+  /* 橙色次按钮：安全橙整键填充，按键结构与底座一致 */
+  & .btn-pop {
+    background: var(--color-pop-orange);
+    color: var(--color-on-pop-orange);
+    border-color: transparent;
+  }
+
+  /* 插画板：柠檬黄底 + 半调网点 + 电光青斜切 + 碳黑描边 */
+  & .hero-art {
+    position: relative;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-xl);
+    background: var(--color-accent-soft);
+    border: var(--border-strong) solid var(--color-outline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    animation: tech-toy-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 半调网点，铺满画板 */
+  & .hero-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--effect-halftone);
+  }
+
+  /* 电光青斜切色块，垫在机甲脚下 */
+  & .hero-art::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    height: 30%;
+    background: var(--color-pop-cyan);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  & .hero-art > svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* 贴纸：3px 白描边 + 偏移硬阴影，悬停弹一下 */
+  & .sticker {
+    position: absolute;
+    z-index: 2;
+    padding: 6px 12px;
+    background: var(--color-pop-yellow);
+    color: var(--color-on-pop-yellow);
+    border: var(--border-heavy) solid var(--color-surface);
+    border-radius: var(--radius-sm);
+    box-shadow: 4px 4px 0 var(--color-outline);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+    transition: transform var(--motion-base) var(--motion-ease);
+  }
+
+  & .sticker-a {
+    top: var(--space-lg);
+    left: var(--space-lg);
+    transform: rotate(-6deg);
+  }
+
+  & .sticker-b {
+    right: var(--space-lg);
+    bottom: var(--space-xl);
+    background: var(--color-pop-red);
+    color: var(--color-on-pop-red);
+    transform: rotate(4deg);
+  }
+
+  & .hero-art:hover .sticker-a {
+    transform: scale(1.05) rotate(-8deg);
+  }
+
+  & .hero-art:hover .sticker-b {
+    transform: scale(1.05) rotate(6deg);
+  }
+
+  /* 机甲待机：眨眼、天线灯呼吸、核心高光呼吸 */
+  & .mech-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tech-toy-blink 5.2s infinite;
+  }
+
+  & .mech-tip {
+    animation: tech-toy-tip 2.6s ease-in-out infinite;
+  }
+
+  & .mech-core-shine {
+    animation: tech-toy-core 3.6s ease-in-out infinite;
+  }
+
+  /* 规格引线：线从零件端展开，文字随后淡入 */
+  & .cal {
+    animation: tech-toy-fade var(--motion-slow) var(--motion-ease) both;
+  }
+
+  & .cal-2 {
+    animation-delay: 120ms;
+  }
+
+  & .cal-3 {
+    animation-delay: 240ms;
+  }
+
+  & .cal-4 {
+    animation-delay: 360ms;
+  }
+
+  & .cal-line,
+  & .cal-line-y,
+  & .cal-tick {
+    stroke: var(--color-outline);
+    stroke-width: 2;
+  }
+
+  & .cal-line {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: tech-toy-draw 480ms var(--motion-ease) both;
+  }
+
+  & .cal-line-y {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: tech-toy-draw-y 480ms var(--motion-ease) both;
+  }
+
+  & .cal-zh {
+    font: 600 15px / 1 var(--font-body);
+    fill: var(--color-text);
+  }
+
+  & .cal-en {
+    font: var(--type-label-weight) 11px / 1 var(--type-label-font);
+    letter-spacing: var(--type-spec-tracking);
+    fill: var(--color-text-muted);
+  }
+
+  & .decal {
+    font-family: var(--font-display);
+    font-weight: 400;
+    fill: var(--color-text);
+  }
+
+  /* 区块：1px 灰线分界 */
+  & .sec {
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+
+  & .sec-head {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    max-width: 640px;
+    margin-bottom: var(--space-2xl);
+  }
+
+  & .sec-head h2 {
+    font: var(--type-h2-weight) clamp(1.9rem, 3.2vw, 2.6rem) / 1.15 var(--type-h2-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  /* 零件卡：不等宽错落（5 + 7 一行，第二行 7 + 5 偏移），卡片悬停上浮 4px */
+  & .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-lg);
+  }
+
+  & .part {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    min-width: 0;
+    padding: var(--space-xl);
+  }
+
+  & .part:nth-child(1) {
+    grid-column: 1 / 6;
+  }
+
+  & .part:nth-child(2) {
+    grid-column: 6 / 13;
+    margin-top: var(--space-xl);
+  }
+
+  & .part:nth-child(3) {
+    grid-column: 1 / 8;
+  }
+
+  & .parts-note {
+    grid-column: 8 / 13;
+    display: grid;
+    gap: var(--space-md);
+    align-content: center;
+    padding: var(--space-xl);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    border: var(--border-strong) solid var(--color-outline);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .parts-note ul {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .parts-note li {
+    font: var(--type-label-weight) var(--type-label-size) / 1.6 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .note-title {
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .part-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  & .part-top .mono {
+    color: var(--color-text-muted);
+  }
+
+  & .part-price {
+    font: var(--type-h3-weight) 22px / 1 var(--type-label-font);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  & .part h3 {
+    font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-font);
+    letter-spacing: var(--type-h3-tracking, 0);
+  }
+
+  & .part p {
+    color: var(--color-text-muted);
+  }
+
+  & .part-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .part-progress {
+    display: grid;
+    gap: var(--space-xs);
+    margin-top: var(--space-xs);
+  }
+
+  & .part-diff {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* 控制器：左文案右设备卡 */
+  & .ctrl {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  & .ctrl-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .ctrl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  /* 设备卡：顶部一条合金铭牌，压住卡片两侧 */
+  & .device-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    min-width: 0;
+    padding: var(--space-xl);
+  }
+
+  & .device-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    margin: calc(var(--space-xl) * -1) calc(var(--space-xl) * -1) 0;
+    padding: var(--space-md) var(--space-xl);
+    background: var(--effect-metal);
+    border-bottom: var(--border-strong) solid var(--color-outline);
+  }
+
+  & .battery {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .battery .ui-progress {
+    width: 120px;
+  }
+
+  & .tab-body {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  & .act-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .act-row:last-child {
+    border-bottom: 0;
+  }
+
+  & .act-idx {
+    flex: none;
+    color: var(--color-text-muted);
+  }
+
+  & .act-name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    min-width: 0;
+    margin-right: auto;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  & .act-code {
+    font-style: normal;
+    color: var(--color-text-faint);
+  }
+
+  & .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-xs);
+  }
+
+  & .list-title {
+    color: var(--color-text-muted);
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .prog-checks {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  & .load-note {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: var(--border-width) dashed var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  & .load-note .mono {
+    color: var(--color-text-muted);
+  }
+
+  /* Toast：从底部弹入，钉在设备卡下缘 */
+  & .app-toast {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-lg);
+    max-width: calc(100% - 2 * var(--space-lg));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: translateX(-50%);
+    box-shadow: var(--shadow-float);
+    animation: tech-toy-pop var(--motion-base) var(--motion-ease) both;
+  }
+
+  /* 版本表：碳黑描边面板，窄屏在面板内横向滚动 */
+  & .table-scroll {
+    min-width: 0;
+    background: var(--color-surface);
+    border: var(--border-strong) solid var(--color-outline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+  }
+
+  & .table-scroll .ui-table {
+    min-width: 560px;
+  }
+
+  & .table-scroll .ui-table td {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  /* 证言 */
+  & .quote {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  & .quote blockquote {
+    font: var(--type-h2-weight) clamp(1.5rem, 2.6vw, 2rem) / 1.4 var(--type-h2-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  & .quote figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 行动号召：柠檬黄斜切大块 */
+  & .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+    padding: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--color-accent-soft);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), 0 100%);
+  }
+
+  & .cta-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--effect-halftone);
+  }
+
+  & .cta-card > * {
+    position: relative;
+  }
+
+  & .cta-card h2 {
+    font: var(--type-h1-weight) clamp(2rem, 4vw, 2.8rem) / 1.1 var(--type-h1-font);
+    letter-spacing: var(--type-h1-tracking, 0);
+  }
+
+  & .cta-form {
+    display: grid;
+    gap: var(--space-md);
+    width: 100%;
+    max-width: 460px;
+  }
+
+  /* 页脚：碳黑封条线下，条形码 + 丝印小字 */
+  & .footer {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-top: var(--border-strong) solid var(--color-outline);
+  }
+
+  & .foot-brand {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .barcode {
+    width: 132px;
+    height: 36px;
+    color: var(--color-text);
+  }
+
+  & .foot-code {
+    color: var(--color-text-muted);
+  }
+
+  & .foot-warn {
+    padding-left: var(--space-sm);
+    border-left: 4px solid var(--color-pop-red);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.6 var(--type-caption-font);
+  }
+
+  & .foot-side {
+    display: grid;
+    gap: var(--space-lg);
+    align-content: start;
+    justify-items: end;
+    min-width: 0;
+  }
+
+  & .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+    justify-content: flex-end;
+    font: 600 var(--type-label-size) / 1.5 var(--font-hud);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .foot-links a {
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .foot-links a:hover {
+    color: var(--color-text);
+  }
+
+  & .foot-copy {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      min-height: 0;
+      padding-block: var(--space-xl) var(--section);
+    }
+
+    /* 产品卡全部通栏，阶梯清零；nth-child 与桌面规则同特异性，确保覆盖 */
+    & .part:nth-child(1),
+    & .part:nth-child(2),
+    & .part:nth-child(3),
+    & .parts-note {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    & .ctrl {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+
+    & .foot-side {
+      justify-items: start;
+    }
+
+    & .foot-links {
+      justify-content: flex-start;
+    }
+
+    & .foot-copy {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3rem, 10vw, 4rem);
+    }
+
+    & .hero .ui-btn,
+    & .cta .ui-btn {
+      width: 100%;
+    }
+
+    & .hero-art {
+      padding: var(--space-lg);
+    }
+
+    & .sticker-a {
+      top: var(--space-md);
+      left: var(--space-md);
+    }
+
+    & .sticker-b {
+      right: var(--space-md);
+      bottom: var(--space-md);
+    }
+
+    & .part,
+    & .parts-note {
+      padding: var(--space-lg);
+    }
+
+    & .device-card {
+      padding: var(--space-lg);
+    }
+
+    & .device-top {
+      margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) 0;
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    & .battery .ui-progress {
+      width: 72px;
+    }
+
+    & .cta-card {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 0 100%);
+    }
+
+    & .app-toast {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+}
+
+@keyframes tech-toy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes tech-toy-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tech-toy-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes tech-toy-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes tech-toy-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  94%,
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes tech-toy-tip {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes tech-toy-core {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes tech-toy-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.94);
+  }
+}

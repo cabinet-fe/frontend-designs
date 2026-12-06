@@ -1,0 +1,662 @@
+/*
+ * 清冷疏离 · 成品示例
+ * 只写这个页面专属的版式与插画；按钮、输入框、卡片、表格等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='cold-solitude'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量，插画 SVG 里的色值见 DESIGN.md「插画与图像」。
+ */
+[data-style='cold-solitude'] {
+  --gutter: clamp(20px, 5vw, 72px);
+  --nav-h: 72px;
+  --section: var(--space-section);
+  --measure: 28em;
+
+  /* 基础组件在本风格里的修正：卡片无底色、输入框只剩底线、表头去底色、按钮悬停放慢 */
+  & .ui-card {
+    background: transparent;
+  }
+
+  & .ui-btn {
+    transition:
+      background-color var(--motion-base) var(--motion-ease),
+      border-color var(--motion-base) var(--motion-ease),
+      color var(--motion-base) var(--motion-ease),
+      transform var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-base) var(--motion-ease);
+  }
+
+  & .ui-btn.is-secondary {
+    background: transparent;
+  }
+
+  & .ui-btn.is-secondary:hover {
+    background: transparent;
+    border-color: var(--color-text-faint);
+  }
+
+  & .ui-input {
+    background: transparent;
+    border: 0;
+    border-bottom: var(--border-width) solid var(--color-border);
+    border-radius: 0;
+    padding-inline: 0;
+    transition: border-color var(--motion-base) var(--motion-ease);
+  }
+
+  & .ui-input:hover {
+    border-bottom-color: var(--color-text-faint);
+  }
+
+  & .ui-input:focus {
+    border-bottom-color: var(--color-primary);
+  }
+
+  & .ui-check {
+    min-height: 44px;
+  }
+
+  & .ui-table th {
+    background: transparent;
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1120px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  /* 眉标：小字加宽字距，像展签 */
+  & .kicker {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  /* 编号：极小的标签字，放在很远的地方 */
+  & .no {
+    color: var(--color-text-faint);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  /* 断裂线：一条只画 60% 的细线，末端附近断开一段 */
+  & .rule {
+    position: relative;
+    height: var(--border-width);
+    width: min(60%, 320px);
+    background: var(--color-border);
+  }
+
+  & .rule::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 18%;
+    width: var(--space-lg);
+    height: var(--border-width);
+    background: var(--color-bg);
+  }
+
+  & .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: var(--nav-h);
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font: var(--type-h3-weight) var(--type-h3-size) / 1 var(--type-display-font);
+    letter-spacing: 0.18em;
+  }
+
+  /* 一只空方框，就是这间房间的字标 */
+  & .brand-mark {
+    width: 10px;
+    height: 10px;
+    border: var(--border-width) solid var(--color-primary);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-xl);
+    margin-inline: auto;
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+    transition: color var(--motion-slow) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-text);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：标题占左 5 栏、下移；插画占右 7 栏、顶端更高 */
+  & .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+    align-items: start;
+    min-height: calc(100dvh - var(--nav-h) - var(--border-width));
+    padding-block: var(--space-md) 0;
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    grid-column: 1 / 6;
+    justify-items: start;
+    min-width: 0;
+    margin-top: clamp(4rem, 14vh, 9rem);
+  }
+
+  /* Hero 主标题落在 h1 字阶（28px），不放大 */
+  & .hero h1 {
+    font: var(--type-h1-weight) var(--type-h1-size) / var(--type-h1-line) var(--type-h1-font);
+    letter-spacing: var(--type-h1-tracking, 0);
+  }
+
+  /* 入场像显影：只有透明度，逐个错开 */
+  & .hero-copy > * {
+    animation: cold-solitude-emerge 900ms var(--motion-ease) both;
+  }
+
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 140ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 280ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 420ms;
+  }
+
+  & .hero-art {
+    animation: cold-solitude-emerge 900ms var(--motion-ease) 200ms both;
+  }
+
+  & .drift-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+    transition: color var(--motion-slow) var(--motion-ease);
+  }
+
+  & .drift-link svg {
+    width: 44px;
+    height: 12px;
+  }
+
+  & .drift-link:hover {
+    color: var(--color-primary);
+  }
+
+  & .hero-art {
+    position: relative;
+    grid-column: 6 / 13;
+    min-width: 0;
+    overflow: hidden;
+    /* 画板垫一层雾灰，碎块的雾白墙面才读得出来 */
+    background: var(--color-surface-muted);
+  }
+
+  & .hero-art > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* 一层极慢漂移的雾，整页唯一常驻的动 */
+  & .mist {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background: var(--effect-fog);
+    animation: cold-solitude-drift 26s var(--motion-ease) infinite alternate;
+  }
+
+  /* 作品：不等宽、不对齐，编号放在标题行的另一端 */
+  & .works {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+    row-gap: var(--space-2xl);
+  }
+
+  & .works .rule {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  & .work {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    min-width: 0;
+  }
+
+  & .work:nth-child(2) {
+    grid-column: 1 / 6;
+    grid-row: 2;
+  }
+
+  & .work:nth-child(3) {
+    grid-column: 9 / 13;
+    grid-row: 3;
+    margin-top: var(--space-2xl);
+  }
+
+  & .work:nth-child(4) {
+    grid-column: 3 / 9;
+    grid-row: 4;
+    margin-top: var(--space-lg);
+  }
+
+  & .work-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  & .work {
+    animation: cold-solitude-emerge 800ms var(--motion-ease) both;
+  }
+
+  & .work:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  & .work:nth-child(4) {
+    animation-delay: 320ms;
+  }
+
+  /* 图片静息在薄雾里，悬停缓慢显影 */
+  & .work-art {
+    background: var(--color-surface-muted);
+    opacity: 0.7;
+    transition: opacity var(--motion-slow) var(--motion-ease);
+  }
+
+  & .work-art:hover {
+    opacity: 1;
+  }
+
+  & .work-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  & .work-note {
+    max-width: var(--measure);
+    color: var(--color-text-muted);
+  }
+
+  & .work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  /* 自述：窄栏，偏左，结尾淡出 */
+  & .notes,
+  & .voice,
+  & .cta {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+    row-gap: var(--space-lg);
+  }
+
+  & .notes .rule,
+  & .voice .rule,
+  & .cta .rule {
+    grid-column: 1 / -1;
+  }
+
+  & .notes-body {
+    display: grid;
+    gap: var(--space-lg);
+    grid-column: 3 / 8;
+    max-width: var(--measure);
+    min-width: 0;
+  }
+
+  /* 「没写完」靠破折号和留白表达，不靠降对比度：要读的内容最低用青灰 */
+  & .is-faint {
+    color: var(--color-text-muted);
+  }
+
+  /* 观展信息：左侧标题、右侧细线表格与布展卡 */
+  & .schedule {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+    row-gap: var(--space-xl);
+  }
+
+  & .section-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    grid-column: 1 / -1;
+  }
+
+  & .section-title {
+    grid-column: 1 / 4;
+    min-width: 0;
+  }
+
+  & .schedule-body {
+    display: grid;
+    gap: var(--space-xl);
+    grid-column: 5 / 13;
+    justify-items: start;
+    min-width: 0;
+  }
+
+  /* 表格只有上下两条细线；表头底色已在组件修正里去掉 */
+  & .board {
+    width: 100%;
+    padding-block: var(--space-xs);
+    border-block: var(--border-width) solid var(--color-border);
+  }
+
+  & .board .ui-table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .board .ui-table :is(th, td):first-child {
+    padding-left: 0;
+  }
+
+  & .board .ui-table :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  & .printing {
+    display: grid;
+    gap: var(--space-md);
+    width: min(100%, 400px);
+    justify-self: end;
+    padding: var(--space-lg);
+  }
+
+  & .printing-note {
+    color: var(--color-text-muted);
+  }
+
+  /* 预约：表单卡偏右，右边留空 */
+  & .reserve {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+    row-gap: var(--space-xl);
+  }
+
+  & .reserve-card {
+    display: grid;
+    grid-column: 5 / 10;
+    min-width: 0;
+    padding: var(--space-xl);
+  }
+
+  & .reserve-form {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  & .reserve-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    min-height: var(--control-height);
+  }
+
+  /* 一句话证言：窄窄地悬在偏栏 */
+  & .voice-body {
+    display: grid;
+    gap: var(--space-md);
+    grid-column: 4 / 10;
+    max-width: var(--measure);
+    min-width: 0;
+  }
+
+  & .voice-body blockquote {
+    font: var(--type-h2-weight) var(--type-h2-size) / 1.7 var(--type-h2-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  & .voice-body figcaption {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 行动号召 */
+  & .cta-body {
+    display: grid;
+    gap: var(--space-lg);
+    grid-column: 1 / 7;
+    justify-items: start;
+    min-width: 0;
+  }
+
+  /* 页脚：一条断线，一行小字 */
+  & .footer {
+    display: grid;
+    gap: var(--space-md);
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+
+  & .colophon {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+    overflow-wrap: anywhere;
+  }
+
+  /* 主体区块之间只靠大间隔呼吸 */
+  & main {
+    display: grid;
+    gap: var(--section);
+    padding-block: 0 var(--section);
+  }
+
+  & .works,
+  & .notes,
+  & .schedule,
+  & .voice,
+  & .cta {
+    scroll-margin-top: calc(var(--nav-h) + var(--space-md));
+  }
+
+  @media (max-width: 900px) {
+    & {
+      --nav-h: 64px;
+    }
+
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-xl);
+      min-height: 0;
+    }
+
+    & .hero-copy {
+      grid-column: 1;
+      margin-top: var(--space-lg);
+    }
+
+    & .hero-art {
+      grid-column: 1;
+    }
+
+    /* 其余区块整体塌成单栏：只改子项的 grid-column 不够，模板本身也要塌 */
+    & .notes,
+    & .schedule,
+    & .reserve,
+    & .voice,
+    & .cta {
+      grid-template-columns: 1fr;
+    }
+
+    & .works {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-xl);
+    }
+
+    /* 错位保留，但收敛成小幅偏移 */
+    & .work:nth-child(2) {
+      grid-column: auto;
+      grid-row: auto;
+      margin-top: 0;
+      padding-left: 0;
+    }
+
+    & .work:nth-child(3) {
+      grid-column: auto;
+      grid-row: auto;
+      margin-top: 0;
+      padding-left: 14%;
+    }
+
+    & .work:nth-child(4) {
+      grid-column: auto;
+      grid-row: auto;
+      margin-top: 0;
+      padding-left: 7%;
+    }
+
+    & .notes-body {
+      grid-column: 1;
+      padding-left: 8%;
+    }
+
+    & .section-title {
+      grid-column: 1;
+    }
+
+    & .schedule-body {
+      grid-column: 1;
+    }
+
+    & .printing {
+      justify-self: start;
+    }
+
+    & .reserve-card {
+      grid-column: 1;
+    }
+
+    & .voice-body {
+      grid-column: 1;
+      padding-left: 10%;
+    }
+
+    & .cta-body {
+      grid-column: 1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    & .work:nth-child(3) {
+      padding-left: 10%;
+    }
+
+    & .work:nth-child(4) {
+      padding-left: 5%;
+    }
+
+    & .hero-copy {
+      margin-top: var(--space-xl);
+    }
+
+    & .reserve-card {
+      padding: var(--space-lg);
+    }
+
+    & .printing {
+      width: 100%;
+    }
+  }
+}
+
+@keyframes cold-solitude-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1.05);
+  }
+
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.12);
+  }
+}
+
+/* 雾一样的入场：只有透明度，几乎不位移 */
+@keyframes cold-solitude-emerge {
+  from {
+    opacity: 0;
+  }
+}

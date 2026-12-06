@@ -1,0 +1,603 @@
+/*
+ * 治愈暖调 · 成品示例
+ * 只写这个页面专属的版式与插画；按钮、标签、卡片、菜单、头像等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='healing-warm'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ */
+[data-style='healing-warm'] {
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+
+  & .eyebrow {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 72px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font: var(--type-h3-weight) 22px / 1 var(--type-display-font);
+  }
+
+  & .brand svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .nav-links a {
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-text);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero */
+  & .hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--space-2xl) var(--section);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+  }
+
+  & .hero-copy > * {
+    animation: healing-warm-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次入场 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  & .hero h1 {
+    font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+    line-height: 1.2;
+  }
+
+  /* 标题里的行内插画：与字同高，嵌在词与词之间 */
+  & .chip {
+    display: inline-flex;
+    width: 1.5em;
+    height: 0.86em;
+    margin-inline: 0.06em;
+    border-radius: 0.3em;
+    overflow: hidden;
+    vertical-align: -0.08em;
+  }
+
+  & .chip svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  & .hero-art {
+    position: relative;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--color-primary-soft);
+    box-shadow: var(--shadow-card);
+    animation:
+      healing-warm-rise var(--motion-slow) var(--motion-ease) both,
+      healing-warm-float 9s ease-in-out 600ms infinite;
+  }
+
+  /* 画板里的颗粒感 */
+  & .hero-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* 绝对定位脱离文档流，画框尺寸完全由 aspect-ratio 决定 */
+  & .art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  & .steam path {
+    opacity: 0;
+    animation: healing-warm-steam 8s ease-in-out infinite;
+  }
+
+  & .steam path:nth-child(2) {
+    animation-delay: 2.6s;
+  }
+
+  & .steam path:nth-child(3) {
+    animation-delay: 5.2s;
+  }
+
+  & .cat-body {
+    transform-origin: 516px 424px;
+    animation: healing-warm-breathe 6s ease-in-out infinite;
+  }
+
+  & .plant {
+    transform-origin: 218px 436px;
+    animation: healing-warm-sway 11s ease-in-out infinite;
+  }
+
+  /* 特性：左右交错，不用等宽卡片 */
+  & .features {
+    display: grid;
+    gap: var(--section);
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .feature {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    scroll-margin-top: 96px;
+  }
+
+  & .feature:nth-child(even) {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  & .feature:nth-child(even) .feature-art {
+    order: -1;
+    background: var(--color-surface-muted);
+  }
+
+  & .feature-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .feature-copy p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  /* 蜜色画板托着一张产品卡片 */
+  & .feature-art {
+    display: grid;
+    place-items: center;
+    padding: var(--space-xl);
+    border-radius: var(--radius-xl);
+    background: var(--color-accent-soft);
+  }
+
+  & .app-card {
+    display: grid;
+    gap: var(--space-lg);
+    width: min(100%, 400px);
+    padding: var(--space-xl);
+  }
+
+  & .app-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  & .app-date,
+  & .app-weather {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  }
+
+  & .app-weather {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  & .app-weather svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  & .journal-line {
+    font: var(--type-h3-weight) var(--type-h3-size) / 1.9 var(--type-display-font);
+  }
+
+  & .journal-line.is-faint {
+    color: var(--color-text-faint);
+  }
+
+  & .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .timer {
+    justify-items: center;
+    text-align: center;
+  }
+
+  & .timer-ring {
+    position: relative;
+    width: 168px;
+    height: 168px;
+  }
+
+  & .timer-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  & .timer-track,
+  & .timer-fill {
+    fill: none;
+    stroke-width: 10;
+  }
+
+  & .timer-track {
+    stroke: var(--color-surface-strong);
+  }
+
+  & .timer-fill {
+    stroke: var(--color-primary);
+    stroke-linecap: round;
+    stroke-dasharray: 326.7;
+    stroke-dashoffset: 124;
+  }
+
+  & .timer-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: var(--space-xs);
+  }
+
+  & .timer-name {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  }
+
+  & .timer-time {
+    font: 500 40px / 1 var(--type-display-font);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  & .weekly-grid li {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    padding-block: var(--space-sm);
+    border-radius: var(--radius-md);
+  }
+
+  & .weekly-grid li.is-today {
+    background: var(--color-primary-soft);
+  }
+
+  & .weekly-grid svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  & .weekly-grid span {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.4 var(--font-body);
+  }
+
+  & .weekly-grid em {
+    color: var(--color-text-muted);
+    font: 600 12px / 1.3 var(--type-label-font);
+    font-style: normal;
+  }
+
+  /* 证言 */
+  & .quote {
+    padding-block: 0 var(--section);
+  }
+
+  & .quote-card {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 760px;
+    margin-inline: auto;
+    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
+    text-align: center;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .quote-mark {
+    width: 32px;
+    height: 32px;
+    color: var(--color-primary);
+  }
+
+  & .quote-card blockquote {
+    font: var(--type-h2-weight) var(--type-h2-size) / 1.6 var(--type-display-font);
+  }
+
+  & .quote-card figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 行动号召：蜜色画板 + 一团慢慢呼吸的阳光 */
+  & .cta {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 96px;
+  }
+
+  & .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-md);
+    justify-items: center;
+    padding: clamp(2.5rem, 7vw, 5rem) var(--space-lg);
+    text-align: center;
+    background: var(--color-accent-soft);
+    border-radius: var(--radius-xl);
+  }
+
+  & .cta-card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -20%;
+    width: 140%;
+    height: 90%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgb(255 253 248 / 0.85), transparent 70%);
+    animation: healing-warm-glow 9s ease-in-out infinite;
+  }
+
+  & .cta-card > * {
+    position: relative;
+  }
+
+  & .cta-card p {
+    color: var(--color-on-accent-soft);
+  }
+
+  & .cta-sun {
+    width: 40px;
+    height: 40px;
+    color: var(--color-primary);
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .footer > div {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .footer p,
+  & .footer-links a {
+    color: var(--color-text-muted);
+  }
+
+  & .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+    font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--type-label-font);
+  }
+
+  & .footer-links a {
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .footer-links a:hover {
+    color: var(--color-text);
+  }
+
+  & .colophon {
+    padding-bottom: var(--space-2xl);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      padding-block: var(--space-xl) var(--section);
+    }
+
+    & .feature,
+    & .feature:nth-child(even) {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    & .feature:nth-child(even) .feature-art {
+      order: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3rem, 10vw, 4rem);
+    }
+
+    & .hero .ui-btn,
+    & .cta .ui-btn {
+      width: 100%;
+    }
+
+    & .feature-art {
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+    }
+
+    & .app-card {
+      padding: var(--space-lg);
+    }
+
+    & .weekly-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@keyframes healing-warm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes healing-warm-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes healing-warm-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  35% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes healing-warm-breathe {
+  50% {
+    transform: scaleY(1.035);
+  }
+}
+
+@keyframes healing-warm-sway {
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes healing-warm-glow {
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+}

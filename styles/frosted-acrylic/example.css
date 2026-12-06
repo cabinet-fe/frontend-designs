@@ -1,0 +1,751 @@
+/*
+ * 磨砂亚克力 · 成品示例
+ * 只写这个页面专属的版式与插画；按钮、标签、卡片、菜单、头像等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='frosted-acrylic'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ */
+[data-style='frosted-acrylic'] {
+  --gutter: clamp(20px, 4vw, 64px);
+  --section: var(--space-section);
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  & .eyebrow {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .lede {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text);
+    font: var(--type-h3-weight) 20px / 1 var(--type-display-font);
+    letter-spacing: 0.02em;
+  }
+
+  & .brand svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+  }
+
+  /* 卡片悬停抬得比默认更高：一块板被轻轻掀起的量 */
+  & .ui-card.ui-card-hover:hover {
+    transform: translateY(calc(var(--space-sm) * -0.5));
+  }
+
+  /* 背景光斑：大而柔的径向光，垫在所有面板后面 */
+  & .glow-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  & .glow {
+    position: absolute;
+    width: 52vmax;
+    height: 52vmax;
+    border-radius: 50%;
+    opacity: 0.9;
+    will-change: transform;
+  }
+
+  & .glow-mint {
+    top: -22%;
+    left: -14%;
+    background: radial-gradient(circle closest-side, var(--color-glow-mint), transparent 72%);
+    animation: frosted-acrylic-drift-a var(--motion-drift) ease-in-out infinite alternate;
+  }
+
+  & .glow-peach {
+    top: -6%;
+    right: -18%;
+    background: radial-gradient(circle closest-side, var(--color-glow-peach), transparent 70%);
+    animation: frosted-acrylic-drift-b var(--motion-drift) ease-in-out infinite alternate;
+  }
+
+  & .glow-sky {
+    bottom: -28%;
+    left: 22%;
+    background: radial-gradient(circle closest-side, var(--color-glow-sky), transparent 72%);
+    animation: frosted-acrylic-drift-c var(--motion-drift) ease-in-out infinite alternate;
+  }
+
+  /* 导航：一块悬浮的磨砂条 */
+  & .nav-wrap {
+    position: sticky;
+    top: var(--space-md);
+    z-index: 10;
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 64px;
+    padding-inline: var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-float);
+    backdrop-filter: var(--effect-surface);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-text);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：光斑是舞台，前面板层叠是主角。
+     底部内边距多留 48px，接住读数面板探出卡片的部分 */
+  & .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100dvh;
+    padding-block: var(--space-2xl) calc(var(--space-2xl) + 48px);
+  }
+
+  & .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .hero-copy > * {
+    animation: frosted-acrylic-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  /* 依次入场 */
+  & .hero-copy > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  & .hero-copy > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  & .hero-copy > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  & .hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    line-height: 1.2;
+  }
+
+  /* 签名构图：两块面板前后错位叠放。
+     读数面板用顶边锚定：探入控制卡底边 28px，正好落在卡片 32px 的
+     内边距带里，任何宽度都不会压到卡片最后一行内容 */
+  & .hero-stack {
+    position: relative;
+    min-width: 0;
+    padding-bottom: var(--space-lg);
+  }
+
+  & .app-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-md);
+    width: min(100%, 480px);
+    margin-left: auto;
+    padding: var(--space-xl);
+    animation: frosted-acrylic-rise var(--motion-slow) var(--motion-ease) 320ms both;
+  }
+
+  & .temp-panel {
+    position: absolute;
+    top: calc(100% - var(--space-lg) - 28px);
+    left: calc(var(--space-sm) * -1);
+    z-index: 1;
+    display: grid;
+    gap: var(--space-xs);
+    width: min(62%, 264px);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-float);
+    backdrop-filter: var(--effect-surface);
+    animation: frosted-acrylic-rise var(--motion-slow) var(--motion-ease) 480ms both;
+  }
+
+  & .temp-label {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .temp-value {
+    color: var(--color-primary);
+    font: var(--type-display-weight) 34px / 1 var(--type-display-font);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  & .temp-note {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.4 var(--type-caption-font);
+  }
+
+  /* 螺柱：四角的小圆点，顶上一点白高光，像被旋进板里 */
+  & .studs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  & .studs i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-text-faint);
+    box-shadow:
+      inset 0 1px 1px var(--color-edge),
+      0 0 0 2px var(--color-surface-strong);
+  }
+
+  & .studs i:nth-child(1) {
+    top: 12px;
+    left: 12px;
+  }
+
+  & .studs i:nth-child(2) {
+    top: 12px;
+    right: 12px;
+  }
+
+  & .studs i:nth-child(3) {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  & .studs i:nth-child(4) {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  /* 界面卡内部：读数行 */
+  & .app-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  & .app-title {
+    font: var(--type-h3-weight) var(--type-h3-size) / 1 var(--type-h3-font);
+  }
+
+  & .app-room {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  & .slider-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-sm);
+  }
+
+  & .slider-name {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .slider-value {
+    font: 600 14px / 1 var(--type-label-font);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  & .app-scenes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .app-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: var(--space-xs);
+  }
+
+  & .app-auto {
+    flex: 1;
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.4 var(--type-caption-font);
+  }
+
+  /* 三个场景：左右交错，光斑垫在小面板后面 */
+  & .scenes {
+    display: grid;
+    gap: var(--section);
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+
+  & .scene {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    min-width: 0;
+  }
+
+  & .scene:nth-child(even) {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  & .scene:nth-child(even) .scene-art {
+    order: -1;
+  }
+
+  & .scene-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .scene-copy p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .scene-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: var(--space-2xl) var(--space-lg);
+    border-radius: var(--radius-xl);
+  }
+
+  & .scene-art--mint {
+    background:
+      radial-gradient(circle at 26% 24%, var(--color-glow-mint), transparent 58%),
+      radial-gradient(circle at 82% 82%, var(--color-glow-sky), transparent 52%);
+  }
+
+  & .scene-art--peach {
+    background:
+      radial-gradient(circle at 26% 26%, var(--color-glow-peach), transparent 58%),
+      radial-gradient(circle at 84% 80%, var(--color-glow-mint), transparent 50%);
+  }
+
+  & .scene-art--sky {
+    background:
+      radial-gradient(circle at 28% 78%, var(--color-glow-sky), transparent 58%),
+      radial-gradient(circle at 78% 22%, var(--color-glow-peach), transparent 50%);
+  }
+
+  & .scene-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    width: min(100%, 400px);
+    padding: var(--space-xl);
+  }
+
+  & .scene-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  & .scene-mode {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 大幅插画：一块板的剖面 */
+  & .diagram {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    padding-block: 0 var(--section);
+    text-align: center;
+  }
+
+  & .diagram-art {
+    width: min(100%, 760px);
+    height: auto;
+    max-width: 100%;
+  }
+
+  & .diagram figcaption {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  /* SVG 里的光斑缓慢漂移；transform-box 让圆围绕自己转 */
+  & .drift {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  & .drift-a {
+    animation: frosted-acrylic-drift-a var(--motion-drift) ease-in-out infinite alternate;
+  }
+
+  & .drift-b {
+    animation: frosted-acrylic-drift-b calc(var(--motion-drift) + 6s) ease-in-out infinite alternate;
+  }
+
+  & .drift-c {
+    animation: frosted-acrylic-drift-c calc(var(--motion-drift) + 3s) -6s ease-in-out infinite alternate;
+  }
+
+  /* 自动化 */
+  & .automation {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+
+  & .automation-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  & .automation-copy p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .auto-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    width: min(100%, 480px);
+    justify-self: end;
+    padding: var(--space-xl);
+  }
+
+  & .auto-list {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .auto-list .ui-check {
+    min-height: 44px;
+  }
+
+  /* 卡里的动作按钮保持自身宽度，不做通栏 */
+  & .auto-card .ui-btn {
+    justify-self: start;
+  }
+
+  /* 证言 */
+  & .quote {
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .quote-card {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: var(--effect-surface);
+  }
+
+  & .quote-card blockquote {
+    font: var(--type-h2-weight) var(--type-h2-size) / 1.6 var(--type-display-font);
+  }
+
+  & .quote-card figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+  }
+
+  /* 行动号召：一块垫着薄荷与蜜桃光斑的磨砂板 */
+  & .cta {
+    padding-block: 0 var(--section);
+    scroll-margin-top: 96px;
+  }
+
+  & .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-xl);
+    padding: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: var(--effect-surface);
+  }
+
+  & .cta-card::before {
+    content: '';
+    position: absolute;
+    inset: -30% -20%;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 22%, var(--color-glow-mint), transparent 46%),
+      radial-gradient(circle at 84% 78%, var(--color-glow-peach), transparent 44%);
+    animation: frosted-acrylic-drift-b var(--motion-drift) ease-in-out infinite alternate;
+  }
+
+  & .cta-card > :not(.studs) {
+    position: relative;
+  }
+
+  & .cta-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .cta-copy p:not(.eyebrow) {
+    color: var(--color-text-muted);
+  }
+
+  & .cta-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-md);
+    align-items: end;
+    width: min(100%, 560px);
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .footer > div {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .footer p,
+  & .footer-links a {
+    color: var(--color-text-muted);
+  }
+
+  & .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+    font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .footer-links a {
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .footer-links a:hover {
+    color: var(--color-text);
+  }
+
+  & .colophon {
+    padding-bottom: var(--space-2xl);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  @media (max-width: 900px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .hero {
+      min-height: 0;
+      padding-block: var(--space-xl) calc(var(--space-xl) + 48px);
+    }
+
+    & .hero-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+    }
+
+    & .scene,
+    & .scene:nth-child(even) {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    & .scene:nth-child(even) .scene-art {
+      order: 0;
+    }
+
+    & .automation {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    & .auto-card {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    & {
+      --section: clamp(3rem, 10vw, 4rem);
+    }
+
+    & .hero .ui-btn,
+    & .cta .ui-btn,
+    & .auto-card .ui-btn {
+      width: 100%;
+    }
+
+    /* 前面板改为上下错位，保留「层叠」的意思 */
+    & .temp-panel {
+      position: static;
+      width: min(100%, 300px);
+      margin-top: calc(var(--space-md) * -1);
+      margin-left: var(--space-lg);
+    }
+
+    & .scene-art {
+      padding: var(--space-lg) var(--space-md);
+    }
+
+    & .app-card,
+    & .scene-card,
+    & .auto-card {
+      padding: var(--space-lg);
+    }
+
+    & .cta-form {
+      grid-template-columns: 1fr;
+    }
+
+    & .footer {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@keyframes frosted-acrylic-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* 光斑漂移：位移只有百分之几，慢到让人安心 */
+@keyframes frosted-acrylic-drift-a {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.05);
+  }
+}
+
+@keyframes frosted-acrylic-drift-b {
+  from {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+
+  to {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+}
+
+@keyframes frosted-acrylic-drift-c {
+  from {
+    transform: translate3d(-1%, 2%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+  }
+}

@@ -1,0 +1,691 @@
+/*
+ * 瑞士国际主义 · 成品示例（零度建筑 Atelier Null）
+ * 只写这个页面专属的版式与图纸；按钮、输入框、表格、菜单等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='swiss'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量，唯一例外是 SVG 内的色板色值。
+ */
+[data-style='swiss'] {
+  --gutter: clamp(20px, 5vw, 64px);
+  --rule: var(--color-rule);
+
+  /* 组件方角化：头像在 ui 里默认圆形，这套风格覆写为方形 */
+  & .ui-avatar {
+    border-radius: 0;
+  }
+
+  /* 表格：粗外框细内线；面板里的表格去掉左右外框，避免与面板边框叠线 */
+  & .ui-table {
+    border: var(--border-width) solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .ui-table th {
+    border-bottom: var(--border-width) solid var(--rule);
+  }
+
+  & .ui-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  & .office-panel .ui-table {
+    border-inline: 0;
+  }
+
+  /* 标签页的可触控高度 */
+  & .ui-tabs button {
+    min-height: 44px;
+  }
+
+  /* 通用 */
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1280px);
+    margin-inline: auto;
+  }
+
+  /* 眉标与图签：全大写宽字距，中文只有字距生效 */
+  & .caps {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  & .panel-title {
+    width: 100%;
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+    color: var(--color-text);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    text-transform: uppercase;
+  }
+
+  /* 导航：白条压一条墨线 */
+
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--rule);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 64px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font: var(--type-h3-weight) var(--type-h3-size) / 1 var(--type-h3-font);
+    letter-spacing: var(--type-h3-tracking, 0);
+  }
+
+  /* 字标旁的红色方块：整页第一个红色落点 */
+  & .brand-mark {
+    width: 14px;
+    height: 14px;
+    background: var(--color-primary);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
+  & .menu {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .menu-link {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .menu-link:hover {
+    color: var(--color-primary);
+  }
+
+  & .menu-cta {
+    margin-top: var(--space-xs);
+  }
+
+  /* Hero：一张扉页 */
+
+  & .hero {
+    display: grid;
+    min-height: calc(100dvh - 64px);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .hero-inner {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    row-gap: var(--space-lg);
+    padding-block: var(--space-lg) var(--space-lg);
+  }
+
+  & .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  /* 12 栏：标题跨 8 栏，右侧窄栏跨 4 栏并压一条墨线 */
+  & .hero-main {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-md);
+    align-content: center;
+    padding-block: var(--space-2xl);
+  }
+
+  & .hero-left {
+    grid-column: 1 / 9;
+    display: grid;
+    gap: var(--space-2xl);
+    justify-items: start;
+    align-content: center;
+  }
+
+  & .hero-title {
+    font: var(--type-display-weight) clamp(2.75rem, 7vw, 5rem) / 1.04 var(--type-display-font);
+    letter-spacing: var(--type-display-tracking);
+  }
+
+  & .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  & .hero-side {
+    grid-column: 9 / 13;
+    display: grid;
+    gap: var(--space-lg);
+    align-content: start;
+    border-left: var(--border-width) solid var(--rule);
+    padding-left: var(--space-xl);
+  }
+
+  & .hero-side p {
+    color: var(--color-text-muted);
+    font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
+  }
+
+  /* 红色方块：本页最大的红色落点 */
+  & .hero-mark {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: var(--type-h3-weight) 30px / 1 var(--type-display-font);
+  }
+
+  & .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  /* 区块：粗规线 + 编号 + 标题 + 图签 */
+
+  & .sec {
+    padding-block: var(--space-md) var(--space-section);
+    border-top: var(--border-width-strong) solid var(--rule);
+    scroll-margin-top: 80px;
+  }
+
+  & .sec-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+  }
+
+  & .sec-index {
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .sec-title {
+    font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  /* 项目索引：这是表格行，不是卡片 */
+
+  & .p-list {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .p-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) 7rem 7rem 4.5rem;
+    column-gap: var(--space-md);
+    align-items: baseline;
+    padding-block: var(--space-md);
+    border-bottom: var(--border-width) solid var(--color-border);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .p-num,
+  & .p-type,
+  & .p-place,
+  & .p-year {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--type-label-font);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .p-name {
+    display: grid;
+    gap: var(--space-xs);
+    color: var(--color-text);
+    font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-font);
+  }
+
+  & .p-latin {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* 悬停整行变红：这套风格唯一的动效 */
+  & .p-row:hover :is(.p-name, .p-num, .p-latin, .p-type, .p-place, .p-year) {
+    color: var(--color-primary);
+  }
+
+  /* 精选：图纸 + 档案栏 */
+
+  & .feat-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  & .feat-side {
+    border-left: var(--border-width) solid var(--rule);
+    padding-left: var(--space-2xl);
+  }
+
+  & .drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--rule);
+  }
+
+  & .feat-wide {
+    margin-top: var(--space-2xl);
+  }
+
+  & .feat-wide .drawing {
+    width: min(100%, 880px);
+  }
+
+  & .drawing-cap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  & .feat-main,
+  & .feat-wide,
+  & .hero-left,
+  & .hero-side {
+    min-width: 0;
+  }
+
+  /* 档案面板：检索 + 筛选 + 空状态 */
+
+  & .archive {
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: start;
+  }
+
+  & .archive .ui-field {
+    width: 100%;
+  }
+
+  & .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .archive-empty {
+    width: 100%;
+  }
+
+  /* 方法：三栏等宽无框栏，顶部细墨线 + 编号（这是网格，不是卡片） */
+
+  & .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-2xl);
+    row-gap: var(--space-xl);
+  }
+
+  & .method-col {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+    align-content: start;
+    border-top: var(--border-width) solid var(--rule);
+    padding-top: var(--space-md);
+  }
+
+  & .method-num {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .method-col h3 {
+    font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-font);
+  }
+
+  & .method-col p {
+    color: var(--color-text-muted);
+  }
+
+  /* 现场面板：1px 墨线外框的一张「报告」 */
+
+  & .office-panel {
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--rule);
+  }
+
+  & .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .panel-head .panel-title {
+    width: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  & .panel-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  & .panel-tabs {
+    padding: var(--space-md) var(--space-lg) 0;
+  }
+
+  & .panel-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .panel-progress {
+    display: grid;
+    flex: 1 1 240px;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  & .panel-progress .t-caption {
+    color: var(--color-text-muted);
+  }
+
+  & .panel-toast {
+    margin-left: auto;
+  }
+
+  /* 业主说：大字引言 + 红色引号 */
+
+  & .quote {
+    max-width: 900px;
+    padding-block: var(--space-md);
+  }
+
+  & .quote blockquote {
+    font: var(--type-h2-weight) clamp(1.5rem, 3vw, 2.25rem) / 1.4 var(--type-display-font);
+    letter-spacing: var(--type-h2-tracking, 0);
+  }
+
+  & .quote blockquote::before {
+    content: '“';
+    margin-right: 0.08em;
+    color: var(--color-primary);
+  }
+
+  & .quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+  }
+
+  /* 联系：左栏说明与事实行，右栏预约面板 */
+
+  & .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-2xl);
+    row-gap: var(--space-xl);
+    align-items: start;
+  }
+
+  & .contact-title {
+    font: var(--type-h1-weight) var(--type-h1-size) / var(--type-h1-line) var(--type-h1-font);
+    letter-spacing: var(--type-h1-tracking, 0);
+  }
+
+  & .contact-copy > p {
+    max-width: 46ch;
+    margin-top: var(--space-md);
+    color: var(--color-text-muted);
+  }
+
+  & .contact-facts {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  & .contact-facts > div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: baseline;
+    border-top: var(--border-width) solid var(--color-border);
+    padding-top: var(--space-md);
+  }
+
+  & .contact-facts dd {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  & .booking {
+    display: grid;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--rule);
+  }
+
+  & .booking-cta {
+    width: 100%;
+  }
+
+  & .booking-note {
+    color: var(--color-text-muted);
+  }
+
+  /* 页脚 */
+
+  & .footer {
+    border-top: var(--border-width-strong) solid var(--rule);
+    padding-top: var(--space-lg);
+  }
+
+  & .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2xl) var(--space-xl);
+    padding-block: var(--space-md) var(--space-xl);
+  }
+
+  & .foot-brand {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+    align-content: start;
+  }
+
+  & .foot-name {
+    font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--type-label-font);
+  }
+
+  & .foot-col {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+  }
+
+  & .foot-col a {
+    color: var(--color-text-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  & .foot-col a:hover {
+    color: var(--color-primary);
+  }
+
+  & .colophon {
+    border-top: var(--border-width) solid var(--color-border);
+    padding-block: var(--space-md) var(--space-xl);
+  }
+
+  /* 长拉丁名与图签不断行 */
+  & .p-latin,
+  & .sec-tag,
+  & .foot-name {
+    overflow-wrap: anywhere;
+  }
+
+  /* 响应式：960 以下栏线退场，网格塌成单栏 */
+
+  @media (max-width: 960px) {
+    & .hero-main {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-xl);
+    }
+
+    & .hero-left {
+      grid-column: auto;
+    }
+
+    & .hero-side {
+      grid-column: auto;
+      border-left: 0;
+      border-top: var(--border-width) solid var(--color-border);
+      padding-left: 0;
+      padding-top: var(--space-xl);
+    }
+
+    & .feat-grid,
+    & .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    & .feat-side {
+      border-left: 0;
+      border-top: var(--border-width) solid var(--color-border);
+      padding-left: 0;
+      padding-top: var(--space-xl);
+    }
+  }
+
+  /* 820 以下导航收进菜单 */
+  @media (max-width: 820px) {
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .p-row {
+      grid-template-columns: 3rem minmax(0, 1fr) auto 3.5rem;
+    }
+
+    & .p-place {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    & .method-grid {
+      grid-template-columns: 1fr;
+    }
+
+    & .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & .contact-facts > div {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-xs);
+    }
+
+    & .panel-toast {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    & .hero-cta .ui-btn,
+    & .booking-cta {
+      width: 100%;
+    }
+
+    & .p-row {
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    }
+
+    & .p-type {
+      display: none;
+    }
+
+    & .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    & .drawing-cap {
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+  }
+}
