@@ -1,1 +1,74 @@
 # frontend-designs
+
+多套风格化设计的展示与交付仓库。每套风格包含四样东西：
+
+- `DESIGN.md`：front matter 是结构化 design tokens，正文是中文使用规则。它是这套风格唯一的事实来源。
+- 风格样板：一张由 token 自动生成的紧凑看板（色卡与色阶、三个字族、形状、几个基础组件）。
+- 成品示例：用基础组件（`src/ui`）搭出来的完整落地页，是一个 React 组件。
+- 字体：自托管，不依赖字体 CDN。
+
+技术栈：Bun + Vite + React + TypeScript。样式是原生 CSS，只靠 CSS 变量（token）取值，不用 Tailwind 或组件库。
+
+## 运行
+
+```sh
+bun install
+bun run dev      # 展示站，地址见终端输出
+bun run new <slug> [--name 中文名] [--en English Name] [--summary 一句话定位]   # 新建一套风格
+bun run check    # 校验所有风格：文件齐全、必需 token 齐全、关键对比度 ≥ 4.5
+bun run build
+```
+
+## 目录
+
+```
+styles/<slug>/   一套风格
+  DESIGN.md      token + 规则；order 决定风格选择器里的顺序
+  example.tsx    成品示例，默认导出页面组件，根元素带 data-surface 与 data-style="<slug>"
+  example.css    成品示例专属的版式与插画，规则全部嵌套在 [data-style="<slug>"] 下
+  fonts.ts       字体包 import（可选文件，写了由展示站自动载入，示例不用自己 import）
+src/
+  App.tsx        展示站外壳：整页按当前风格渲染的单栏「风格描述 / 风格样板 / 成品示例」+ 底部悬浮的风格选择器
+  chrome.css     外壳样式。类名一律带 shell- 前缀，不漏进成品示例
+  registry.ts    扫描 styles/*/，汇总每套风格；新增风格零注册
+  tokens.ts      front matter → token 对象 / CSS 变量
+  specimen/      风格样板看板
+  ui/            基础组件，只消费 token，样板与成品示例共用
+scripts/
+  check.ts       校验脚本
+  new.ts         新建风格的脚手架
+```
+
+## 新增一套风格
+
+1. `bun run new <slug> --name 中文名 --en English Name`：生成一套能直接通过 `bun run check` 的骨架——`DESIGN.md` 带全套 token 和规则提纲，`example.tsx` / `example.css` 是一张能跑的落地页。之后只改内容，不用从零抄 token。
+2. 改 `DESIGN.md` 的 token 与规则。
+3. 搭 `example.tsx` / `example.css`：页面用基础组件搭，专属样式只使用 CSS 变量取值。
+4. 要字体时 `bun add @fontsource-variable/xxx`，再新建 `styles/<slug>/fonts.ts` import 它。
+5. `bun run check`。
+
+展示顺序写 `DESIGN.md` 的 `order`，不写则排在末尾。新增风格不用改 `src/` 下的任何代码。
+
+## 展示站
+
+- 整页就是一块当前风格的表面：底色、文字、字体、圆角、阴影都取这套风格的 token，外壳不保持中性。
+- 风格选择器是固定在底部中央的浮层，不占布局空间，样式跟着当前风格走，所有页面（含全屏预览）都是同一个。点开是全部风格（底色 / 主色 / 文字色三个圆点 + 名称），选完自动收起；点外面或按 Esc 也收起。
+- 页面自上而下三块：风格描述、风格样板、成品示例。
+- 成品示例默认是缩略预览：按 1280 宽排版后整体缩放，可以滚动、可以点；点「全屏预览」按原尺寸铺满，Esc 退出。面板很窄时预览退到 768 宽。全屏里可以直接换风格，不用先退出。
+- 预览与全屏里的页内锚点就地滚动，不改地址栏，路由（`#/<风格>`）不会被冲掉。
+- 风格描述里的 `DESIGN.md` 默认收起，可以一键复制全文（复制不会顺带开合折叠面板）。
+- 换风格时内容区整棵重挂，上一套风格演示里点过的状态不会残留。
+
+## 基础组件
+
+`src/ui` 里的组件（`Button` `Field` `Check` `Switch` `Card` `Chip` `Alert` `Toast` `Avatar` `Table` `Progress` `Skeleton` `Nav` `Tabs` `Empty` `Menu`）样式全在 `ui.css`，同一份代码挂上不同风格的变量就是另一副样子。字阶用 `t-*` 辅助类（`t-caption`、`t-label`、`t-h2`…）。
+
+带 `data-surface` 的根元素就是一块按某套风格渲染的表面：`base.css` 给它底色、文字、纸纹、元素复位和标题的默认字阶，复位包在 `:where()` 里，零优先级，页面自己的规则总能覆盖。`data-style="<slug>"` 只用来限定某套成品示例自己的 CSS，样板页不带它，否则示例的规则会漏进样板页。
+
+## Token 约定
+
+front matter 按「组.键」拍平成 CSS 变量：`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`。必需的键列在 `src/tokens.ts` 的 `REQUIRED` 里；在已有的组里新增键不需要改展示站代码。`name` `en` `summary` `order` 是描述风格本身的键，不参与拍平。
+
+## 校验
+
+`bun run check` 会检查：每套风格目录里 `DESIGN.md` / `example.tsx` / `example.css` 齐全；`example.tsx` 根元素带 `data-surface` 与自己的 `data-style="<slug>"`；`REQUIRED` 里的 token 齐全、字阶的 `font` 指向存在的字族；`order` 是整数；关键前景 / 背景配对的对比度 ≥ 4.5。
