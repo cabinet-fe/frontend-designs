@@ -1,299 +1,247 @@
-import { useEffect, useState } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Avatar, Button, Card, Check, Chip, Empty, Field, Menu, Progress, Table, Tabs, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Table, Tabs, Toast } from '../../src/ui'
 
-const LINKS = [
-  { href: '#gear', label: '装备库' },
-  { href: '#terminal', label: '幸存者终端' },
-  { href: '#specs', label: '规格对比' },
-  { href: '#restock', label: '补货预约' },
+const NAV_LINKS = [
+  { href: '#terminal', label: '自检终端' },
+  { href: '#gear', label: '装备铭牌' },
+  { href: '#specs', label: '抗毁规格' },
+  { href: '#airdrop', label: '空投登记' },
+]
+
+interface GearSpec {
+  id: string
+  code: string
+  name: string
+  category: string
+  span: 'span-7' | 'span-5'
+  materialClass: 'mat-knurl' | 'mat-ceramic' | 'mat-fins' | 'mat-louver'
+  materialLabel: string
+  summary: string
+  chips: string[]
+  durability: number
+  mass: string
+  tempRange: string
+  tolerance: string
+  serviceCycle: string
+  spares: string
+  clearance: string
+}
+
+const GEAR_ITEMS: GearSpec[] = [
+  {
+    id: 'rf-m2',
+    code: 'RF-M2',
+    name: '折叠破拆工兵铲',
+    category: 'BREACHING · 破拆工具',
+    span: 'span-7',
+    materialClass: 'mat-knurl',
+    materialLabel: '65Mn 滚花淬火钢刃 · 52 HRC',
+    summary: '三段棘轮锁死机构，可作铲、镐与撬棍。山核桃木手柄与铲刃采用双销快拆，野外无焊接工具即可更换。',
+    chips: ['65Mn 锰钢', '740 g', '双销快拆'],
+    durability: 92,
+    mass: '740 g',
+    tempRange: '-40°C ~ +60°C',
+    tolerance: '轴向撬压载荷 2.4 kN',
+    serviceCycle: '每 180 次硬土作业后复紧销钉',
+    spares: 'SP-M2-BLADE / SP-M2-HICKORY',
+    clearance: 'BATCH-09 · 物理抗冲击合格',
+  },
+  {
+    id: 'rf-fp2',
+    code: 'RF-FP2',
+    name: '手压陶瓷净水杆',
+    category: 'HYDRATION · 单兵净水',
+    span: 'span-5',
+    materialClass: 'mat-ceramic',
+    materialLabel: '0.1 µm 烧结硅藻陶芯',
+    summary: '纯机械活塞加压，无需电池。混浊地表水经双级陶芯与活性碳柱直出可饮用水，可反冲洗复用。',
+    chips: ['0.1 µm 陶芯', '310 g', '无源加压'],
+    durability: 78,
+    mass: '310 g',
+    tempRange: '+2°C ~ +45°C',
+    tolerance: '累计额定滤水量 1,500 L',
+    serviceCycle: '每过滤 40 L 反冲洗一次',
+    spares: 'SP-FP2-CORE / SP-FP2-SEAL',
+    clearance: 'BATCH-09 · 生化微孔检定通过',
+  },
+  {
+    id: 'rf-bp4',
+    code: 'RF-BP4',
+    name: '阳极氧化野战蓄电箱',
+    category: 'POWER · 低温能源',
+    span: 'span-5',
+    materialClass: 'mat-fins',
+    materialLabel: '6061-T6 铝合金散热肋板',
+    summary: '48V 磷酸铁锂电芯配自加热保温套，支持折叠光伏阵列直充与短波电台直供，外壳抗踩踏。',
+    chips: ['48V 18Ah', '3.8 kg', 'IP68 密封'],
+    durability: 88,
+    mass: '3,800 g',
+    tempRange: '-35°C ~ +55°C',
+    tolerance: '1.5 m 跌落与 2.4 m 浸水防护',
+    serviceCycle: '每 30 天均衡充放校验一次',
+    spares: 'SP-BP4-BMS / SP-BP4-PORT',
+    clearance: 'BATCH-09 · 低温放电测试通过',
+  },
+  {
+    id: 'rf-fm9',
+    code: 'RF-FM9',
+    name: '双阀全视野防毒面具',
+    category: 'RESPIRATION · 呼吸防护',
+    span: 'span-7',
+    materialClass: 'mat-louver',
+    materialLabel: '丁基橡胶面罩 · 聚碳酸酯视窗',
+    summary: '左右对称 RD40 标准螺纹接口与低阻单向呼气阀，防雾涂层面窗在强沙尘与酸雾区保持清晰视野。',
+    chips: ['RD40 接口', '560 g', '单向气阀'],
+    durability: 94,
+    mass: '560 g',
+    tempRange: '-35°C ~ +55°C',
+    tolerance: '静态气密压差维持 > 98.5 kPa',
+    serviceCycle: '每次地面行动前做负压密合自检',
+    spares: 'SP-FM9-CANISTER / SP-FM9-VISOR',
+    clearance: 'BATCH-09 · 气密闭锁检定通过',
+  },
+]
+
+const SPEC_TABS: {
+  label: string
+  head: string[]
+  rows: string[][]
+  footnote: string
+}[] = [
+  {
+    label: '防护与呼吸系统',
+    head: ['型号', '自重', '工作温域', '核心防护指标', '标准备件码'],
+    rows: [
+      ['RF-FM9 防毒面具', '560 g', '-35°C ~ +55°C', 'RD40 双接口 · 静态气密 > 98.5 kPa', 'SP-FM9-CANISTER'],
+      ['RF-S4 密封滤罐', '290 g', '-35°C ~ +50°C', '0.1 µm HEPA + 浸渍活性炭层', 'SP-S4-RING'],
+      ['RF-G2 护目防尘罩', '185 g', '-40°C ~ +60°C', '3.2 mm 聚碳酸酯 · 抗风沙冲击', 'SP-G2-STRAP'],
+    ],
+    footnote: '所有密封橡胶件均采用耐寒丁基配方，出厂前经过 72 小时低温冷箱闭锁复测。',
+  },
+  {
+    label: '供电与信标链路',
+    head: ['型号', '自重', '工作温域', '电气与链路指标', '标准备件码'],
+    rows: [
+      ['RF-BP4 野战蓄电箱', '3,800 g', '-35°C ~ +55°C', '48V 18Ah LiFePO4 · IP68 防护', 'SP-BP4-BMS'],
+      ['RF-PV60 折叠光伏板', '1,420 g', '-30°C ~ +65°C', '60 W 单晶硅 · ETFE 防刮层压', 'SP-PV60-CABLE'],
+      ['RF-TX433 短波信标', '410 g', '-35°C ~ +55°C', '433.92 MHz · 12 W 脉冲定位发射', 'SP-TX-ANTENNA'],
+    ],
+    footnote: '短波信标在低电量状态下自动切换至 180 秒间隔脉冲模式，优先保障定位识别码发送。',
+  },
+  {
+    label: '破拆与净水工兵具',
+    head: ['型号', '自重', '工作温域', '力学与通量指标', '标准备件码'],
+    rows: [
+      ['RF-M2 折叠工兵铲', '740 g', '-40°C ~ +60°C', '65Mn 52 HRC · 轴向载荷 2.4 kN', 'SP-M2-BLADE'],
+      ['RF-FP2 手压净水杆', '310 g', '+2°C ~ +45°C', '0.1 µm 烧结陶芯 · 额定通量 1,500 L', 'SP-FP2-CORE'],
+      ['RF-PK3 钛合金锚桩', '220 g', '-50°C ~ +70°C', 'Ti-6Al-4V · 抗拔拉力 3.1 kN', 'SP-PK3-CLIP'],
+    ],
+    footnote: '金属结构件均取消涂装装饰层，仅作磷酸盐防锈钝化，保留冷轧金属本色与刻蚀编号。',
+  },
 ]
 
 export default function Example() {
+  const [selectedGearId, setSelectedGearId] = useState<string>(GEAR_ITEMS[0].id)
+  const [airdropTarget, setAirdropTarget] = useState<string>('')
+
+  const handleRequestAirdrop = (gearCode: string) => {
+    setAirdropTarget(gearCode)
+    const el = document.getElementById('airdrop')
+    el?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <article data-surface data-style="wasteland">
+      <TelemetryBar />
       <SiteNav />
       <main>
-        <Hero />
-        <Gear />
-        <Terminal />
-        <Specs />
-        <Voice />
-        <Restock />
+        <HeroTerminal />
+        <EquipmentMatrix selectedId={selectedGearId} onSelect={setSelectedGearId} onOrderGear={handleRequestAirdrop} />
+        <SpecsSection />
+        <AirdropSection prefilledGear={airdropTarget} />
       </main>
       <Footer />
-      <p className="colophon wrap">锈火 RUSTFIRE · 手艺比文明耐用</p>
     </article>
   )
 }
 
-/* 图标与插画 */
+/* 精密几何标识（24px 以下极简矢量，无任何具象简笔画） */
 
-/** 下拉箭头，窄屏菜单用 */
-function Chevron() {
+function StencilMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M2 8h4M18 8h4M12 2v4M12 18v4" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="8" y="8" width="8" height="8" fill="none" stroke="var(--color-primary)" strokeWidth="2" />
+      <path d="M7 17L17 7" stroke="var(--color-hazard)" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function ChevronIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" />
     </svg>
   )
 }
 
-/** 字标：一块切了角的铁牌，喷一把锈火 */
-function Mark() {
+function Rivets() {
   return (
-    <svg className="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
-      <path d="M3.5 3.5h19v19h-19z" fill="none" stroke="#D97C2E" strokeWidth="2" />
-      <path d="M13 6.5c3.2 2.8 4.2 5.3 2.5 7.6-1.1 1.5-3.6 1.6-4.7.2-1.5-2-.4-5 2.2-7.8z" fill="#F2B638" />
-      <path d="M7.5 19.5h7" stroke="#7C4517" strokeWidth="2" />
-    </svg>
+    <span className="rivets" aria-hidden="true">
+      <i className="rivet is-tl" />
+      <i className="rivet is-tr" />
+      <i className="rivet is-bl" />
+      <i className="rivet is-br" />
+    </span>
   )
 }
 
-/* 三件装备的硬线条图标，2px 描边、直角端点 */
-const glyphProps = {
-  className: 'gear-glyph',
-  viewBox: '0 0 48 48',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 3,
-  strokeLinecap: 'butt' as const,
-  strokeLinejoin: 'miter' as const,
-  'aria-hidden': true,
-}
+/* 顶部遥测条与铆钉导航 */
 
-function ShovelGlyph() {
+function TelemetryBar() {
   return (
-    <svg {...glyphProps}>
-      <path d="M18 5h12M24 5v14" />
-      <path d="M24 19c-7 0-11 6-11 13 0 6 4 9 11 9s11-3 11-9c0-7-4-13-11-13z" />
-      <circle cx="24" cy="19" r="2.5" />
-    </svg>
+    <div className="telemetry-bar">
+      <div className="wrap telemetry-inner">
+        <span className="telemetry-item">
+          <i className="telemetry-led" aria-hidden="true" />
+          CH-09 · 433.92 MHz
+        </span>
+        <span className="telemetry-item">BARO 98.4 kPa · AMBIENT -14°C</span>
+        <span className="telemetry-item">PM10 412 µg/m³ · OUTPOST 09</span>
+      </div>
+    </div>
   )
 }
-
-function FilterGlyph() {
-  return (
-    <svg {...glyphProps}>
-      <rect x="6" y="18" width="24" height="12" />
-      <path d="M12 18l6 12M20 18l6 12" strokeWidth="2" />
-      <path d="M30 24c6 0 8 4 8 10v4" />
-      <rect x="34" y="38" width="8" height="6" />
-    </svg>
-  )
-}
-
-function MaskGlyph() {
-  return (
-    <svg {...glyphProps}>
-      <circle cx="24" cy="22" r="13" />
-      <circle cx="19" cy="19" r="4" />
-      <circle cx="29" cy="19" r="4" />
-      <circle cx="24" cy="28" r="4.5" />
-      <path d="M11 16l-5-3M37 16l5-3" />
-    </svg>
-  )
-}
-
-/** 防毒面具 FM-9：挂在一块切角的铁板上。本风格的视觉锚点 */
-function MaskScene() {
-  return (
-    <svg
-      className="mask-art"
-      viewBox="0 0 720 620"
-      role="img"
-      aria-label="挂在铁板上的 FM-9 防毒面具：双镜片、锈橙滤罐、黄黑警示条纹和辐射标志"
-    >
-      <defs>
-        <linearGradient id="wasteland-shell" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3A2D21" />
-          <stop offset="1" stopColor="#2E241B" />
-        </linearGradient>
-        <pattern id="wasteland-stripes" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="36" height="36" fill="#1A1410" />
-          <rect width="18" height="36" fill="#F2B638" />
-        </pattern>
-      </defs>
-
-      {/* 背板：右下角被砸掉一角的铁板 */}
-      <polygon points="40,28 680,28 680,592 64,592 40,568" fill="#2E241B" stroke="#4A3A2A" strokeWidth="2" />
-      <g fill="#8C7961">
-        <circle cx="58" cy="46" r="4" />
-        <circle cx="662" cy="46" r="4" />
-        <circle cx="662" cy="574" r="4" />
-        <circle cx="86" cy="566" r="4" />
-      </g>
-
-      {/* 警示条纹带 */}
-      <rect x="40" y="76" width="640" height="30" fill="url(#wasteland-stripes)" />
-      <rect x="40" y="74" width="640" height="2" fill="#4A3A2A" />
-      <rect x="40" y="106" width="640" height="2" fill="#4A3A2A" />
-
-      {/* 喷漆模板字与规格刻线 */}
-      <text x="84" y="172" fontFamily="'Black Ops One', sans-serif" fontSize="46" letterSpacing="6" fill="#C79A2A" opacity="0.9">
-        FM-9
-      </text>
-      <g fill="#C0AC8E" opacity="0.55">
-        <rect x="84" y="188" width="120" height="8" />
-        <rect x="212" y="188" width="84" height="8" />
-        <rect x="304" y="188" width="100" height="8" />
-      </g>
-      <text
-        x="84"
-        y="240"
-        fontFamily="'Share Tech Mono', 'PingFang SC', 'Microsoft YaHei', monospace"
-        fontSize="15"
-        letterSpacing="3"
-        fill="#8C7961"
-      >
-        滤罐式防毒面具
-      </text>
-
-      {/* 背带与扣具 */}
-      <polygon points="232,300 88,258 88,318 236,352" fill="#2E241B" stroke="#4A3A2A" strokeWidth="3" />
-      <polygon points="488,300 632,258 632,318 484,352" fill="#2E241B" stroke="#4A3A2A" strokeWidth="3" />
-      <g fill="#3A2D21" stroke="#4A3A2A" strokeWidth="3">
-        <rect x="100" y="270" width="34" height="36" />
-        <rect x="586" y="270" width="34" height="36" />
-      </g>
-      <g fill="#8C7961">
-        <rect x="106" y="278" width="22" height="4" />
-        <rect x="106" y="290" width="22" height="4" />
-        <rect x="592" y="278" width="22" height="4" />
-        <rect x="592" y="290" width="22" height="4" />
-      </g>
-      <rect x="176" y="282" width="16" height="46" fill="#6E7842" stroke="#4A3A2A" strokeWidth="2" />
-      <rect x="528" y="282" width="16" height="46" fill="#6E7842" stroke="#4A3A2A" strokeWidth="2" />
-
-      {/* 面具壳体 */}
-      <path
-        d="M360 215C456 215 525 288 525 380C525 472 456 545 360 545C264 545 195 472 195 380C195 288 264 215 360 215Z"
-        fill="url(#wasteland-shell)"
-        stroke="#4A3A2A"
-        strokeWidth="4"
-      />
-      <path d="M262 288a128 128 0 0 1 52-46" fill="none" stroke="#E68D3F" strokeWidth="2" opacity="0.6" />
-      <path d="M472 500a128 128 0 0 1-40 26" fill="none" stroke="#E68D3F" strokeWidth="2" opacity="0.4" />
-
-      {/* 镜片 */}
-      <g>
-        <circle cx="296" cy="352" r="60" fill="#1A1410" stroke="#7C4517" strokeWidth="10" />
-        <circle cx="424" cy="352" r="60" fill="#1A1410" stroke="#7C4517" strokeWidth="10" />
-        <circle cx="296" cy="352" r="44" fill="none" stroke="#4A3A2A" strokeWidth="3" />
-        <circle cx="424" cy="352" r="44" fill="none" stroke="#4A3A2A" strokeWidth="3" />
-        <path d="M258 330a44 44 0 0 1 24-18" fill="none" stroke="#C0AC8E" strokeWidth="5" opacity="0.55" />
-        <path d="M386 330a44 44 0 0 1 24-18" fill="none" stroke="#C0AC8E" strokeWidth="5" opacity="0.55" />
-        <g fill="#C0AC8E">
-          <circle cx="296" cy="288" r="2.5" />
-          <circle cx="240" cy="376" r="2.5" />
-          <circle cx="424" cy="288" r="2.5" />
-          <circle cx="480" cy="376" r="2.5" />
-        </g>
-      </g>
-
-      {/* 鼻板 */}
-      <path d="M344 316h32v40q0 10-16 10t-16-10z" fill="#2E241B" stroke="#4A3A2A" strokeWidth="3" />
-
-      {/* 滤罐：锈橙漆面磨掉一半 */}
-      <circle cx="360" cy="470" r="58" fill="#D97C2E" stroke="#7C4517" strokeWidth="6" />
-      <path d="M322 438a56 56 0 0 1 76 0" fill="none" stroke="#E68D3F" strokeWidth="5" opacity="0.7" />
-      <rect x="330" y="440" width="60" height="9" rx="4.5" fill="#7C4517" />
-      <rect x="330" y="486" width="60" height="9" rx="4.5" fill="#7C4517" />
-      <circle cx="360" cy="468" r="8" fill="#1A1410" stroke="#7C4517" strokeWidth="3" />
-      <g fill="#7C4517">
-        <circle cx="360" cy="418" r="3" />
-        <circle cx="318" cy="490" r="3" />
-        <circle cx="402" cy="490" r="3" />
-      </g>
-
-      {/* 侧接口与发声阀 */}
-      <circle cx="478" cy="452" r="24" fill="#3A2D21" stroke="#4A3A2A" strokeWidth="4" />
-      <circle cx="478" cy="452" r="9" fill="#6E7842" stroke="#4A3A2A" strokeWidth="2" />
-      <circle cx="242" cy="452" r="20" fill="#1A1410" stroke="#4A3A2A" strokeWidth="4" />
-      <g stroke="#8C7961" strokeWidth="2">
-        <path d="M232 444h20M230 452h24M232 460h20" />
-      </g>
-
-      {/* 辐射标志牌 */}
-      <g transform="rotate(-5 560 160)">
-        <rect x="518" y="118" width="84" height="84" fill="#F2B638" stroke="#4A3A2A" strokeWidth="2.5" />
-        <g transform="translate(560 162)" fill="#1A1410">
-          <path d="M-10 -17.32A20 20 0 0 1 10 -17.32L3.5 -6.06A7 7 0 0 0 -3.5 -6.06Z" />
-          <path d="M-10 -17.32A20 20 0 0 1 10 -17.32L3.5 -6.06A7 7 0 0 0 -3.5 -6.06Z" transform="rotate(120)" />
-          <path d="M-10 -17.32A20 20 0 0 1 10 -17.32L3.5 -6.06A7 7 0 0 0 -3.5 -6.06Z" transform="rotate(240)" />
-          <circle r="5" />
-        </g>
-      </g>
-
-      {/* 吊牌：质检通过，绳挂在左下铆钉上 */}
-      <path d="M112 510L78 560" stroke="#8C7961" strokeWidth="2" />
-      <g transform="rotate(-7 150 524)">
-        <rect x="96" y="492" width="112" height="64" fill="#EFE6D4" stroke="#4A3A2A" strokeWidth="2" />
-        <circle cx="112" cy="510" r="5" fill="#1A1410" />
-        <text x="126" y="524" fontFamily="'Share Tech Mono', monospace" fontSize="17" letterSpacing="2" fill="#1A1410">
-          QC PASS
-        </text>
-        <text
-          x="126"
-          y="544"
-          fontFamily="'Share Tech Mono', 'PingFang SC', 'Microsoft YaHei', monospace"
-          fontSize="13"
-          fill="#1A1410"
-          opacity="0.7"
-        >
-          七号避难所 检
-        </text>
-      </g>
-
-      {/* 划痕与锈斑 */}
-      <g stroke="#C0AC8E" strokeWidth="1.5" opacity="0.4">
-        <path d="M606 318l44-22M96 420l44-22" />
-      </g>
-      <path d="M598 538q10-14 24-8 16 6 8 20-8 12-22 6-14-6-10-18z" fill="#7C4517" opacity="0.45" />
-      <ellipse cx="80" cy="252" rx="14" ry="9" fill="#7C4517" opacity="0.4" />
-      <text
-        x="470"
-        y="578"
-        fontFamily="'Share Tech Mono', monospace"
-        fontSize="13"
-        letterSpacing="2"
-        fill="#8C7961"
-        opacity="0.8"
-      >
-        RUSTFIRE SUPPLY
-      </text>
-    </svg>
-  )
-}
-
-/* 页面区块 */
 
 function SiteNav() {
   return (
     <header className="nav-wrap">
       <nav className="nav wrap" aria-label="主导航">
         <a className="brand" href="#">
-          <Mark />
-          <span className="brand-cn">锈火</span>
-          <span className="brand-en">RUSTFIRE</span>
+          <StencilMark />
+          <span className="brand-word">RUSTFIRE 09</span>
+          <span className="brand-sub">FIELD MANUAL</span>
         </a>
         <ul className="nav-links">
-          {LINKS.map(({ href, label }) => (
+          {NAV_LINKS.map(({ href, label }) => (
             <li key={href}>
               <a href={href}>{label}</a>
             </li>
           ))}
         </ul>
-        <Button href="#gear" small className="nav-cta">
-          进入商店
+        <Button href="#airdrop" small className="nav-cta">
+          空投申报
         </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
-          {LINKS.map(({ href, label }) => (
+        <Menu className="menu" label="导航菜单" icon={<ChevronIcon />}>
+          {NAV_LINKS.map(({ href, label }) => (
             <a key={href} className="menu-link" href={href}>
               {label}
             </a>
           ))}
-          <Button href="#gear" className="menu-cta">
-            进入商店
+          <Button href="#airdrop" small className="menu-cta">
+            空投申报
           </Button>
         </Menu>
       </nav>
@@ -301,276 +249,469 @@ function SiteNav() {
   )
 }
 
-function Hero() {
+/* Hero：粗野工业双栏 + 野外生存自检终端 */
+
+function HeroTerminal() {
+  const [sealValve, setSealValve] = useState(true)
+  const [solarArray, setSolarArray] = useState(true)
+  const [beacon433, setBeacon433] = useState(false)
+  const [logSeq, setLogSeq] = useState(4)
+  const [lastAction, setLastAction] = useState('INITIAL BOOT · BATCH 09 SELF-CHECK READY')
+
+  const onlineCount = Number(sealValve) + Number(solarArray) + Number(beacon433)
+  const readiness = (sealValve ? 38 : 0) + (solarArray ? 34 : 0) + (beacon433 ? 28 : 0)
+
+  const sealReading = sealValve ? 96 : 18
+  const powerReading = solarArray ? 88 : 14
+  const beaconReading = beacon433 ? 92 : 8
+
+  const alertState = useMemo(() => {
+    if (onlineCount === 3) {
+      return {
+        tone: 'success' as const,
+        code: 'CLEARANCE GREEN',
+        text: '全链路自检通过，气密、供电与短波信标均已锁定，具备地面长距勘测条件。',
+      }
+    }
+    if (onlineCount === 0) {
+      return {
+        tone: 'danger' as const,
+        code: 'LOCKDOWN RED',
+        text: '核心防护、供电与短波信标全部离线。严禁开启气闸舱门或离开掩体。',
+      }
+    }
+    return {
+      tone: 'info' as const,
+      code: 'DEGRADED AMBER',
+      text: `当前 ${onlineCount}/3 子系统在线，建议仅限掩体周边 800 米内短距巡检。`,
+    }
+  }, [onlineCount])
+
+  const consoleLogs = [
+    `[${String(logSeq - 2).padStart(2, '0')}] SEAL-VALVE : ${sealValve ? '闭锁正常 · 压差 99.2 kPa' : '旁通开启 · HEPA 过滤降级'}`,
+    `[${String(logSeq - 1).padStart(2, '0')}] SOLAR-ARRAY: ${solarArray ? '48.2V 稳压输出 · 负载正常' : '阵列断开 · 仅余备用电容'}`,
+    `[${String(logSeq).padStart(2, '0')}] BEACON-433 : ${beacon433 ? '12W 脉冲载波发射中' : '射频静默 · 处于待机接收'}`,
+    `[SYS] ${lastAction}`,
+  ]
+
+  const toggleSubsystem = (label: string, nextValue: boolean, setter: (value: boolean) => void) => {
+    setter(nextValue)
+    setLogSeq((prev) => prev + 1)
+    setLastAction(`${label} -> ${nextValue ? 'ENGAGED (ONLINE)' : 'ISOLATED (STANDBY)'}`)
+  }
+
   return (
-    <section className="hero wrap">
+    <section className="hero wrap" id="terminal">
       <div className="hero-copy">
         <p className="eyebrow">
-          <span className="eyebrow-flag" aria-hidden="true" />
-          RUSTFIRE · 求生装备与防护
+          <span className="hazard-chip" aria-hidden="true" />
+          RUSTFIRE 09 · 荒原勘测工兵手册 · REV.09
         </p>
-        <h1>活过下一个冬天。</h1>
-        <p className="lede">铲、净水、面具。出厂前砸过、泡过、冻过——到你手里，就是能用的家伙。</p>
-        <Button href="#gear">看看家伙</Button>
-        <p className="hero-spec">批次 011 · 件件通过砸、泡、冻三关</p>
-      </div>
-      <figure className="crate-wrap hero-art">
-        <div className="crate hero-plate">
-          <MaskScene />
+        <h1 className="hero-title">
+          <span className="hero-title-en">RUSTFIRE 09</span>
+          <span className="hero-title-cn">寒铁铸甲，信号穿透荒原。</span>
+        </h1>
+        <p className="lede">
+          第四勘测工兵队制式装备图鉴与野外硬件自检台。每一块冷轧钢板与机械阀体均在低温沙暴箱完成闭锁测试，支持前线无焊拆换。
+        </p>
+        <div className="hero-actions">
+          <Button href="#gear">查阅装备铭牌</Button>
+          <Button href="#specs" variant="secondary">
+            抗毁规格表
+          </Button>
         </div>
-      </figure>
+        <dl className="hero-meta">
+          <div>
+            <dt>编队代号</dt>
+            <dd>CORPS RF-09-ENG</dd>
+          </div>
+          <div>
+            <dt>作业温域</dt>
+            <dd>-35°C TO +55°C</dd>
+          </div>
+          <div>
+            <dt>信标频段</dt>
+            <dd>433.92 MHz TX</dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* 右侧：纯 CSS 铆钉冷轧钢板「野外生存自检终端」 */}
+      <aside className="steel-terminal" aria-label="野外生存自检终端">
+        <Rivets />
+        <div className="hazard-bar" aria-hidden="true" />
+
+        <div className="term-header">
+          <div>
+            <span className="term-kicker">RF-09 SELF-DIAGNOSTIC UNIT</span>
+            <h2 className="term-heading">野外生存自检终端</h2>
+          </div>
+          <div className={`term-status is-${alertState.tone}`}>
+            <span className="term-lamp" aria-hidden="true" />
+            <span>{alertState.code}</span>
+          </div>
+        </div>
+
+        {/* 3 路真实可交互硬件 Switch */}
+        <div className="term-switches" role="group" aria-label="硬件子系统自检开关">
+          <div className={`switch-row ${sealValve ? 'is-on' : ''}`}>
+            <div className="switch-info">
+              <span className="switch-title">主滤芯密封阀</span>
+              <span className="switch-code">SEAL-VALVE · 0.1µm HEPA (+38%)</span>
+            </div>
+            <div className="switch-ctrl">
+              <span className="switch-state">{sealValve ? 'ONLINE' : 'BYPASS'}</span>
+              <Switch
+                aria-label="主滤芯密封阀"
+                checked={sealValve}
+                onChange={(e) => toggleSubsystem('SEAL-VALVE', e.target.checked, setSealValve)}
+              />
+            </div>
+          </div>
+
+          <div className={`switch-row ${solarArray ? 'is-on' : ''}`}>
+            <div className="switch-info">
+              <span className="switch-title">太阳能蓄电阵列</span>
+              <span className="switch-code">SOLAR-ARRAY · 48V LiFePO4 (+34%)</span>
+            </div>
+            <div className="switch-ctrl">
+              <span className="switch-state">{solarArray ? 'ONLINE' : 'OFFLINE'}</span>
+              <Switch
+                aria-label="太阳能蓄电阵列"
+                checked={solarArray}
+                onChange={(e) => toggleSubsystem('SOLAR-ARRAY', e.target.checked, setSolarArray)}
+              />
+            </div>
+          </div>
+
+          <div className={`switch-row ${beacon433 ? 'is-on' : ''}`}>
+            <div className="switch-info">
+              <span className="switch-title">433MHz 短波信标</span>
+              <span className="switch-code">BEACON-433 · 12W TX (+28%)</span>
+            </div>
+            <div className="switch-ctrl">
+              <span className="switch-state">{beacon433 ? 'ONLINE' : 'SILENT'}</span>
+              <Switch
+                aria-label="433MHz 短波信标"
+                checked={beacon433}
+                onChange={(e) => toggleSubsystem('BEACON-433', e.target.checked, setBeacon433)}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 综合耐久度与多段 Progress */}
+        <div className="term-telemetry">
+          <div className="term-readout-block">
+            <span className="term-readout-label">综合就绪耐久度 · COMPOSITE READINESS</span>
+            <div className="term-readout-row">
+              <span className="term-readout-num">{readiness}%</span>
+              <span className="term-readout-sub">{onlineCount} / 3 链路激活</span>
+            </div>
+          </div>
+
+          <div className="term-meters">
+            <div className="meter-row">
+              <span>气密压差</span>
+              <Progress value={sealReading} tone="accent" />
+              <span className="meter-val">{sealReading}%</span>
+            </div>
+            <div className="meter-row">
+              <span>供电余量</span>
+              <Progress value={powerReading} tone="primary" />
+              <span className="meter-val">{powerReading}%</span>
+            </div>
+            <div className="meter-row">
+              <span>信标增益</span>
+              <Progress value={beaconReading} tone="neutral" />
+              <span className="meter-val">{beaconReading}%</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 实时控制台自检日志流 */}
+        <div className="term-console" aria-live="polite">
+          {consoleLogs.map((line, index) => (
+            <p key={index} className="console-line">
+              {line}
+            </p>
+          ))}
+        </div>
+
+        <Alert tone={alertState.tone}>{alertState.text}</Alert>
+        <div className="hazard-bar is-slim" aria-hidden="true" />
+      </aside>
     </section>
   )
 }
 
-function Gear() {
+/* 01 · 非对称工业铭牌装备矩阵 + 铭牌详规检验台 */
+
+function EquipmentMatrix({
+  selectedId,
+  onSelect,
+  onOrderGear,
+}: {
+  selectedId: string
+  onSelect: (id: string) => void
+  onOrderGear: (code: string) => void
+}) {
+  const activeItem = GEAR_ITEMS.find((item) => item.id === selectedId) ?? GEAR_ITEMS[0]
+
   return (
     <section className="gear wrap" id="gear">
       <header className="section-head">
         <p className="eyebrow">
-          <span className="eyebrow-flag" aria-hidden="true" />
-          01 · 装备库
+          <span className="hazard-chip" aria-hidden="true" />
+          01 · 工业铭牌装备矩阵
         </p>
-        <h2>挑趁手的。</h2>
-        <p className="section-note">件件能修，件件有编号。修不了的，说明你该再备一把。</p>
+        <h2>冷轧定型，模块化配发。</h2>
+        <p className="section-note">
+          放弃涂装与虚饰，以钢板压印材质识别纹路区分工种。点击任意装备铭牌，下方检验台同步调出其出厂公差与备件编码。
+        </p>
       </header>
-      <div className="gear-grid">
-        <div className="crate-wrap gear-a">
-          <Card hover className="crate gear-card">
-            <div className="gear-top">
-              <ShovelGlyph />
-              <span className="gear-code">M-2</span>
-            </div>
-            <h3>工兵铲 · 折叠式</h3>
-            <p className="gear-note">锰钢铲刃，砍、撬、剁都行。柄是整根山核桃木，断了能换，别将就。</p>
-            <div className="gear-chips">
-              <Chip>锰钢铲刃</Chip>
-              <Chip>740 g</Chip>
-              <Chip variant="highlight">可换件</Chip>
-            </div>
-            <div className="gear-dur">
-              <span className="gear-dur-label">耐久</span>
-              <Progress value={86} className="gear-bar" />
-              <span className="gear-num">86</span>
-            </div>
-            <div className="gear-buy">
-              <span className="gear-price">¥268</span>
-              <Button variant="tonal" small>
-                加入装备清单
-              </Button>
-            </div>
-          </Card>
-        </div>
 
-        <div className="crate-wrap gear-b">
-          <Card hover className="crate gear-card">
-            <div className="gear-top">
-              <FilterGlyph />
-              <span className="gear-code">FP-2</span>
-            </div>
-            <h3>净水杆 · 手压式</h3>
-            <p className="gear-note">陶芯滤到 0.1 微米，泥水进去，能喝的水出来。不用电源，手劲就够。</p>
-            <div className="gear-chips">
-              <Chip>陶芯滤芯</Chip>
-              <Chip>咬嘴可换</Chip>
-              <Chip variant="highlight">无需电源</Chip>
-            </div>
-            <div className="gear-dur">
-              <span className="gear-dur-label">耐久</span>
-              <Progress value={72} className="gear-bar" />
-              <span className="gear-num">72</span>
-            </div>
-            <div className="gear-buy">
-              <span className="gear-price">¥189</span>
-              <Button variant="tonal" small>
-                加入装备清单
-              </Button>
-            </div>
-          </Card>
-        </div>
+      <div className="gear-matrix">
+        {GEAR_ITEMS.map((item) => {
+          const isSelected = item.id === selectedId
+          return (
+            <Card
+              key={item.id}
+              hover
+              className={`nameplate ${item.span} ${isSelected ? 'is-selected' : ''}`}
+            >
+              <Rivets />
+              <div className={`plate-texture ${item.materialClass}`}>
+                <span className="plate-mat-label">{item.materialLabel}</span>
+                <span className="plate-serial">{item.code}</span>
+              </div>
 
-        <div className="crate-wrap gear-c">
-          <Card hover className="crate gear-card gear-wide">
-            <div className="gear-glyph-box">
-              <MaskGlyph />
-            </div>
-            <div className="gear-wide-body">
-              <div className="gear-top">
-                <h3>防毒面具 · 滤罐式</h3>
-                <span className="gear-code">FM-9</span>
-              </div>
-              <p className="gear-note">全景镜片，单向气阀。滤罐全店通用，上地面之前，先试密合。</p>
-              <div className="gear-chips">
-                <Chip>全景镜片</Chip>
-                <Chip>气阀单向</Chip>
-                <Chip variant="highlight">滤罐通用</Chip>
-              </div>
-              <div className="gear-buy">
-                <div className="gear-dur">
-                  <span className="gear-dur-label">耐久</span>
-                  <Progress value={91} className="gear-bar" />
-                  <span className="gear-num">91</span>
+              <div className="plate-body">
+                <div className="plate-head">
+                  <span className="plate-cat">{item.category}</span>
+                  <h3>{item.name}</h3>
                 </div>
-                <span className="gear-price">¥345</span>
-                <Button variant="tonal" small>
-                  加入装备清单
-                </Button>
+                <p className="plate-desc">{item.summary}</p>
+                <div className="plate-chips">
+                  {item.chips.map((chip, idx) => (
+                    <Chip key={chip} variant={idx === 2 ? 'highlight' : isSelected ? 'selected' : 'default'}>
+                      {chip}
+                    </Chip>
+                  ))}
+                </div>
+                <div className="plate-foot">
+                  <div className="plate-dur">
+                    <span className="dur-label">结构耐久</span>
+                    <Progress value={item.durability} tone={isSelected ? 'primary' : 'accent'} />
+                    <span className="dur-val">{item.durability}</span>
+                  </div>
+                  <Button
+                    small
+                    variant={isSelected ? 'primary' : 'tonal'}
+                    onClick={() => onSelect(item.id)}
+                  >
+                    {isSelected ? '已锁定详规' : '调取铭牌详规'}
+                  </Button>
+                </div>
               </div>
-            </div>
-          </Card>
+            </Card>
+          )
+        })}
+      </div>
+
+      {/* 铭牌详规检验台 */}
+      <div className="specimen-bench" aria-live="polite">
+        <Rivets />
+        <div className="bench-top">
+          <div>
+            <span className="bench-kicker">INSPECTION BENCH · 铭牌详规检验台</span>
+            <h3 className="bench-title">
+              {activeItem.code} · {activeItem.name}
+            </h3>
+          </div>
+          <Chip variant="selected">{activeItem.clearance}</Chip>
+        </div>
+
+        <dl className="bench-grid">
+          <div className="bench-cell">
+            <dt>整备自重</dt>
+            <dd>{activeItem.mass}</dd>
+          </div>
+          <div className="bench-cell">
+            <dt>作业温域</dt>
+            <dd>{activeItem.tempRange}</dd>
+          </div>
+          <div className="bench-cell">
+            <dt>极限公差</dt>
+            <dd>{activeItem.tolerance}</dd>
+          </div>
+          <div className="bench-cell">
+            <dt>维护周期</dt>
+            <dd>{activeItem.serviceCycle}</dd>
+          </div>
+          <div className="bench-cell">
+            <dt>前线备件码</dt>
+            <dd>{activeItem.spares}</dd>
+          </div>
+        </dl>
+
+        <div className="bench-actions">
+          <span className="bench-note">支持批次 09 伞降或低空掠投直配至前哨扇区</span>
+          <Button small variant="secondary" onClick={() => onOrderGear(activeItem.code)}>
+            将该型号写入空投清单
+          </Button>
         </div>
       </div>
     </section>
   )
 }
 
-function Terminal() {
-  const [tab, setTab] = useState(0)
-  const [synced, setSynced] = useState(false)
+/* 02 · 抗毁规格对照表 */
 
-  useEffect(() => {
-    if (!synced) return
-    const timer = setTimeout(() => setSynced(false), 2600)
-    return () => clearTimeout(timer)
-  }, [synced])
+function SpecsSection() {
+  const [activeTab, setActiveTab] = useState(0)
+  const current = SPEC_TABS[activeTab]
 
   return (
-    <section className="terminal wrap" id="terminal">
-      <header className="section-head">
-        <p className="eyebrow">
-          <span className="eyebrow-flag" aria-hidden="true" />
-          02 · 幸存者终端
-        </p>
-        <h2>七号避难所，实时。</h2>
-      </header>
-      <div className="crate-wrap term-wrap">
-        <Card className="crate term-card">
-          <div className="term-head">
-            <span className="term-title">SHELTER-07 终端</span>
-            <span className="term-lamp" aria-hidden="true" />
+    <section className="specs wrap" id="specs">
+      <div className="specs-layout">
+        <div className="specs-copy">
+          <p className="eyebrow">
+            <span className="hazard-chip" aria-hidden="true" />
+            02 · 抗毁规格对照
+          </p>
+          <h2>物理参数公开，拒绝口头承诺。</h2>
+          <p>
+            按子系统切换工程台账。表中每一项载荷、通量与温域数值均可溯源至第七号环境实验舱的破坏性抽检记录。
+          </p>
+          <div className="specs-ruler" aria-hidden="true">
+            <span>00</span>
+            <span>25</span>
+            <span>50</span>
+            <span>75</span>
+            <span>100 kN</span>
           </div>
-          <Tabs items={['补给', '装备', '日志']} value={tab} onChange={setTab} className="term-tabs" />
-          <div className="term-screen">
-            <span className="term-scan" aria-hidden="true" />
-            {tab === 0 && (
-              <div className="term-panel">
-                <div className="term-readout">
-                  <span className="term-readout-num">-11°C</span>
-                  <span className="term-readout-label">地面 · 实时</span>
-                </div>
-                <div className="term-supply">
-                  <div className="term-row">
-                    <span>饮用水</span>
-                    <Progress value={64} />
-                    <span className="term-num">64%</span>
-                  </div>
-                  <div className="term-row">
-                    <span>罐头</span>
-                    <Progress value={41} />
-                    <span className="term-num">41%</span>
-                  </div>
-                  <div className="term-row">
-                    <span>药品</span>
-                    <Progress value={77} />
-                    <span className="term-num">77%</span>
-                  </div>
-                </div>
-                <Alert tone="danger">辐射水平升高。非必要，别上地面。</Alert>
-              </div>
-            )}
-            {tab === 1 && (
-              <div className="term-panel term-checks">
-                <Check type="checkbox" defaultChecked>
-                  铲刃已磨，木柄上过油
-                </Check>
-                <Check type="checkbox" defaultChecked>
-                  滤罐余量够撑两周
-                </Check>
-                <Check type="checkbox">手摇发电机的电容鼓包了，等下一批货</Check>
-              </div>
-            )}
-            {tab === 2 && (
-              <Empty className="term-empty">
-                <p className="t-body">日志烧掉取暖了。</p>
-                <p className="t-caption">天冷，优先级就是这么定的。</p>
-              </Empty>
-            )}
+        </div>
+
+        <Card className="specs-panel">
+          <Rivets />
+          <Tabs
+            items={SPEC_TABS.map((t) => t.label)}
+            value={activeTab}
+            onChange={setActiveTab}
+            className="specs-tabs"
+          />
+          <div className="table-scroll">
+            <Table head={current.head} body={current.rows} />
           </div>
-          <div className="term-foot">
-            {synced && <Toast>&gt;&gt; 卫星连上了。带宽留给更急的人，日志下次一起发。</Toast>}
-            <Button variant="secondary" small onClick={() => setSynced(true)}>
-              同步日志
-            </Button>
-          </div>
+          <p className="specs-footnote">{current.footnote}</p>
         </Card>
       </div>
     </section>
   )
 }
 
-function Specs() {
+/* 03 · 补给空投坐标登记单 */
+
+function AirdropSection({ prefilledGear }: { prefilledGear: string }) {
+  const [callsign, setCallsign] = useState('')
+  const [sector, setSector] = useState('')
+  const [dropMode, setDropMode] = useState<'parachute' | 'lowpass'>('parachute')
+  const [confirmed, setConfirmed] = useState(false)
+  const [errors, setErrors] = useState<{ callsign?: string; sector?: string; confirmed?: string }>({})
+  const [dispatchToast, setDispatchToast] = useState<string | null>(null)
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    const nextErrors: { callsign?: string; sector?: string; confirmed?: string } = {}
+
+    if (!callsign.trim()) nextErrors.callsign = '必须填写前哨或工兵分队呼号'
+    if (!sector.trim()) nextErrors.sector = '必须输入有效网格坐标（如 N34-E108 · B4）'
+    if (!confirmed) nextErrors.confirmed = '请确认已完成地面风速与信标频段核对'
+
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
+    const modeText = dropMode === 'parachute' ? '高空降落伞空投' : '固定翼低空掠投'
+    const gearTag = prefilledGear ? ` · 指定器材 ${prefilledGear}` : ''
+    setDispatchToast(
+      `>> 空投指令已写入批次 09 队列 · 呼号 ${callsign.trim().toUpperCase()} · 坐标 ${sector.trim().toUpperCase()} · ${modeText}${gearTag}`
+    )
+  }
+
   return (
-    <section className="specs wrap" id="specs">
-      <div className="specs-grid">
-        <div className="specs-copy">
+    <section className="airdrop wrap" id="airdrop">
+      <div className="airdrop-panel">
+        <Rivets />
+        <div className="airdrop-copy">
           <p className="eyebrow">
-            <span className="eyebrow-flag" aria-hidden="true" />
-            03 · 规格对比
+            <span className="hazard-chip" aria-hidden="true" />
+            03 · 补给空投坐标登记
           </p>
-          <h2>数字说话，别的免谈。</h2>
-          <p>三件主力装备的重量、耐久、可换件，全写在明面上。表里看中的，店里都有。</p>
-          <span className="specs-flag" aria-hidden="true" />
-        </div>
-        <div className="crate-wrap">
-          <Card className="crate specs-card">
-            <div className="table-scroll">
-              <Table
-                head={['装备', '自重', '耐久评级', '可换件']}
-                body={[
-                  ['M-2 工兵铲', '740 g', 'A', '铲刃、木柄'],
-                  ['FP-2 净水杆', '310 g', 'B', '滤芯、咬嘴'],
-                  ['FM-9 防毒面具', '560 g', 'A', '滤罐、镜片'],
-                ]}
-              />
+          <h2>前线物资直投队列。</h2>
+          <p>
+            登记外勤小队呼号与扇区坐标，运输机将在下一个气象窗口完成盲投。仅接收纯文本遥测指令，不作冗余回执。
+          </p>
+          {prefilledGear && (
+            <div className="prefill-badge">
+              <span>已挂载器材编号：</span>
+              <Chip variant="selected">{prefilledGear}</Chip>
             </div>
-            <p className="specs-footnote">耐久评级：A 按五年硬用测的，B 按两年。评级都是砸出来的，不是填的。</p>
-          </Card>
+          )}
         </div>
-      </div>
-    </section>
-  )
-}
 
-function Voice() {
-  return (
-    <section className="voice wrap">
-      <figure className="voice-card">
-        <span className="voice-flag" aria-hidden="true" />
-        <blockquote>去年雪把门堵了三天，是这把铲开的路。铲到现在没散架，人也是。</blockquote>
-        <figcaption>
-          <Avatar>魏</Avatar>
-          <span>老魏 · 七号避难所值夜的人</span>
-        </figcaption>
-      </figure>
-    </section>
-  )
-}
+        <form className="airdrop-form" onSubmit={handleSubmit} noValidate>
+          <Field
+            label="勘测分队呼号 · CALLSIGN"
+            placeholder="RF-09-KESTREL"
+            value={callsign}
+            onChange={(e) => setCallsign(e.target.value)}
+            error={errors.callsign}
+            helper={!errors.callsign ? '格式示例：RF-09-KESTREL 或 OUTPOST-04' : undefined}
+          />
+          <Field
+            label="空投扇区坐标 · SECTOR GRID"
+            placeholder="N34-E108 · B4"
+            value={sector}
+            onChange={(e) => setSector(e.target.value)}
+            error={errors.sector}
+            helper={!errors.sector ? '请确保着陆区半径 80 m 内无高压输电残骸' : undefined}
+          />
 
-function Restock() {
-  return (
-    <section className="restock wrap" id="restock">
-      <div className="crate-wrap">
-        <div className="crate restock-card">
-          <div className="restock-copy">
-            <p className="eyebrow">04 · 补货预约</p>
-            <h2>下一批货，在路上。</h2>
-            <p>滤罐、碘片、防潮火柴。到了就发一次通告，不发广告。</p>
+          <div className="drop-modes" role="radiogroup" aria-label="空投投放方式">
+            <Check
+              type="radio"
+              name="dropMode"
+              checked={dropMode === 'parachute'}
+              onChange={() => setDropMode('parachute')}
+            >
+              高空降落伞空投（适用重型蓄电箱）
+            </Check>
+            <Check
+              type="radio"
+              name="dropMode"
+              checked={dropMode === 'lowpass'}
+              onChange={() => setDropMode('lowpass')}
+            >
+              固定翼低空掠投（适用单兵工具组）
+            </Check>
           </div>
-          <form className="restock-form" onSubmit={(event) => event.preventDefault()}>
-            <Field label="通讯邮箱" type="email" placeholder="you@shelter-07.dz" helper="只发补货通告。弹药广告也没有。" />
-            <Button type="submit">留个信箱</Button>
-          </form>
-        </div>
+
+          <div className="confirm-wrap">
+            <Check
+              type="checkbox"
+              checked={confirmed}
+              onChange={(e) => setConfirmed(e.target.checked)}
+            >
+              已核对地面风速低于 14 m/s 并开启 433.92 MHz 引导信标
+            </Check>
+            {errors.confirmed && <p className="confirm-error t-caption">{errors.confirmed}</p>}
+          </div>
+
+          <Button type="submit">确认登记空投坐标</Button>
+
+          {dispatchToast && <Toast className="airdrop-toast">{dispatchToast}</Toast>}
+        </form>
       </div>
     </section>
   )
@@ -581,21 +722,17 @@ function Footer() {
     <footer className="footer wrap">
       <div className="footer-brand">
         <a className="brand" href="#">
-          <Mark />
-          <span className="brand-cn">锈火</span>
-          <span className="brand-en">RUSTFIRE</span>
+          <StencilMark />
+          <span className="brand-word">RUSTFIRE 09</span>
         </a>
-        <p>出厂就带划痕。</p>
+        <p className="footer-note">COLD-ROLLED FIELD SYSTEMS · 批次 09 制式装备档案</p>
       </div>
       <ul className="footer-links">
-        {LINKS.map(({ href, label }) => (
+        {NAV_LINKS.map(({ href, label }) => (
           <li key={href}>
             <a href={href}>{label}</a>
           </li>
         ))}
-        <li>
-          <a href="#">写信给七号避难所</a>
-        </li>
       </ul>
     </footer>
   )

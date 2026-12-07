@@ -3,36 +3,208 @@ import '../../src/ui'
 import './example.css'
 import {
   Alert,
-  Avatar,
   Button,
-  Card,
   Check,
   Chip,
+  Empty,
   Field,
   Menu,
   Progress,
   Switch,
+  Table,
   Tabs,
   Toast,
 } from '../../src/ui'
 
-const LINKS = [
-  { href: '#hot', label: '本周热门' },
-  { href: '#how', label: '怎么玩' },
-  { href: '#say', label: '玩家说' },
+type StageId = 'magenta' | 'cobalt' | 'lime'
+
+interface StageTicket {
+  id: StageId
+  label: string
+  code: string
+  title: string
+  subtitle: string
+  time: string
+  venue: string
+  soundSystem: string
+  capacityLabel: string
+  load: number
+  serial: string
+  bars: number[]
+}
+
+const STAGES: StageTicket[] = [
+  {
+    id: 'magenta',
+    label: '洋红主舞台',
+    code: 'STG-01',
+    title: '洋红主舞台 · 穹顶脉冲',
+    subtitle: 'MAIN DOME / 视听现场',
+    time: '10.16 — 10.18 · 19:30–23:00',
+    venue: '西岸穹顶主仓库',
+    soundSystem: '四声道线阵低音 · 104 dB 校准',
+    capacityLabel: '当前席位占用',
+    load: 84,
+    serial: 'PLS-26-M01-884',
+    bars: [3, 1, 4, 2, 1, 3, 2, 4, 1, 2, 3, 1, 4, 2, 1, 3, 2, 1, 4, 2],
+  },
+  {
+    id: 'cobalt',
+    label: '钴蓝黑胶屋',
+    code: 'STG-02',
+    title: '钴蓝黑胶屋 · 地下模拟',
+    subtitle: 'VINYL VAULT / 全模拟声场',
+    time: '10.16 — 10.18 · 15:00–21:30',
+    venue: '油罐 4 号地下室',
+    soundSystem: '号角全频双声道 · 纯模拟直驱',
+    capacityLabel: '当前席位占用',
+    load: 62,
+    serial: 'PLS-26-C02-419',
+    bars: [2, 3, 1, 4, 2, 1, 4, 2, 3, 1, 2, 4, 1, 3, 2, 1, 3, 4, 1, 2],
+  },
+  {
+    id: 'lime',
+    label: '柠檬市集',
+    code: 'STG-03',
+    title: '柠檬市集 · 声学与纸本',
+    subtitle: 'OPEN YARD / 独立出版与合成器',
+    time: '10.16 — 10.18 · 12:00–20:00',
+    venue: '滨江露天广场',
+    soundSystem: '开放式模块化工作台 · 16 组摊位',
+    capacityLabel: '日间入场热度',
+    load: 71,
+    serial: 'PLS-26-L03-702',
+    bars: [4, 2, 1, 3, 2, 4, 1, 2, 1, 3, 4, 2, 3, 1, 2, 4, 1, 3, 2, 1],
+  },
 ]
 
-const TICKER = ['这周末出门就有事干', '免费好玩', '带朋友来', '票根攒进站里', '下雨也有室内场']
+const DAYS = ['全部日程', '10.16 周五', '10.17 周六', '10.18 周日'] as const
 
-/* 图标与贴纸 */
+interface LineupSession {
+  id: string
+  day: (typeof DAYS)[number]
+  time: string
+  stage: StageId
+  stageName: string
+  artist: string
+  setTitle: string
+  format: string
+  accent: 'magenta' | 'cobalt' | 'lime' | 'yellow' | 'tangerine'
+  available: boolean
+  span: 'wide' | 'narrow'
+}
 
-function Smile({ className }: { className?: string }) {
+const LINEUP: LineupSession[] = [
+  {
+    id: 's1',
+    day: '10.16 周五',
+    time: '20:30–22:00',
+    stage: 'magenta',
+    stageName: '洋红主舞台',
+    artist: '林屿与脉冲弦乐组',
+    setTitle: '高饱和波形切片（首演）',
+    format: '模块化合成器 × 八人弦乐四声道',
+    accent: 'magenta',
+    available: true,
+    span: 'wide',
+  },
+  {
+    id: 's2',
+    day: '10.16 周五',
+    time: '18:00–19:30',
+    stage: 'cobalt',
+    stageName: '钴蓝黑胶屋',
+    artist: 'Kuroda Modular',
+    setTitle: '1978 东京磁带环路重构',
+    format: '双黑胶唱机 × 盘式磁带延时',
+    accent: 'cobalt',
+    available: true,
+    span: 'narrow',
+  },
+  {
+    id: 's3',
+    day: '10.17 周六',
+    time: '14:30–16:30',
+    stage: 'lime',
+    stageName: '柠檬市集',
+    artist: '南岸印物社 × 声波出版局',
+    setTitle: '丝网印黑胶封套即时工作坊',
+    format: '现场套色压印 · 可带走限定海报',
+    accent: 'lime',
+    available: true,
+    span: 'narrow',
+  },
+  {
+    id: 's4',
+    day: '10.17 周六',
+    time: '21:00–22:45',
+    stage: 'magenta',
+    stageName: '洋红主舞台',
+    artist: 'Mona Vance',
+    setTitle: '霓虹频闪与低频建筑学',
+    format: 'Live A/V · 激光投影联动阵列',
+    accent: 'yellow',
+    available: false,
+    span: 'wide',
+  },
+  {
+    id: 's5',
+    day: '10.18 周日',
+    time: '16:30–18:00',
+    stage: 'cobalt',
+    stageName: '钴蓝黑胶屋',
+    artist: '陈昼 / 模拟振荡器',
+    setTitle: '落日之前的三十分贝缓拍',
+    format: 'Buchla 200e 现场即兴',
+    accent: 'tangerine',
+    available: true,
+    span: 'wide',
+  },
+  {
+    id: 's6',
+    day: '10.18 周日',
+    time: '19:30–21:00',
+    stage: 'lime',
+    stageName: '柠檬市集',
+    artist: 'Sora & 磁带回环',
+    setTitle: '闭幕声景 · 黄浦江面采样',
+    format: '环境田野采样 × 露天合唱',
+    accent: 'cobalt',
+    available: true,
+    span: 'narrow',
+  },
+]
+
+const STAGE_SPECS = [
+  ['洋红主舞台 / STG-01', '西岸穹顶主仓库', '18.5 m', '四声道线阵低音', '余票约 16%'],
+  ['钴蓝黑胶屋 / STG-02', '油罐 4 号地下室', '6.2 m', '号角全频双声道', '余票充足'],
+  ['柠檬市集 / STG-03', '滨江露天广场', '露天', '分布式模块化监听', '自由核验入场'],
+]
+
+const MARQUEE_ITEMS = [
+  'PULSE 2026',
+  '10.16—10.18 上海西岸',
+  '三座声场仓库',
+  '高饱和视觉现场',
+  '全模拟黑胶地下室',
+  '丝网印票根压印',
+]
+
+const LINKS = [
+  { href: '#lineup', label: '现场排期' },
+  { href: '#stages', label: '舞台声场' },
+  { href: '#pass', label: '通票预约' },
+]
+
+/* 精密几何符号（仅限 UI 图标、品牌四格标、条形码与同心圆印章） */
+
+function PulseMark() {
   return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="13" fill="#FFD23F" stroke="#FFFFFF" strokeWidth="2.5" />
-      <circle cx="11.5" cy="14" r="2" fill="#341331" />
-      <circle cx="20.5" cy="14" r="2" fill="#341331" />
-      <path d="M10.5 19.5q5.5 4.5 11 0" fill="none" stroke="#341331" strokeWidth="2.2" strokeLinecap="round" />
+    <svg className="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="9" height="9" rx="2" className="mark-a" />
+      <rect x="13" y="2" width="9" height="9" rx="4.5" className="mark-b" />
+      <rect x="2" y="13" width="9" height="9" rx="4.5" className="mark-c" />
+      <rect x="13" y="13" width="9" height="9" rx="2" className="mark-d" />
     </svg>
   )
 }
@@ -45,157 +217,62 @@ function Chevron() {
   )
 }
 
-/** 四角星星，size 是外接圆直径 */
-function Sparkle({ x, y, size, color }: { x: number; y: number; size: number; color: string }) {
+function StageSeal({ code }: { code: string }) {
   return (
-    <path
-      d="M0-1L.3-.3L1 0L.3 .3L0 1L-.3 .3L-1 0L-.3-.3Z"
-      fill={color}
-      transform={`translate(${x} ${y}) scale(${size / 2})`}
-    />
-  )
-}
-
-/** Hero 的贴纸拼贴：笑脸太阳、气球、粉色票根、波浪、棋盘格和星星 */
-function HeroCollage() {
-  return (
-    <svg
-      className="collage"
-      viewBox="0 0 720 560"
-      role="img"
-      aria-label="快乐补给站贴纸拼贴：一个笑着的太阳、三只气球、一张粉色笑脸票根、波浪、棋盘格和星星"
-    >
-      {/* 满天撒的圆点 */}
-      <g>
-        <circle cx="360" cy="66" r="6" fill="#FFCFE1" />
-        <circle cx="650" cy="58" r="5" fill="#5CC2FF" />
-        <circle cx="84" cy="322" r="5" fill="#FF8A3B" />
-        <circle cx="348" cy="296" r="4" fill="#FFFFFF" />
-        <circle cx="614" cy="296" r="6" fill="#FFFFFF" />
-      </g>
-
-      {/* 星星 */}
-      <Sparkle x={396} y={96} size={26} color="#FFFFFF" />
-      <Sparkle x={664} y={112} size={32} color="#FFD23F" />
-      <Sparkle x={74} y={300} size={22} color="#FFFFFF" />
-      <Sparkle x={366} y={296} size={24} color="#FF8A3B" />
-
-      {/* 太阳：先一圈浅粉放射线，再光芒与圆脸 */}
-      <g transform="translate(195 180)" fill="#FFCFE1" opacity=".55">
-        <path d="M0 0L-16-238L16-238Z" transform="rotate(30)" />
-        <path d="M0 0L-16-238L16-238Z" transform="rotate(90)" />
-        <path d="M0 0L-16-238L16-238Z" transform="rotate(150)" />
-        <path d="M0 0L-16-238L16-238Z" transform="rotate(210)" />
-        <path d="M0 0L-16-238L16-238Z" transform="rotate(270)" />
-        <path d="M0 0L-16-238L16-238Z" transform="rotate(330)" />
-      </g>
-      <g transform="translate(195 180) rotate(-8)">
-        <g className="sun-rays" stroke="#FFD23F" strokeWidth="16" strokeLinecap="round">
-          <path d="M0-108V-138" transform="rotate(0)" />
-          <path d="M0-108V-138" transform="rotate(45)" />
-          <path d="M0-108V-138" transform="rotate(90)" />
-          <path d="M0-108V-138" transform="rotate(135)" />
-          <path d="M0-108V-138" transform="rotate(180)" />
-          <path d="M0-108V-138" transform="rotate(225)" />
-          <path d="M0-108V-138" transform="rotate(270)" />
-          <path d="M0-108V-138" transform="rotate(315)" />
-        </g>
-        <circle r="80" fill="#FFD23F" stroke="#FFFFFF" strokeWidth="5" />
-        <g fill="none" stroke="#341331" strokeWidth="5.5" strokeLinecap="round">
-          <path d="M-32-16q10-14 20 0" />
-          <path d="M12-16q10-14 20 0" />
-          <path d="M-34 14q34 34 68 0" />
-        </g>
-        <circle cx="-44" cy="8" r="8" fill="#FFCFE1" />
-        <circle cx="44" cy="8" r="8" fill="#FFCFE1" />
-      </g>
-
-      {/* 三只气球，先线后球 */}
-      <g transform="translate(492 172) rotate(6)">
-        <g className="balloon balloon-1">
-          <path d="M0 66q-16 44 4 82q16 32-6 58" fill="none" stroke="#341331" strokeWidth="2.5" />
-          <ellipse rx="44" ry="52" fill="#D01871" stroke="#FFFFFF" strokeWidth="5" />
-          <path d="M-8 52h16l-8 12z" fill="#D01871" stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round" />
-        </g>
-      </g>
-      <g transform="translate(588 240) rotate(12)">
-        <g className="balloon balloon-2">
-          <path d="M0 58q14 40-4 74" fill="none" stroke="#341331" strokeWidth="2.5" />
-          <ellipse rx="38" ry="46" fill="#B7F04C" stroke="#FFFFFF" strokeWidth="5" />
-          <path d="M-7 46h14l-7 11z" fill="#B7F04C" stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round" />
-        </g>
-      </g>
-      <g transform="translate(636 330) rotate(-8)">
-        <g className="balloon balloon-3">
-          <path d="M0 46q10 34-4 60" fill="none" stroke="#341331" strokeWidth="2.5" />
-          <ellipse rx="30" ry="36" fill="#9C5BE8" stroke="#FFFFFF" strokeWidth="4" />
-          <path d="M-6 36h12l-6 9z" fill="#9C5BE8" stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round" />
-        </g>
-      </g>
-
-      {/* 底部两层波浪，白边只描上缘 */}
-      <path
-        d="M-20 470Q60 420 140 470T300 470T460 470T620 470T780 470V580H-20Z"
-        fill="#5CC2FF"
-      />
-      <path
-        d="M-20 470Q60 420 140 470T300 470T460 470T620 470T780 470"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="5"
-      />
-      <path
-        d="M-20 506Q60 458 140 506T300 506T460 506T620 506T780 506V580H-20Z"
-        fill="#D01871"
-      />
-      <path
-        d="M-20 506Q60 458 140 506T300 506T460 506T620 506T780 506"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="5"
-      />
-
-      {/* 粉色笑脸票根 */}
-      <g transform="translate(300 400) rotate(-7)">
-        <g className="ticket-sticker">
-          <rect x="-105" y="-48" width="210" height="96" rx="14" fill="#FFCFE1" stroke="#FFFFFF" strokeWidth="5" />
-          <path d="M48-48V48" stroke="#FFFFFF" strokeWidth="2.5" strokeDasharray="7 6" />
-          <circle cx="48" cy="-48" r="10" fill="#FFEA7D" />
-          <circle cx="48" cy="48" r="10" fill="#FFEA7D" />
-          <circle cx="-44" cy="-10" r="4" fill="#341331" />
-          <circle cx="-16" cy="-10" r="4" fill="#341331" />
-          <path d="M-44 8q14 16 28 0" fill="none" stroke="#341331" strokeWidth="4.5" strokeLinecap="round" />
-          <Sparkle x={80} y={0} size={30} color="#FFD23F" />
-        </g>
-      </g>
-
-      {/* 棋盘格贴纸，骑在波浪边上 */}
-      <g transform="translate(105 492) rotate(9)">
-        <rect x="-44" y="-44" width="88" height="88" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="5" />
-        <g fill="#5CC2FF">
-          <rect x="-44" y="-44" width="22" height="22" />
-          <rect x="0" y="-44" width="22" height="22" />
-          <rect x="-22" y="-22" width="22" height="22" />
-          <rect x="22" y="-22" width="22" height="22" />
-          <rect x="-44" y="0" width="22" height="22" />
-          <rect x="0" y="0" width="22" height="22" />
-          <rect x="-22" y="22" width="22" height="22" />
-          <rect x="22" y="22" width="22" height="22" />
-        </g>
-      </g>
+    <svg className="ticket-seal" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" />
+      <circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="8" y1="32" x2="16" y2="32" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="48" y1="32" x2="56" y2="32" stroke="currentColor" strokeWidth="1.5" />
+      <text
+        x="32"
+        y="35"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="9"
+        fontWeight="700"
+        fontFamily="var(--font-label)"
+      >
+        {code}
+      </text>
     </svg>
   )
 }
 
-/* 页面区块 */
+function Barcode({ bars, serial }: { bars: number[]; serial: string }) {
+  let cursor = 0
+  const rects = bars.map((widthUnit, index) => {
+    const w = widthUnit * 3
+    const x = cursor
+    cursor += w + 4
+    return <rect key={`${serial}-${index}`} x={x} y="0" width={w} height="34" fill="currentColor" />
+  })
+
+  return (
+    <div className="barcode-wrap">
+      <svg
+        className="barcode-svg"
+        viewBox={`0 0 ${Math.max(cursor - 4, 100)} 34`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`票根条形码 ${serial}`}
+      >
+        {rects}
+      </svg>
+      <span className="barcode-serial">{serial}</span>
+    </div>
+  )
+}
+
+/* 顶部胶囊导航 */
 
 function SiteNav() {
   return (
     <header className="nav-wrap">
       <nav className="nav wrap" aria-label="主导航">
         <a className="brand" href="#">
-          <Smile className="brand-mark" />
-          快乐补给站
+          <PulseMark />
+          <span>PULSE 2026</span>
         </a>
         <ul className="nav-links">
           {LINKS.map(({ href, label }) => (
@@ -204,17 +281,17 @@ function SiteNav() {
             </li>
           ))}
         </ul>
-        <Button href="#mail" small className="nav-cta">
-          订周末快报
+        <Button href="#pass" small className="nav-cta">
+          预约入场
         </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
+        <Menu className="menu" label="导航菜单" icon={<Chevron />}>
           {LINKS.map(({ href, label }) => (
             <a key={href} className="menu-link" href={href}>
               {label}
             </a>
           ))}
-          <Button href="#mail" className="menu-cta">
-            订周末快报
+          <Button href="#pass" className="menu-cta">
+            预约入场
           </Button>
         </Menu>
       </nav>
@@ -222,34 +299,129 @@ function SiteNav() {
   )
 }
 
+/* Hero：当代平面海报排印 × 实体交互演出票根生成器 */
+
 function Hero() {
+  const [stageId, setStageId] = useState<StageId>('magenta')
+  const [issuedList, setIssuedList] = useState<Record<StageId, number>>({
+    magenta: 0,
+    cobalt: 0,
+    lime: 0,
+  })
+  const [lastIssued, setLastIssued] = useState<string | null>(null)
+
+  const activeStage = STAGES.find((stage) => stage.id === stageId) ?? STAGES[0]
+  const issueCount = issuedList[activeStage.id]
+
+  const handleIssue = () => {
+    const nextCount = issueCount + 1
+    setIssuedList((prev) => ({ ...prev, [activeStage.id]: nextCount }))
+    setLastIssued(`${activeStage.label} · 票号 ${activeStage.serial}（第 ${nextCount} 张已压印）`)
+  }
+
   return (
     <section className="hero wrap">
       <div className="hero-copy">
-        <p className="eyebrow">城市周末活动平台</p>
-        <h1>
-          这周末，
-          <br />
-          <span className="hero-line2">别宅着。</span>
-        </h1>
-        <p className="lede">
-          快乐补给站收集城里的小快乐：市集、开放麦、草坪瑜伽。
-          <br />
-          挑一张票根，出门就有事干。
-        </p>
-        <div className="hero-chips">
-          <Chip>12.05 周六</Chip>
-          <Chip>12.06 周日</Chip>
-          <Chip variant="highlight">免费场不少</Chip>
+        <div className="hero-meta-row">
+          <span className="eyebrow-pill">10.16 — 10.18 · SHANGHAI WEST BUND</span>
+          <Chip variant="highlight">三日声色艺术节</Chip>
         </div>
-        <Button href="#hot">看看本周有什么</Button>
+
+        <h1 className="hero-title">
+          <span className="hero-title-en">PULSE</span>
+          <span className="hero-title-zh">热烈脉冲。</span>
+        </h1>
+
+        <p className="lede">
+          三天、三座工业声场仓库、十二组合成器与视听现场。在右侧切换舞台，实时压印属于你的实体入场票根。
+        </p>
+
+        {/* 纯 CSS 几何棋盘格高反差丝带 */}
+        <div className="checker-ribbon" aria-hidden="true">
+          <div className="checker-band" />
+          <span className="checker-code">EDITION 05 · WEST BUND</span>
+        </div>
+
+        <div className="hero-actions">
+          <Button href="#lineup">浏览现场排期</Button>
+          <Button href="#pass" variant="secondary">
+            锁定三日通票
+          </Button>
+        </div>
       </div>
-      <figure className="hero-art">
-        <HeroCollage />
-      </figure>
+
+      {/* 交互实体票根生成器 */}
+      <div className="stub-studio" aria-label="PULSE 实体演出票根生成器">
+        <div className="stage-switcher" role="group" aria-label="选择主舞台配色">
+          {STAGES.map((stage) => (
+            <button
+              key={stage.id}
+              type="button"
+              className={`stage-btn stage-btn-${stage.id} ${stageId === stage.id ? 'is-active' : ''}`}
+              aria-pressed={stageId === stage.id}
+              onClick={() => setStageId(stage.id)}
+            >
+              <span className="stage-dot" aria-hidden="true" />
+              <span>{stage.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <article key={activeStage.id} className={`ticket-stub is-${activeStage.id}`}>
+          <header className="ticket-stub-head">
+            <div className="ticket-stub-top">
+              <span className="ticket-code-badge">{activeStage.code}</span>
+              <span className="ticket-sub">{activeStage.subtitle}</span>
+              <StageSeal code={activeStage.code} />
+            </div>
+            <h2 className="ticket-stub-title">{activeStage.title}</h2>
+            <p className="ticket-stub-venue">
+              {activeStage.time} · {activeStage.venue}
+            </p>
+          </header>
+
+          <div className="ticket-stub-body">
+            <div className="ticket-spec-row">
+              <div>
+                <span className="ticket-spec-label">声场规格</span>
+                <p className="ticket-spec-val">{activeStage.soundSystem}</p>
+              </div>
+              <span className={`ticket-status-tag ${issueCount > 0 ? 'is-issued' : ''}`}>
+                {issueCount > 0 ? `已压印 ×${issueCount}` : '待签发'}
+              </span>
+            </div>
+
+            <div className="ticket-meter">
+              <div className="ticket-meter-head">
+                <span>{activeStage.capacityLabel}</span>
+                <span className="tabular-num">{activeStage.load}%</span>
+              </div>
+              <Progress value={activeStage.load} tone={activeStage.id === 'lime' ? 'accent' : 'primary'} />
+            </div>
+
+            <Barcode bars={activeStage.bars} serial={activeStage.serial} />
+
+            <div className="ticket-stub-foot">
+              <span className="ticket-admit">ADMIT ONE · 凭证入场</span>
+              <Button small variant="inverse" onClick={handleIssue}>
+                {issueCount > 0 ? '再签发一张' : '签发这张票根'}
+              </Button>
+            </div>
+          </div>
+        </article>
+
+        {lastIssued && (
+          <Toast className="stub-toast">
+            <span className="toast-dot" aria-hidden="true" />
+            <span>{lastIssued}</span>
+          </Toast>
+        )}
+      </div>
     </section>
   )
 }
+
+/* 倾斜撞色跑马灯带 */
 
 function Ticker() {
   return (
@@ -257,10 +429,10 @@ function Ticker() {
       <div className="ticker-band">
         {[0, 1].map((copy) => (
           <div className="ticker-track" key={copy}>
-            {TICKER.map((text) => (
-              <span className="ticker-item" key={text}>
-                <Smile className="ticker-smile" />
-                {text}
+            {MARQUEE_ITEMS.map((item) => (
+              <span className="ticker-item" key={`${copy}-${item}`}>
+                <span className="ticker-diamond" />
+                {item}
               </span>
             ))}
           </div>
@@ -270,190 +442,236 @@ function Ticker() {
   )
 }
 
-const EVENTS = [
-  {
-    key: 'sky',
-    day: '周六 12.05',
-    name: '落日黑胶市集',
-    time: '14:00–22:00',
-    place: '运河北岸旧仓库',
-    tags: ['免费', '可以带狗'],
-    price: '免费',
-    cta: '去领免费票',
-  },
-  {
-    key: 'sun',
-    day: '周日 12.06',
-    name: '晨间瑜伽加手冲',
-    time: '08:30–10:00',
-    place: '城南体育公园草坪',
-    tags: ['新手友好', '垫子全包'],
-    price: '￥45',
-    cta: '占一个位置',
-  },
-  {
-    key: 'tangerine',
-    day: '周六 12.05',
-    name: '深夜开放麦',
-    time: '20:30–22:00',
-    place: '巷尾俱乐部二楼',
-    tags: ['成人票', '含一杯热可可'],
-    price: '￥68',
-    cta: '抢今晚的座',
-  },
-] as const
+/* 非对称 Bento 节目单（Tabs + 舞台 Chip 筛选 + 收藏排期计数器） */
 
-function Events() {
+function LineupSection() {
+  const [dayIndex, setDayIndex] = useState(0)
+  const [stageFilter, setStageFilter] = useState<'all' | StageId>('all')
+  const [onlyAvailable, setOnlyAvailable] = useState(false)
+  const [savedIds, setSavedIds] = useState<string[]>(['s1'])
+
+  const activeDay = DAYS[dayIndex]
+  const filtered = LINEUP.filter((item) => {
+    if (activeDay !== '全部日程' && item.day !== activeDay) return false
+    if (stageFilter !== 'all' && item.stage !== stageFilter) return false
+    if (onlyAvailable && !item.available) return false
+    return true
+  })
+
+  const toggleSave = (id: string) => {
+    setSavedIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
+  }
+
   return (
-    <section className="hot wrap" id="hot">
-      <div className="section-head">
-        <p className="eyebrow">本周热门</p>
-        <h2>先挑一张票根。</h2>
+    <section className="lineup wrap" id="lineup">
+      <div className="section-head lineup-head">
+        <div>
+          <p className="eyebrow">LINEUP &amp; SCHEDULE</p>
+          <h2>非对称现场排期。</h2>
+        </div>
+        <div className="saved-counter" aria-live="polite">
+          <span className="saved-dot" aria-hidden="true" />
+          <span>已加入我的排期：</span>
+          <strong className="tabular-num">{savedIds.length} 场</strong>
+        </div>
       </div>
-      <div className="tickets">
-        {EVENTS.map(({ key, day, name, time, place, tags, price, cta }) => (
-          <article className={`ticket ticket-${key}`} key={key}>
-            <header className="ticket-head">
-              <span className="ticket-day">{day}</span>
-              <h3 className="ticket-name">{name}</h3>
-            </header>
-            <div className="ticket-body">
-              <p className="ticket-meta">
-                {time} · {place}
-              </p>
-              <div className="ticket-tags">
-                {tags.map((tag) => (
-                  <Chip key={tag}>{tag}</Chip>
-                ))}
-              </div>
-              <div className="ticket-foot">
-                <span className="ticket-price">{price}</span>
-                <Button small href="#">
-                  {cta}
-                </Button>
-              </div>
+
+      <div className="lineup-controls">
+        <Tabs items={[...DAYS]} value={dayIndex} onChange={setDayIndex} />
+        <div className="lineup-filters">
+          <div className="stage-chips" role="group" aria-label="按舞台筛选">
+            <button
+              type="button"
+              className={`filter-pill ${stageFilter === 'all' ? 'is-active' : ''}`}
+              onClick={() => setStageFilter('all')}
+            >
+              全部舞台
+            </button>
+            {STAGES.map((stage) => (
+              <button
+                key={stage.id}
+                type="button"
+                className={`filter-pill ${stageFilter === stage.id ? 'is-active' : ''}`}
+                onClick={() => setStageFilter(stage.id)}
+              >
+                {stage.label}
+              </button>
+            ))}
+          </div>
+          <label className="avail-switch">
+            <Switch checked={onlyAvailable} onChange={(e) => setOnlyAvailable(e.target.checked)} />
+            <span>仅看可预约场次</span>
+          </label>
+        </div>
+      </div>
+
+      <div className="bento-grid">
+        {filtered.length === 0 ? (
+          <Empty className="bento-empty">
+            <p className="t-h3">当前筛选条件暂无可预约场次</p>
+            <Button
+              small
+              variant="secondary"
+              onClick={() => {
+                setDayIndex(0)
+                setStageFilter('all')
+                setOnlyAvailable(false)
+              }}
+            >
+              重置排期筛选
+            </Button>
+          </Empty>
+        ) : (
+          filtered.map((session) => {
+            const isSaved = savedIds.includes(session.id)
+            return (
+              <article
+                key={session.id}
+                className={`bento-card span-${session.span} accent-${session.accent}`}
+              >
+                <header className="bento-top">
+                  <div className="bento-meta">
+                    <span className="bento-day">{session.day}</span>
+                    <span className="bento-time tabular-num">{session.time}</span>
+                  </div>
+                  <Chip variant={session.available ? 'highlight' : 'default'}>
+                    {session.available ? session.stageName : `${session.stageName} · 候补`}
+                  </Chip>
+                </header>
+
+                <div className="bento-body">
+                  <h3 className="bento-artist">{session.artist}</h3>
+                  <p className="bento-set">{session.setTitle}</p>
+                  <p className="bento-format">{session.format}</p>
+                </div>
+
+                <footer className="bento-foot">
+                  <button
+                    type="button"
+                    className={`save-btn ${isSaved ? 'is-saved' : ''}`}
+                    aria-pressed={isSaved}
+                    onClick={() => toggleSave(session.id)}
+                  >
+                    {isSaved ? '已入我的排期' : '加入我的排期'}
+                  </button>
+                </footer>
+              </article>
+            )
+          })
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* 三座仓库声场规格表 */
+
+function StageTelemetry() {
+  return (
+    <section className="stages wrap" id="stages">
+      <div className="stages-panel">
+        <div className="section-head">
+          <p className="eyebrow">ACOUSTIC ARCHITECTURE</p>
+          <h2>三座仓库的声压与建筑参数。</h2>
+        </div>
+
+        <div className="table-scroll">
+          <Table
+            head={['舞台编号', '所在空间', '建筑净高', '扩声制式', '现场余票']}
+            body={STAGE_SPECS}
+          />
+        </div>
+
+        <Alert tone="info">
+          所有室内仓库均配备免费降噪耳塞取用站与无障碍声学导览通道，凭压印票根即可领取。
+        </Alert>
+      </div>
+    </section>
+  )
+}
+
+/* 通票预约：高反差棋盘格画框 + 白色实体卡表单 */
+
+function PassReservation() {
+  const [tier, setTier] = useState<'single' | 'full'>('full')
+  const [email, setEmail] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [submitted, setSubmitted] = useState<string | null>(null)
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    const trimmed = email.trim()
+    if (!trimmed || !trimmed.includes('@')) {
+      setError('请填写有效邮箱，用于接收压印票根编号。')
+      setSubmitted(null)
+      return
+    }
+    setError(null)
+    const tierText = tier === 'full' ? '三日全通手环（￥420）' : '单日入场通票（￥180）'
+    setSubmitted(`已为 ${trimmed} 锁定 ${tierText}，确认函已备妥。`)
+  }
+
+  return (
+    <section className="pass wrap" id="pass">
+      <div className="pass-poster-frame">
+        <div className="pass-card">
+          <div className="pass-card-head">
+            <p className="eyebrow">FESTIVAL PASS</p>
+            <h2>预约 PULSE 2026 入场通票。</h2>
+            <p className="pass-copy">
+              选择通票档位并登记邮箱，现场凭数字压印编码换取限定丝网印实体票根。
+            </p>
+          </div>
+
+          <form className="pass-form" onSubmit={handleSubmit} noValidate>
+            <div className="tier-group" role="radiogroup" aria-label="通票档位">
+              <Check
+                type="radio"
+                name="pass-tier"
+                checked={tier === 'single'}
+                onChange={() => setTier('single')}
+              >
+                <span className="tier-text">
+                  <strong>单日场次通票</strong>
+                  <span className="tabular-num">￥180</span>
+                </span>
+              </Check>
+              <Check
+                type="radio"
+                name="pass-tier"
+                checked={tier === 'full'}
+                onChange={() => setTier('full')}
+              >
+                <span className="tier-text">
+                  <strong>三日全通手环</strong>
+                  <span className="tabular-num">￥420</span>
+                </span>
+              </Check>
             </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
 
-const STEPS = [
-  ['挑一张票根', '按心情挑：想动就上草坪，想笑就进俱乐部。'],
-  ['带上朋友', '一人一张，一起出门。一个人来也自在。'],
-  ['把票根攒进站里', '玩完顺手存票根，年底翻一翻，全是好日子。'],
-] as const
-
-function How() {
-  return (
-    <section className="how wrap" id="how">
-      <div className="how-copy">
-        <p className="eyebrow">怎么玩</p>
-        <h2>三步，把周末装满。</h2>
-        <ol className="steps">
-          {STEPS.map(([title, copy], index) => (
-            <li className="step" key={title}>
-              <span className="step-num">{index + 1}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <Card className="kit-card">
-        <div className="kit-head">
-          <h3>我的快乐清单</h3>
-          <Chip variant="selected">本周</Chip>
-        </div>
-        <Tabs items={['周六', '周日', '全部']} />
-        <ul className="kit-list">
-          <li>
-            <Check type="checkbox" defaultChecked>
-              带一件亮色外套出门
-            </Check>
-          </li>
-          <li>
-            <Check type="checkbox" defaultChecked>
-              在草坪上躺十分钟
-            </Check>
-          </li>
-          <li>
-            <Check type="checkbox">给朋友带一盒橘子</Check>
-          </li>
-          <li>
-            <Check type="checkbox">看一场不看手机的演出</Check>
-          </li>
-        </ul>
-        <div className="kit-toggles">
-          <div className="kit-toggle">
-            <Switch id="kit-free" defaultChecked />
-            <label htmlFor="kit-free">只看免费活动</label>
-          </div>
-          <div className="kit-toggle">
-            <Switch id="kit-rain" />
-            <label htmlFor="kit-rain">下雨改期就提醒我</label>
-          </div>
-        </div>
-        <div className="kit-progress">
-          <p className="kit-progress-label">这周的快乐进度</p>
-          <Progress value={57} />
-        </div>
-        <Alert tone="info">清单跟着城市走，换到新城市也能接着玩。</Alert>
-      </Card>
-    </section>
-  )
-}
-
-function Quote() {
-  return (
-    <section className="quote wrap" id="say">
-      <figure className="quote-card">
-        <Smile className="quote-sticker" />
-        <blockquote>以前周末睡到中午。现在一到周五就翻票根，攒了半盒，像攒糖纸。</blockquote>
-        <figcaption>
-          <Avatar>芋</Avatar>
-          <span>阿芋 · 攒了半盒票根</span>
-        </figcaption>
-      </figure>
-    </section>
-  )
-}
-
-function Cta() {
-  const [sent, setSent] = useState(false)
-  return (
-    <section className="cta wrap" id="mail">
-      <div className="cta-panel">
-        <div className="cta-card">
-          <h2>每周五，收一份周末快报。</h2>
-          <p className="cta-copy">三条活动，两句话推荐，不卖课不拉群。看完直接出门。</p>
-          <form
-            className="cta-form"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setSent(true)
-            }}
-          >
-            <Field
-              label="邮箱"
-              type="email"
-              name="email"
-              required
-              placeholder="you@hello.city"
-              helper="只在周五发，随时可以退订。"
-            />
-            <Button type="submit">订一份</Button>
+            <div className="pass-input-row">
+              <Field
+                label="接收票根编码的邮箱"
+                type="email"
+                name="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="listener@pulse.city"
+                helper="仅发送开场核验码与天气调度通知。"
+                error={error ?? undefined}
+              />
+              <Button type="submit">锁定席位</Button>
+            </div>
           </form>
-          {sent && <Toast className="cta-toast">订好了，周五见。</Toast>}
+
+          {submitted && <Toast className="pass-toast">{submitted}</Toast>}
         </div>
       </div>
     </section>
   )
 }
+
+/* 页脚 */
 
 function Footer() {
   return (
@@ -461,10 +679,10 @@ function Footer() {
       <div className="footer-inner wrap">
         <div className="footer-brand">
           <a className="brand" href="#">
-            <Smile className="brand-mark" />
-            快乐补给站
+            <PulseMark />
+            <span>PULSE 2026</span>
           </a>
-          <p>出门吧，快乐都在线下面。</p>
+          <p>城市声音与色彩艺术节 · 上海西岸油罐与穹顶群落</p>
         </div>
         <ul className="footer-links">
           {LINKS.map(({ href, label }) => (
@@ -472,12 +690,9 @@ function Footer() {
               <a href={href}>{label}</a>
             </li>
           ))}
-          <li>
-            <a href="#mail">订周末快报</a>
-          </li>
         </ul>
       </div>
-      <p className="colophon wrap">© 2026 快乐补给站 · 把快乐穿在身上</p>
+      <p className="colophon wrap">© 2026 PULSE · 热烈多巴胺（Dopamine Pop）</p>
     </footer>
   )
 }
@@ -489,10 +704,9 @@ export default function Example() {
       <main>
         <Hero />
         <Ticker />
-        <Events />
-        <How />
-        <Quote />
-        <Cta />
+        <LineupSection />
+        <StageTelemetry />
+        <PassReservation />
       </main>
       <Footer />
     </article>

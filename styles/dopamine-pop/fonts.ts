@@ -1,6 +1,9 @@
 // 热烈多巴胺用到的字体包，自托管，不依赖字体 CDN
-// display：Lilita One（拉丁与数字）+ ZCOOL KuaiLe（中文快乐体）；body / label：Fredoka + 中文黑体兜底
-import '@fontsource/lilita-one'
-import '@fontsource/zcool-kuaile'
-import '@fontsource-variable/fredoka'
+// display：Syne Variable / Bricolage Grotesque Variable + Noto Sans SC Variable
+// body：Plus Jakarta Sans Variable + Noto Sans SC Variable；label：IBM Plex Mono
+import '@fontsource-variable/syne'
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource-variable/noto-sans-sc'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/ibm-plex-mono/700.css'

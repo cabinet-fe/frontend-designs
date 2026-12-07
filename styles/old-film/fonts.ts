@@ -1,6 +1,11 @@
-// 怀旧老电影用到的字体包，自托管，不依赖字体 CDN
+// 怀旧老电影（Criterion 出版物与 35mm 柯达暗房美学）自托管字体，不依赖外链 CDN
+import '@fontsource-variable/bodoni-moda'
+import '@fontsource-variable/bodoni-moda/wght-italic.css'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
 import '@fontsource-variable/newsreader'
+import '@fontsource-variable/newsreader/wght-italic.css'
 import '@fontsource-variable/noto-serif-sc'
-import '@fontsource/limelight'
-import '@fontsource/special-elite'
-import '@fontsource/zcool-xiaowei'
+import '@fontsource-variable/noto-sans-sc'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'

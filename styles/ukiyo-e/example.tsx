@@ -1,432 +1,686 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Avatar, Button, Card, Check, Chip, Empty, Field, Menu, Table, Tabs, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast } from '../../src/ui'
 
-const LINKS = [
-  { href: '#season', label: '本季' },
-  { href: '#booking', label: '预约' },
-  { href: '#year', label: '四季' },
+type EditionId = 'aizuri' | 'akazuri' | 'sumizuri'
+
+interface PrintEdition {
+  id: EditionId
+  label: string
+  shortName: string
+  plateNo: string
+  blocks: string
+  cartouche: string
+  seal: string
+  pigmentName: string
+  pigmentRatio: number
+  paperNote: string
+  kentoNote: string
+}
+
+const EDITIONS: PrintEdition[] = [
+  {
+    id: 'aizuri',
+    label: '初刷 · 蓝摺版',
+    shortName: '初刷蓝摺',
+    plateNo: '版次 第壹号',
+    blocks: '五版套印 · 贝洛蓝主版',
+    cartouche: '青浪帖 · 蓝摺初版',
+    seal: '初刷',
+    pigmentName: '普鲁士蓝擦色浓度',
+    pigmentRatio: 82,
+    paperNote: '越前生漉楮纸 · 含水刷印',
+    kentoNote: '见当对位 0.2mm · 蓝摺浓淡三阶',
+  },
+  {
+    id: 'akazuri',
+    label: '夕照 · 朱赤版',
+    shortName: '夕照朱赤',
+    plateNo: '版次 第贰号',
+    blocks: '四版套印 · 朱赤与暖赭',
+    cartouche: '富岳夕照 · 朱赤版',
+    seal: '朱印',
+    pigmentName: '朱砂与黄土套印饱和',
+    pigmentRatio: 74,
+    paperNote: '江户胡粉刷底 · 暖赭晕染',
+    kentoNote: '见当对位 0.2mm · 朱赤叠印二阶',
+  },
+  {
+    id: 'sumizuri',
+    label: '墨摺 · 单色版',
+    shortName: '墨摺校本',
+    plateNo: '版次 第零号',
+    blocks: '主版单刷 · 松烟墨校样',
+    cartouche: '主版墨摺 · 原刻线',
+    seal: '墨校',
+    pigmentName: '松烟墨版压印深度',
+    pigmentRatio: 94,
+    paperNote: '未漂白楮纸 · 显露刀刻木纹',
+    kentoNote: '见当基准线 · 仅印主版墨线',
+  },
+]
+
+interface DishItem {
+  id: string
+  name: string
+  roman: string
+  chip: string
+  highlight: boolean
+  copy: string
+  price: string
+  unit: string
+  kamon: 'shippo' | 'seigaiha' | 'asanoha'
+  craft: string
+  tea: string
+  vessel: string
+  umami: number
+  clarity: number
+}
+
+const DISHES: DishItem[] = [
+  {
+    id: 'tai',
+    name: '真鲷昆布渍',
+    roman: 'MADAI KOMBU-JIME',
+    chip: '季限定',
+    highlight: true,
+    copy: '鸣门寒潮中的真鲷切厚片，以利尻昆布双面包裹一夜，鱼肉紧实透亮，只佐一滴橙醋与山葵。',
+    price: '¥1,600',
+    unit: '一人前 · 四贯',
+    kamon: 'shippo',
+    craft: '利尻昆布微湿擦拭后冷藏熟成十二时辰，吸除多余水气并凝缩谷氨酸鲜味。',
+    tea: '宇治玉露冷泡 · 低温慢萃以衬托白身鱼清甜',
+    vessel: '贝洛蓝釉角皿 · 配七宝纹楮纸怀纸',
+    umami: 88,
+    clarity: 76,
+  },
+  {
+    id: 'seigaiha',
+    name: '青海波押寿司',
+    roman: 'SEIGAIHA OSHI-ZUSHI',
+    chip: '午市名物',
+    highlight: false,
+    copy: '取樱木押箱压制寒鰆、醋渍小肌与大叶紫苏，横切面现出蓝白相间的叠浪纹理，米粒粒分明。',
+    price: '¥980',
+    unit: '半本 · 四切',
+    kamon: 'seigaiha',
+    craft: '赤醋与越光米趁微温压入桧木押箱，静置二十分钟定形，刀口沾水一刀切落。',
+    tea: '京番茶炭火焙 · 烟火微香化解赤醋酸度',
+    vessel: '黑漆角托 · 配青海波木版题签',
+    umami: 79,
+    clarity: 84,
+  },
+  {
+    id: 'rakugan',
+    name: '浪花和三盆落雁',
+    roman: 'WASANBON RAKUGAN',
+    chip: '和菓子',
+    highlight: false,
+    copy: '赞岐和三盆糖与炒熟赤豆粉入百年樱木雕模敲出，入口即化而不腻，随手礼盒可携归细品。',
+    price: '¥560',
+    unit: '六枚入 · 可外带',
+    kamon: 'asanoha',
+    craft: '樱木反雕阴刻模具先扫一层胡粉防粘，填入微润糖粉以木槌轻敲三下脱模。',
+    tea: '手打浓抹茶 · 苦甘交织收束席终余味',
+    vessel: '楮纸折盒 · 钤朱赤青浪印一枚',
+    umami: 64,
+    clarity: 92,
+  },
+]
+
+const LEDGER_TABS = ['四时旬味录', '木版原拓目录']
+
+const SEASONAL_ROWS = [
+  ['春 · 清明', '樱鲷昆布渍与竹笋若竹煮', '七宝纹 · 藤紫版', '三月二十日至四月中旬', '¥1,800'],
+  ['夏 · 小暑', '井水镇冷麦配青柚胡椒', '青海波 · 贝洛蓝', '七月上旬至八月下旬', '¥1,100'],
+  ['秋 · 白露', '初松茸土瓶蒸与银杏盐烤', '麻叶纹 · 暖赭版', '九月中旬至十月下旬', '¥2,200'],
+  ['冬 · 大寒', '寒鰆押寿司与萝卜甘露煮', '角格纹 · 松烟墨', '十二月至次年二月', '¥1,600'],
+]
+
+const PRINT_ROWS = [
+  ['第壹辑 · 凯风构图考', '富岳朱赤擦色与天际渐变研究', '四版套印', '越前生漉楮纸', '展陈中'],
+  ['第贰辑 · 贝洛蓝浪考', '进口普鲁士蓝深浅叠印实测', '五版套印', '美浓厚口和纸', '展陈中'],
+  ['第叁辑 · 白雨墨线帖', '纯松烟墨主版线刻粗细对比', '墨版单刷', '细川楮纸', '特藏阅览'],
+  ['第肆辑 · 青浪帖折本', '江户前料理题签与木版纹样集', '三版套印', '胡粉刷底和纸', '可购藏'],
+]
+
+const NAV_LINKS = [
+  { href: '#exhibition', label: '版刻特展' },
+  { href: '#season', label: '本季三品' },
+  { href: '#ledger', label: '四时图录' },
+  { href: '#booking', label: '席次预约' },
 ]
 
 export default function Example() {
+  const [editionId, setEditionId] = useState<EditionId>('aizuri')
+  const activeEdition = EDITIONS.find((item) => item.id === editionId) ?? EDITIONS[0]
+
   return (
     <article data-surface data-style="ukiyo-e">
-      <SiteNav />
+      <Masthead />
       <main>
-        <Hero />
-        <div className="wave-band" aria-hidden="true" />
-        <SeasonMenu />
-        <Booking />
-        <Year />
-        <Notice />
-        <Quote />
-        <Cta />
+        <Hero edition={activeEdition} onSelectEdition={setEditionId} />
+        <div className="seigaiha-band" aria-hidden="true" />
+        <SeasonDishes />
+        <SeasonalLedger />
+        <BookingSection edition={activeEdition} />
       </main>
       <Footer />
-      <p className="colophon wrap">青浪 · 滨町的江户前料理与和菓子</p>
     </article>
   )
 }
 
-/* 小图案与版画 */
+/* 几何 UI 图标与传统和纹（零具象简笔画） */
 
-function Chevron() {
+function ChevronIcon() {
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" />
     </svg>
   )
 }
 
-/** 版画《青浪》：赤日从浪头后面升起，富士雪顶远远立在左边，一道大浪占满右侧、泡沫爪翻落。全站的视觉锚点 */
-function WaveArt() {
+function GeometricKamon({ kind }: { kind: DishItem['kamon'] }) {
+  if (kind === 'shippo') {
+    return (
+      <svg className="kamon-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="16" cy="6" r="10" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="16" cy="26" r="10" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="6" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="26" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
+    )
+  }
+  if (kind === 'seigaiha') {
+    return (
+      <svg className="kamon-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M4 26A12 12 0 0 1 28 26" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M8 26A8 8 0 0 1 24 26" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M12 26A4 4 0 0 1 20 26" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M2 16A14 14 0 0 1 30 16" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
+    )
+  }
   return (
-    <svg
-      className="art"
-      viewBox="0 0 1160 640"
-      role="img"
-      aria-label="版画《青浪》：朱赤的日轮从浪头后面升起，富士山靛蓝带雪远远立在左边的海平线上，一道普鲁士蓝的大浪占满右边，白色的泡沫爪翻落在浪面上"
-    >
-      <defs>
-        {/* 全站唯一允许的晕染：浪头蓝色从深到浅过渡一指宽 */}
-        <linearGradient id="ukiyo-e-bokashi" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#173C60" />
-          <stop offset="0.55" stopColor="#1F4E79" />
-          <stop offset="1" stopColor="#1F4E79" />
-        </linearGradient>
-      </defs>
-
-      {/* 赤日（从浪头后面升起）与飞鸟（富士山上方的天际） */}
-      <circle cx="1042" cy="66" r="40" fill="#B8402A" />
-      <g fill="none" stroke="#332E27" strokeWidth="2.5" strokeLinecap="round">
-        <path d="M235 105q8-10 16 0q8-10 16 0" />
-        <path d="M285 88q7-9 14 0q7-9 14 0" />
-        <path d="M320 125q6-8 12 0q6-8 12 0" />
-      </g>
-
-      {/* 霞形云：藤紫横过左上天际，黄土压在富士山脚前 */}
-      <g className="cloud cloud-a">
-        <path d="M350 98L350 90L402 90L402 78L462 78L462 66L524 66L524 60L580 60L580 98Z" fill="#9A87B5" />
-      </g>
-      <g className="cloud cloud-b">
-        <path d="M190 266L190 258L238 258L238 246L294 246L294 238L350 238L350 266Z" fill="#C0973C" />
-      </g>
-
-      {/* 海与富士：地平线高高横过，雪山立在左边远处 */}
-      <rect x="0" y="300" width="1160" height="340" fill="#D8E1E9" />
-      <path d="M130 300L238 184Q270 162 296 162Q322 162 354 184L430 300Z" fill="#223A70" />
-      <path
-        d="M210 218L244 180Q286 164 318 180L350 216L336 228L324 218L310 230L296 220L282 232L268 222L254 234L240 224L228 232Z"
-        fill="#F8F3E5"
-      />
-
-      {/* 大浪：靛色背版先铺，普鲁士蓝前版压上，浪头高过赤日、占满右边 */}
-      <path
-        d="M1160 640L1160 156C1096 96 996 74 906 84C836 92 780 118 736 152C668 204 620 262 548 306C462 358 366 396 300 464C240 526 200 590 150 640Z"
-        fill="#223A70"
-      />
-      <path
-        d="M1160 640L1160 210C1100 156 1014 130 930 140C864 148 812 172 772 204C708 254 662 310 594 352C512 402 420 438 356 502C300 558 268 600 254 640Z"
-        fill="url(#ukiyo-e-bokashi)"
-      />
-
-      {/* 浪冠泡沫边：一列圆浮沫沿浪脊排开，一直落到浪肩 */}
-      <g fill="#F8F3E5" stroke="#332E27" strokeWidth="2.5">
-        <circle cx="1150" cy="150" r="15" />
-        <circle cx="1112" cy="124" r="14" />
-        <circle cx="1074" cy="104" r="14" />
-        <circle cx="1034" cy="90" r="13" />
-        <circle cx="994" cy="82" r="13" />
-        <circle cx="952" cy="78" r="12" />
-        <circle cx="910" cy="80" r="12" />
-        <circle cx="868" cy="88" r="11" />
-        <circle cx="830" cy="96" r="11" />
-        <circle cx="794" cy="110" r="10" />
-        <circle cx="760" cy="126" r="10" />
-        <circle cx="728" cy="146" r="9" />
-        <circle cx="698" cy="170" r="9" />
-        <circle cx="668" cy="198" r="8" />
-      </g>
-
-      {/* 泡沫爪：三只卷头的浪舌从浪脊翻落，一只比一只小，悬在浪面上方 */}
-      <g fill="#F8F3E5" stroke="#332E27" strokeWidth="2.5" strokeLinejoin="round">
-        <path d="M0 0C10 -32 0 -64 -28 -84C-60 -106 -104 -108 -138 -90C-170 -74 -194 -44 -204 -12C-210 8 -208 26 -198 38C-192 46 -182 48 -174 42C-166 36 -164 26 -170 20C-172 30 -180 36 -188 32C-194 22 -194 10 -188 -2C-176 -28 -154 -48 -126 -58C-98 -68 -66 -64 -44 -48C-22 -34 -8 -18 0 0Z" />
-        <path
-          d="M0 0C10 -32 0 -64 -28 -84C-60 -106 -104 -108 -138 -90C-170 -74 -194 -44 -204 -12C-210 8 -208 26 -198 38C-192 46 -182 48 -174 42C-166 36 -164 26 -170 20C-172 30 -180 36 -188 32C-194 22 -194 10 -188 -2C-176 -28 -154 -48 -126 -58C-98 -68 -66 -64 -44 -48C-22 -34 -8 -18 0 0Z"
-          transform="translate(620 270) scale(0.72)"
-        />
-        <path
-          d="M0 0C10 -32 0 -64 -28 -84C-60 -106 -104 -108 -138 -90C-170 -74 -194 -44 -204 -12C-210 8 -208 26 -198 38C-192 46 -182 48 -174 42C-166 36 -164 26 -170 20C-172 30 -180 36 -188 32C-194 22 -194 10 -188 -2C-176 -28 -154 -48 -126 -58C-98 -68 -66 -64 -44 -48C-22 -34 -8 -18 0 0Z"
-          transform="translate(520 360) scale(0.5)"
-        />
-      </g>
-
-      {/* 散落的小泡沫 */}
-      <g fill="#F8F3E5" stroke="#332E27" strokeWidth="2">
-        <circle cx="700" cy="240" r="9" />
-        <circle cx="640" cy="290" r="8" />
-        <circle cx="580" cy="340" r="8" />
-        <circle cx="760" cy="190" r="7" />
-        <circle cx="520" cy="380" r="7" />
-        <circle cx="470" cy="430" r="7" />
-      </g>
-
-      {/* 浪面上的余沫线 */}
-      <g fill="none" stroke="#F8F3E5" strokeWidth="3" strokeLinecap="round">
-        <path d="M900 360C860 380 816 386 780 378" />
-        <path d="M700 470C650 490 596 494 552 486" />
-      </g>
+    <svg className="kamon-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <polygon points="16,4 28,16 16,28 4,16" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="16" y1="4" x2="16" y2="28" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="4" y1="16" x2="28" y2="16" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="8" y1="8" x2="24" y2="24" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="24" y1="8" x2="8" y2="24" stroke="currentColor" strokeWidth="1.2" />
     </svg>
+  )
+}
+
+/** 精密 SVG 几何和纹底版（青海波 + 麻叶纹 + 几何同心日轮与见当对位） */
+function GeometricWoodblockPlate({ edition }: { edition: PrintEdition }) {
+  return (
+    <div className="poster-canvas" data-edition={edition.id} role="img" aria-label={`${edition.cartouche}木版套印几何构图`}>
+      {/* 四角见当对位记号 */}
+      <span className="kento kento-tl" aria-hidden="true" />
+      <span className="kento kento-tr" aria-hidden="true" />
+      <span className="kento kento-bl" aria-hidden="true" />
+      <span className="kento kento-br" aria-hidden="true" />
+
+      {/* 纯 CSS 多层木版擦色晕染 (Bokashi) */}
+      <div className="bokashi-sky" aria-hidden="true" />
+      <div className="bokashi-horizon" aria-hidden="true" />
+
+      {/* 精密 SVG 几何和纹层（青海波与麻叶纹铺底） */}
+      <svg className="wagara-svg" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          {/* 麻叶纹几何格栅 */}
+          <pattern id="ukiyo-e-asanoha" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path
+              d="M0 20L20 0L40 20L20 40Z M20 0V40 M0 20H40 M0 0L40 40 M40 0L0 40"
+              fill="none"
+              stroke="var(--poster-lattice)"
+              strokeWidth="1"
+            />
+          </pattern>
+          {/* 青海波同心弧几何纹 */}
+          <pattern id="ukiyo-e-seigaiha" width="48" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0 24A24 24 0 0 1 48 24" fill="none" stroke="var(--poster-wave-stroke)" strokeWidth="1.6" />
+            <path d="M6 24A18 18 0 0 1 42 24" fill="none" stroke="var(--poster-wave-stroke)" strokeWidth="1.4" />
+            <path d="M12 24A12 12 0 0 1 36 24" fill="none" stroke="var(--poster-wave-stroke)" strokeWidth="1.2" />
+            <path d="M18 24A6 6 0 0 1 30 24" fill="none" stroke="var(--poster-wave-stroke)" strokeWidth="1.2" />
+            <path d="M-24 12A24 24 0 0 1 24 12" fill="none" stroke="var(--poster-wave-stroke)" strokeWidth="1.4" />
+            <path d="M24 12A24 24 0 0 1 72 12" fill="none" stroke="var(--poster-wave-stroke)" strokeWidth="1.4" />
+          </pattern>
+        </defs>
+
+        {/* 上部几何麻叶纹带 */}
+        <rect x="0" y="0" width="560" height="210" fill="url(#ukiyo-e-asanoha)" opacity="0.45" />
+
+        {/* 几何同心日轮与套印基准圆环 */}
+        <circle cx="386" cy="136" r="78" fill="none" stroke="var(--poster-ring)" strokeWidth="1.5" strokeDasharray="4 4" />
+        <circle cx="386" cy="136" r="56" fill="var(--poster-disc)" stroke="var(--color-border)" strokeWidth="2" />
+        <circle cx="386" cy="136" r="34" fill="none" stroke="var(--poster-disc-inner)" strokeWidth="1.5" />
+
+        {/* 水平木版分割主线 */}
+        <line x1="0" y1="210" x2="560" y2="210" stroke="var(--color-border)" strokeWidth="2.5" />
+        <line x1="0" y1="220" x2="560" y2="220" stroke="var(--poster-horizon-line)" strokeWidth="1.5" />
+
+        {/* 下部青海波几何纹版 */}
+        <rect x="0" y="220" width="560" height="220" fill="url(#ukiyo-e-seigaiha)" />
+      </svg>
+
+      {/* 版面竖排短册题签 */}
+      <div className="poster-cartouche">
+        <span className="cartouche-sub">{edition.plateNo}</span>
+        <strong>{edition.cartouche}</strong>
+      </div>
+
+      {/* 右下角方印 */}
+      <span className="poster-seal" aria-hidden="true">
+        {edition.seal}
+      </span>
+    </div>
   )
 }
 
 /* 页面区块 */
 
-function SiteNav() {
+function Masthead() {
   return (
-    <header className="nav-wrap">
-      <nav className="nav wrap" aria-label="主导航">
-        <a className="brand" href="#">
-          <span className="brand-seal" aria-hidden="true">浪</span>
-          青浪
+    <header className="masthead-wrap">
+      <div className="masthead wrap">
+        <a className="brand" href="#exhibition">
+          <span className="brand-seal" aria-hidden="true">
+            青
+          </span>
+          <span className="brand-title">青浪帖</span>
+          <span className="brand-sub">江户木版画与料理图鉴</span>
         </a>
-        <ul className="nav-links">
-          {LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
-        <Button href="#booking" small className="nav-cta">
-          预约
-        </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
-          {LINKS.map(({ href, label }) => (
-            <a key={href} className="menu-link" href={href}>
-              {label}
+
+        <nav className="nav-links" aria-label="主导航">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
             </a>
           ))}
-          <Button href="#booking" className="menu-cta">
-            预约
+        </nav>
+
+        <Button href="#booking" small className="nav-cta">
+          预约席次
+        </Button>
+
+        <Menu className="mobile-menu" label="目录" icon={<ChevronIcon />}>
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} className="mobile-menu-link" href={link.href}>
+              {link.label}
+            </a>
+          ))}
+          <Button href="#booking" className="mobile-menu-cta">
+            预约席次
           </Button>
         </Menu>
-      </nav>
+      </div>
     </header>
   )
 }
 
-function Hero() {
+function Hero({
+  edition,
+  onSelectEdition,
+}: {
+  edition: PrintEdition
+  onSelectEdition: (id: EditionId) => void
+}) {
   return (
-    <section className="hero wrap">
-      <div className="hero-copy">
-        <div className="hero-title">
-          <p className="kicker">滨町 · 江户前料理与和菓子</p>
-          <h1>浪是旧浪，鲜是当日。</h1>
-        </div>
-        <div className="hero-side">
+    <section className="hero wrap" id="exhibition">
+      <div className="hero-frame tanzaku">
+        <div className="hero-editorial">
+          <div className="hero-top-lockup">
+            <aside className="hero-tanzaku-tag" aria-label="特展题签">
+              富岳三十六景 · 锦绘版刻考
+            </aside>
+            <div className="hero-kicker-group">
+              <p className="kicker">日本桥滨町 · 特展第壹辑</p>
+              <p className="hero-edition-badge">{edition.blocks}</p>
+            </div>
+          </div>
+
+          <h1 className="hero-display">
+            青浪帖
+            <span className="hero-sub">一版一色，见风骨。</span>
+          </h1>
+
           <p className="lede">
-            午市一副押卷，晚市三分刺身，临走带一盒落雁。
-            <br />
-            今天的鱼只卖今天，卖完就收炉。
+            取北斋「贝洛蓝」与江户木版多色套印法度，以楮纸和纸、松烟墨线与暖赭底色，同呈寒季三品料理与手刷版画图录。
           </p>
+
+          <div className="edition-panel" role="group" aria-label="切换木版套印版面">
+            <div className="edition-panel-head">
+              <span className="kicker">试刷版次切换</span>
+              <span className="edition-kento-note">{edition.kentoNote}</span>
+            </div>
+            <div className="edition-buttons">
+              {EDITIONS.map((item) => {
+                const active = item.id === edition.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={active ? 'edition-btn is-active' : 'edition-btn'}
+                    aria-pressed={active}
+                    onClick={() => onSelectEdition(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
           <div className="hero-actions">
-            <Button href="#booking">预约今日座位</Button>
-            <Button variant="ghost" href="#season">
-              看本季三品
+            <Button href="#booking">预约特展席位</Button>
+            <Button variant="secondary" href="#season">
+              观览本季三品
             </Button>
           </div>
         </div>
-      </div>
 
-      <figure className="hero-art">
-        <WaveArt />
-        <aside className="hero-slip">
-          <strong>青浪</strong>
-          <span>江户前 与 和菓子</span>
-        </aside>
-      </figure>
+        <div className="hero-poster-col">
+          <GeometricWoodblockPlate edition={edition} />
+
+          <div className="poster-telemetry">
+            <div className="telemetry-row">
+              <span className="telemetry-label">{edition.pigmentName}</span>
+              <span className="telemetry-value">{edition.pigmentRatio}%</span>
+            </div>
+            <Progress value={edition.pigmentRatio} tone={edition.id === 'akazuri' ? 'accent' : edition.id === 'sumizuri' ? 'neutral' : 'primary'} />
+            <p className="telemetry-meta">{edition.paperNote}</p>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
 
-/** 区块头：一枚竖排小签 + 标题 */
-function SecHead({ sign, title, note }: { sign: string; title: string; note?: string }) {
+function SecHead({ sign, title, note }: { sign: string; title: string; note: string }) {
   return (
     <header className="sec-head">
       <span className="sec-sign" aria-hidden="true">
         {sign}
       </span>
-      <div>
+      <div className="sec-head-text">
         <h2>{title}</h2>
-        {note && <p className="sec-note">{note}</p>}
+        <p className="sec-note">{note}</p>
       </div>
     </header>
   )
 }
 
-const DISHES = [
-  {
-    name: '真鲷昆布渍',
-    copy: '鸣门的真鲷用昆布裹上一夜，肉质收紧，蘸一点橘醋就够。',
-    price: '¥1,600',
-    note: '寒月的鲷最肥',
-    chip: { label: '季限定', highlight: true },
-  },
-  {
-    name: '青海波卷',
-    copy: '半支押寿司：寒鰆、紫苏与醋饭压成方条，切面正好一道浪。',
-    price: '¥700',
-    note: '午市限定的半支份',
-    chip: { label: '冬', highlight: false },
-  },
-  {
-    name: '浪花落雁',
-    copy: '菊花型的落雁十六枚，豆粉与黑糖两味，配一盏焙茶上。',
-    price: '¥420',
-    note: '与茶同上，可带走',
-    chip: { label: '和菓子', highlight: false },
-  },
-]
+function SeasonDishes() {
+  const [selectedId, setSelectedId] = useState<string>(DISHES[0].id)
+  const activeDish = DISHES.find((d) => d.id === selectedId) ?? DISHES[0]
 
-function SeasonMenu() {
   return (
     <section className="season wrap" id="season">
-      <SecHead sign="季" title="本季的三品" note="一月 · 寒仲" />
-      <div className="menu-grid">
-        {DISHES.map((dish) => (
-          <Card hover className="tanzaku menu-card" key={dish.name}>
-            <div className="menu-head">
-              <Chip variant={dish.chip.highlight ? 'highlight' : 'default'}>{dish.chip.label}</Chip>
-            </div>
-            <h3>{dish.name}</h3>
-            <p>{dish.copy}</p>
-            <div className="menu-foot">
-              <span className="menu-price">{dish.price}</span>
-              <span className="menu-note">{dish.note}</span>
-            </div>
-          </Card>
-        ))}
+      <SecHead sign="品" title="本季三品 · 寒季料理图鉴" note="五 / 四 / 三 非对称短册排版，可点击任意品目拆解食单注记" />
+
+      <div className="dish-grid">
+        {DISHES.map((dish) => {
+          const isSelected = dish.id === selectedId
+          return (
+            <Card hover className={`tanzaku dish-card ${isSelected ? 'is-selected' : ''}`} key={dish.id}>
+              <div className="dish-card-top">
+                <GeometricKamon kind={dish.kamon} />
+                <Chip variant={dish.highlight ? 'highlight' : isSelected ? 'selected' : 'default'}>{dish.chip}</Chip>
+              </div>
+
+              <div className="dish-title-group">
+                <span className="dish-roman">{dish.roman}</span>
+                <h3>{dish.name}</h3>
+              </div>
+
+              <p className="dish-copy">{dish.copy}</p>
+
+              <div className="dish-foot">
+                <div>
+                  <span className="dish-price">{dish.price}</span>
+                  <span className="dish-unit">{dish.unit}</span>
+                </div>
+                <Button
+                  small
+                  variant={isSelected ? 'primary' : 'secondary'}
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedId(dish.id)}
+                >
+                  {isSelected ? '正在阅览' : '拆解食单'}
+                </Button>
+              </div>
+            </Card>
+          )
+        })}
       </div>
-    </section>
-  )
-}
 
-function Booking() {
-  return (
-    <section className="booking wrap" id="booking">
-      <SecHead sign="约" title="预约与今日小票" note="午市晚市各一轮，坐满即止" />
-      <div className="booking-grid">
-        <Card className="tanzaku booking-card">
-          <div className="booking-head">
-            <p className="kicker">席次预约</p>
-            <Tabs items={['午市', '晚市']} />
+      {/* 联动拆解食单板 */}
+      <div className="dish-folio tanzaku" aria-live="polite">
+        <div className="dish-folio-head">
+          <div>
+            <p className="kicker">料理版刻考 · 食材与配茶</p>
+            <h3>
+              {activeDish.name}
+              <span className="folio-unit">（{activeDish.unit}）</span>
+            </h3>
           </div>
-          <div className="booking-fields">
-            <Field label="日期" type="date" helper="周一定休" />
-            <Field label="人数" type="number" min={1} max={8} defaultValue={2} helper="包间四位起" />
+          <Chip variant="highlight">{activeDish.price}</Chip>
+        </div>
+
+        <div className="dish-folio-body">
+          <div className="folio-specs">
+            <div>
+              <span className="folio-label">刀工与渍法</span>
+              <p>{activeDish.craft}</p>
+            </div>
+            <div>
+              <span className="folio-label">佐餐茗茶</span>
+              <p>{activeDish.tea}</p>
+            </div>
+            <div>
+              <span className="folio-label">盛器与纹样</span>
+              <p>{activeDish.vessel}</p>
+            </div>
           </div>
-          <Check type="checkbox">需要包间（四位起，另收席料）</Check>
-          <Alert tone="info">窗边席位需当日现场候位，不进预约。</Alert>
-          <Button className="booking-submit">预约座位</Button>
-        </Card>
 
-        <Card className="tanzaku ticket-card">
-          <div className="ticket-head">
-            <p className="kicker">今日小票</p>
-            <Chip variant="highlight">腊月</Chip>
+          <div className="folio-meters">
+            <div className="meter-item">
+              <div className="telemetry-row">
+                <span className="telemetry-label">旨味浓度</span>
+                <span className="telemetry-value">{activeDish.umami}%</span>
+              </div>
+              <Progress value={activeDish.umami} tone="primary" />
+            </div>
+            <div className="meter-item">
+              <div className="telemetry-row">
+                <span className="telemetry-label">余韵清冽</span>
+                <span className="telemetry-value">{activeDish.clarity}%</span>
+              </div>
+              <Progress value={activeDish.clarity} tone="accent" />
+            </div>
           </div>
-          <Table
-            head={['品目', '数', '金额']}
-            body={[
-              ['真鲷昆布渍', '一份', '¥1,600'],
-              ['青海波卷 半支', '一', '¥700'],
-              ['浪花落雁 三入', '一盒', '¥420'],
-            ]}
-          />
-          <p className="ticket-sum">
-            <span>合计</span>
-            <span className="ticket-amount">¥2,720</span>
-          </p>
-          <Toast>已收银，票根请收好。</Toast>
-        </Card>
-      </div>
-    </section>
-  )
-}
-
-/* 四季：各一句菜单话 + 一枚小图案 */
-
-function SakuraMotif() {
-  return (
-    <svg viewBox="0 0 44 44" aria-hidden="true">
-      <g fill="#9A87B5">
-        <ellipse cx="22" cy="11" rx="6.5" ry="10" />
-        <ellipse cx="22" cy="11" rx="6.5" ry="10" transform="rotate(72 22 22)" />
-        <ellipse cx="22" cy="11" rx="6.5" ry="10" transform="rotate(144 22 22)" />
-        <ellipse cx="22" cy="11" rx="6.5" ry="10" transform="rotate(216 22 22)" />
-        <ellipse cx="22" cy="11" rx="6.5" ry="10" transform="rotate(288 22 22)" />
-      </g>
-      <circle cx="22" cy="22" r="4" fill="#C0973C" />
-    </svg>
-  )
-}
-
-function SeigaihaMotif() {
-  return (
-    <svg viewBox="0 0 44 44" aria-hidden="true">
-      <g fill="none" stroke="#1F4E79" strokeWidth="2.5">
-        <path d="M-2 42A16 16 0 0 1 30 42" />
-        <path d="M4 42A10 10 0 0 1 24 42" />
-        <path d="M9 42A4.5 4.5 0 0 1 18 42" />
-        <path d="M14 36A16 16 0 0 1 46 36" />
-        <path d="M20 36A10 10 0 0 1 40 36" />
-        <path d="M25 36A4.5 4.5 0 0 1 34 36" />
-      </g>
-    </svg>
-  )
-}
-
-function MapleMotif() {
-  return (
-    <svg viewBox="0 0 44 44" aria-hidden="true">
-      <path d="M22 3L26 15L38 13L29 22L36 34L24 29L22 42L20 29L8 34L15 22L6 13L18 15Z" fill="#B8402A" />
-      <path d="M22 30v12" fill="none" stroke="#332E27" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function SnowMotif() {
-  return (
-    <svg viewBox="0 0 44 44" aria-hidden="true">
-      <circle cx="22" cy="22" r="14" fill="#F8F3E5" stroke="#332E27" strokeWidth="2.5" />
-      <circle cx="22" cy="22" r="7.5" fill="#D8E1E9" stroke="#332E27" strokeWidth="2" />
-    </svg>
-  )
-}
-
-const SEASONS = [
-  { name: '春', Motif: SakuraMotif, text: '三月末樱鲷上岸，刺身只卖两个星期。', note: '季语 · 樱鲷' },
-  { name: '夏', Motif: SeigaihaMotif, text: '七月起午市添冷麦，甜瓜用井水镇过才上。', note: '季语 · 井镇瓜' },
-  { name: '秋', Motif: MapleMotif, text: '九月松茸到，土瓶蒸每日只做十份。', note: '季语 · 初松茸' },
-  { name: '冬', Motif: SnowMotif, text: '寒鰆正当时，灶上温着一锅萝卜甘露煮。', note: '季语 · 寒鰆' },
-]
-
-function Year() {
-  const [season, setSeason] = useState(3)
-  const current = SEASONS[season]
-  return (
-    <section className="year wrap" id="year">
-      <SecHead sign="四" title="跟着节气换菜单" note="季替的菜，过了就等来年" />
-      <Tabs items={SEASONS.map((item) => item.name)} value={season} onChange={setSeason} />
-      {/* key 让切换时重新播一次入场 */}
-      <div className="season-view" key={current.name}>
-        <current.Motif />
-        <div>
-          <p className="season-text">{current.text}</p>
-          <p className="season-note">{current.note}</p>
         </div>
       </div>
     </section>
   )
 }
 
-function Notice() {
+function SeasonalLedger() {
+  const [tabIndex, setTabIndex] = useState(0)
+
   return (
-    <section className="notice wrap">
-      <Empty>
-        <SnowMotif />
-        <p className="notice-title">腊月二十七到正月初七，休市。</p>
-        <p className="notice-sub">八日开炉，午市照常。</p>
-        <Button variant="tonal" small href="#booking">
-          预约开市首日
-        </Button>
-      </Empty>
+    <section className="ledger wrap" id="ledger">
+      <SecHead sign="录" title="四时品鉴与木版原拓目录" note="按节气更替旬味，亦可在堂内阅览各辑套印原版" />
+
+      <div className="ledger-panel tanzaku">
+        <div className="ledger-toolbar">
+          <Tabs items={LEDGER_TABS} value={tabIndex} onChange={setTabIndex} />
+          <span className="ledger-count">{tabIndex === 0 ? '四时旬味 · 共四席' : '展陈原拓 · 共四辑'}</span>
+        </div>
+
+        <div className="ledger-table-wrap">
+          {tabIndex === 0 ? (
+            <Table
+              head={['节气', '旬味品目', '配对和纹版', '供席时段', '单品参考']}
+              body={SEASONAL_ROWS}
+            />
+          ) : (
+            <Table
+              head={['原拓辑次', '版画题材考据', '套印版数', '纸材基底', '展陈状态']}
+              body={PRINT_ROWS}
+            />
+          )}
+        </div>
+      </div>
     </section>
   )
 }
 
-function Quote() {
-  return (
-    <section className="quote wrap">
-      <figure className="quote-card">
-        <span className="quote-seal" aria-hidden="true">浪</span>
-        <blockquote>押卷的米还带着温气，落雁甜得刚好。周五下班绕过来买一盒，已经成了习惯。</blockquote>
-        <figcaption>
-          <Avatar>波</Avatar>
-          本所的常客 · 来了三年
-        </figcaption>
-      </figure>
-    </section>
-  )
-}
+function BookingSection({ edition }: { edition: PrintEdition }) {
+  const [guestName, setGuestName] = useState('')
+  const [visitDate, setVisitDate] = useState('2026-12-18')
+  const [sessionIndex, setSessionIndex] = useState(0)
+  const [seating, setSeating] = useState<'counter' | 'tatami'>('counter')
+  const [errorMsg, setErrorMsg] = useState('')
+  const [confirmed, setConfirmed] = useState(false)
 
-function Cta() {
+  const sessionLabel = sessionIndex === 0 ? '午市席 · 十一时半' : '晚市席 · 五时半'
+  const seatingLabel = seating === 'counter' ? '吧台八席 · 观板前手艺' : '和室包间 · 赏木版原拓'
+
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (!guestName.trim()) {
+      setErrorMsg('请填写客人称呼以便留存木札。')
+      setConfirmed(false)
+      return
+    }
+    if (!visitDate) {
+      setErrorMsg('请选择观展与用餐日期。')
+      setConfirmed(false)
+      return
+    }
+    const day = new Date(`${visitDate}T00:00:00`).getDay()
+    if (day === 1) {
+      setErrorMsg('周一全店休市备料，请改选周二至周日。')
+      setConfirmed(false)
+      return
+    }
+    setErrorMsg('')
+    setConfirmed(true)
+  }
+
   return (
-    <section className="cta">
-      <div className="cta-inner wrap">
-        <h2>明日的鱼，今夜就订好。</h2>
-        <p>午市十一时半开席，晚市五时半。周一定休。</p>
-        <Button href="#booking">预约座位</Button>
+    <section className="booking wrap" id="booking">
+      <SecHead sign="约" title="席次预约与木札回执" note="每日午晚各设一轮，周一定休" />
+
+      <div className="booking-grid">
+        <Card className="tanzaku booking-card">
+          <form className="booking-form" onSubmit={handleSubmit} noValidate>
+            <div className="booking-head">
+              <p className="kicker">席次登记</p>
+              <Tabs
+                items={['午市席 · 十一时半', '晚市席 · 五时半']}
+                value={sessionIndex}
+                onChange={(idx) => {
+                  setSessionIndex(idx)
+                  setConfirmed(false)
+                }}
+              />
+            </div>
+
+            <div className="booking-fields">
+              <Field
+                label="客人称呼"
+                placeholder="如：林先生 / 浅草陈氏"
+                value={guestName}
+                onChange={(e) => {
+                  setGuestName(e.target.value)
+                  if (errorMsg) setErrorMsg('')
+                  if (confirmed) setConfirmed(false)
+                }}
+                error={errorMsg && !guestName.trim() ? errorMsg : undefined}
+              />
+              <Field
+                label="预约日期"
+                type="date"
+                value={visitDate}
+                onChange={(e) => {
+                  setVisitDate(e.target.value)
+                  if (errorMsg) setErrorMsg('')
+                  if (confirmed) setConfirmed(false)
+                }}
+                helper="周二至周日开席（周一休市）"
+                error={errorMsg && guestName.trim() ? errorMsg : undefined}
+              />
+            </div>
+
+            <div className="seating-radios" role="radiogroup" aria-label="席位选择">
+              <Check
+                type="radio"
+                name="seating"
+                checked={seating === 'counter'}
+                onChange={() => {
+                  setSeating('counter')
+                  setConfirmed(false)
+                }}
+              >
+                吧台八席 · 观板前手艺
+              </Check>
+              <Check
+                type="radio"
+                name="seating"
+                checked={seating === 'tatami'}
+                onChange={() => {
+                  setSeating('tatami')
+                  setConfirmed(false)
+                }}
+              >
+                和室包间 · 赏木版原拓
+              </Check>
+            </div>
+
+            <Alert tone="info">特展期间每席随餐附赠当期所选版次（当前：{edition.label}）手工书签一枚。</Alert>
+
+            <Button type="submit" className="booking-submit">
+              确认登记席次
+            </Button>
+          </form>
+        </Card>
+
+        <Card className="tanzaku ticket-card">
+          <div className="ticket-head">
+            <p className="kicker">今日木札小票</p>
+            <Chip variant="highlight">附赠 · {edition.shortName}</Chip>
+          </div>
+
+          <Table
+            head={['项目', '内容']}
+            body={[
+              ['客人', guestName.trim() || '未落款（待填写）'],
+              ['时段', sessionLabel],
+              ['日期', visitDate || '待定'],
+              ['席位', seatingLabel],
+              ['版画书签', `${edition.label} · ${edition.plateNo}`],
+            ]}
+          />
+
+          <div className="ticket-sum">
+            <span>寒季三品全席参考</span>
+            <span className="ticket-amount">¥3,140</span>
+          </div>
+
+          {confirmed ? (
+            <Toast>席次已登记，请于开席前十分钟持木札入座。</Toast>
+          ) : (
+            <Alert tone="success">填写称呼与日期后提交，即刻生成入席木札。</Alert>
+          )}
+        </Card>
       </div>
     </section>
   )
@@ -434,27 +688,31 @@ function Cta() {
 
 function Footer() {
   return (
-    <footer className="footer wrap">
-      <div className="footer-brand">
-        <a className="brand" href="#">
-          <span className="brand-seal" aria-hidden="true">浪</span>
+    <footer className="footer-wrap">
+      <div className="footer wrap">
+        <div className="footer-brand">
+          <a className="brand" href="#exhibition">
+            <span className="brand-seal" aria-hidden="true">
+              青
+            </span>
+            <span className="brand-title">青浪帖</span>
+          </a>
+          <p className="footer-address">东京都中央区日本桥滨町二丁目 · 墨版画廊与江户前料理屋</p>
+        </div>
+
+        <ul className="footer-links">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+
+        <span className="footer-seal" aria-hidden="true">
           青浪
-        </a>
-        <p>滨町二丁目，转角闻得到浪音的料理店。</p>
+        </span>
       </div>
-      <ul className="footer-links">
-        {LINKS.map(({ href, label }) => (
-          <li key={href}>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-        <li>
-          <a href="#">写信给我们</a>
-        </li>
-      </ul>
-      <span className="seal" aria-hidden="true">
-        青浪
-      </span>
+      <p className="colophon wrap">版画套印与季节旬味图录 · 周二至周日开炉 · 周一休市</p>
     </footer>
   )
 }

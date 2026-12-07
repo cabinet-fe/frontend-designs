@@ -1,7 +1,10 @@
-// 废土末日用到的字体包，自托管，不依赖字体 CDN
-import '@fontsource/black-ops-one'
+// 废土末日用到的自托管字体包（Oswald Variable / Barlow / IBM Plex Mono / Share Tech Mono / Noto Sans SC Variable）
+import '@fontsource-variable/oswald'
 import '@fontsource/barlow/400.css'
 import '@fontsource/barlow/500.css'
-import '@fontsource/share-tech-mono'
-import '@fontsource/vt323'
+import '@fontsource/barlow/600.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/ibm-plex-mono/700.css'
+import '@fontsource/share-tech-mono/400.css'
 import '@fontsource-variable/noto-sans-sc'

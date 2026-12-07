@@ -1,14 +1,179 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Empty, Field, Menu, Skeleton, Table, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Table, Toast } from '../../src/ui'
 
-const LINKS = [
-  { href: '#works', label: '作品' },
-  { href: '#notes', label: '自述' },
-  { href: '#visit', label: '观展' },
+type LightMomentId = 'mist' | 'overcast' | 'bluehour'
+
+interface LightMoment {
+  id: LightMomentId
+  time: string
+  label: string
+  kelvin: string
+  lux: string
+  angle: string
+  ev: string
+  slitSpec: string
+  note: string
+}
+
+const LIGHT_MOMENTS: LightMoment[] = [
+  {
+    id: 'mist',
+    time: '06:15',
+    label: '晨雾',
+    kelvin: '6400 K',
+    lux: '180 lx',
+    angle: '14° 北偏东',
+    ev: 'EV +0.3',
+    slitSpec: 'SLIT 30MM · MIST 82%',
+    note: '近海平流雾穿过北向天窗窄缝，混凝土墙面呈柔和的冰雾漫射灰阶。',
+  },
+  {
+    id: 'overcast',
+    time: '13:40',
+    label: '阴昼',
+    kelvin: '5600 K',
+    lux: '410 lx',
+    angle: '38° 天顶漫射',
+    ev: 'EV +1.2',
+    slitSpec: 'SLIT 30MM · OVERCAST',
+    note: '高云遮蔽直射日照，光束垂直切入回廊地面，结构轮廓与缝隙清晰冷峻。',
+  },
+  {
+    id: 'bluehour',
+    time: '18:50',
+    label: '蓝调时刻',
+    kelvin: '8200 K',
+    lux: '48 lx',
+    angle: '06° 水平暮光',
+    ev: 'EV -1.4',
+    slitSpec: 'SLIT 30MM · TWILIGHT',
+    note: '海面余晖沉入深渊海蓝灰，展厅仅凭天窗缝隙残留微弱的寒铁冷光。',
+  },
 ]
 
-/* 图标与插画。SVG 里的色值全部出自色板，见 DESIGN.md「插画与图像」。 */
+type MediumFilter = '全部' | '银盐摄影' | '空间装置' | '声场建筑'
+
+interface WorkEntry {
+  id: string
+  plate: string
+  title: string
+  medium: Exclude<MediumFilter, '全部'>
+  dims: string
+  gallery: string
+  studyVariant: 'is-slit' | 'is-monolith' | 'is-horizon' | 'is-cavity'
+  studyLabel: string
+  annotation: string
+  material: string
+  protocol: string
+}
+
+const WORKS: WorkEntry[] = [
+  {
+    id: 'slit-30mm',
+    plate: 'PL. 01',
+    title: '北向天窗与三十毫米光缝',
+    medium: '银盐摄影',
+    dims: '110 × 140 cm · 2025',
+    gallery: '东翼主厅 E1',
+    studyVariant: 'is-slit',
+    studyLabel: 'FIG. 01 / APERTURE STUDY',
+    annotation:
+      '冬季连续四十二日于同一坐标架设大画幅胶片机，记录海雾浓度变化下，天窗光缝在现浇混凝土立面留下的明度迁移。',
+    material: 'Baryta 硫酸钡银盐纸基手工放大，铝框无眩光博物馆级压平装裱',
+    protocol: '自然天光照明 · 照度上限 150 lx',
+  },
+  {
+    id: 'concrete-vii',
+    plate: 'PL. 02',
+    title: '现浇灰阶试件 VII',
+    medium: '空间装置',
+    dims: '240 × 60 × 18 cm · 2026',
+    gallery: '沉降中庭 C2',
+    studyVariant: 'is-monolith',
+    studyLabel: 'FIG. 02 / MONOLITH SECTION',
+    annotation:
+      '七组按不同海砂含水率浇筑的混凝土墙体试件悬置于中庭，表面保留模板对拉螺栓孔与细微收缩微裂。',
+    material: '低碱度波特兰水泥、北海玄武岩骨料、未封闭哑光表面',
+    protocol: '禁止触碰试件切面 · 保持 1.2 m 观展距',
+  },
+  {
+    id: 'mist-tide',
+    plate: 'PL. 03',
+    title: '海雾退潮线 · 06:15',
+    medium: '银盐摄影',
+    dims: '90 × 120 cm · 2025',
+    gallery: '北廊展墙 N4',
+    studyVariant: 'is-horizon',
+    studyLabel: 'FIG. 03 / HORIZON GRADIENT',
+    annotation:
+      '退潮后的礁石滩与海岸防波堤在寒雾中消去透视边界，仅余一道极细的水平暗线区分天空与冷水。',
+    material: '冷调硒调色银盐印相 · 2 mm 哑光拉丝铝板背托',
+    protocol: '沿北廊单向缓行阅读',
+  },
+  {
+    id: 'echo-38db',
+    plate: 'PL. 04',
+    title: '三十八分贝回声腔',
+    medium: '声场建筑',
+    dims: '432 Hz · 持续驻波 · 2026',
+    gallery: '地下声室 B2',
+    studyVariant: 'is-cavity',
+    studyLabel: 'FIG. 04 / ACOUSTIC VOID',
+    annotation:
+      '采集冬季码头长堤与混凝土空廊的夜间环境底噪，经低通滤波后在地下弧形混凝土腔体内形成克制的低频驻波。',
+    material: '四通道隐蔽式墙体传感振子、声学吸音缝隙结构',
+    protocol: '每次限六人进入 · 停留建议不少于 8 分钟',
+  },
+]
+
+const FILTER_OPTIONS: MediumFilter[] = ['全部', '银盐摄影', '空间装置', '声场建筑']
+
+interface SessionSlot {
+  id: string
+  label: string
+  date: string
+  hall: string
+  window: string
+  seatsLeft: number
+  occupancy: number
+}
+
+const SESSIONS: SessionSlot[] = [
+  {
+    id: 'slot-morning',
+    label: '12月19日 · 06:15 晨雾场',
+    date: '12月19日',
+    hall: '东翼 E1 / C2',
+    window: '06:15 — 08:00 · 晨雾',
+    seatsLeft: 4,
+    occupancy: 78,
+  },
+  {
+    id: 'slot-noon',
+    label: '12月20日 · 13:40 阴昼场',
+    date: '12月20日',
+    hall: '全馆东翼 · 北廊',
+    window: '13:40 — 15:30 · 阴昼',
+    seatsLeft: 9,
+    occupancy: 50,
+  },
+  {
+    id: 'slot-blue',
+    label: '12月21日 · 18:50 蓝调场',
+    date: '12月21日',
+    hall: '东翼 E1 / B2 声室',
+    window: '18:50 — 20:20 · 蓝调',
+    seatsLeft: 2,
+    occupancy: 89,
+  },
+]
+
+const NAV_LINKS = [
+  { href: '#aperture', label: '光缝观测' },
+  { href: '#catalogue', label: '展品目录' },
+  { href: '#visit', label: '场次与预约' },
+]
 
 function Chevron() {
   return (
@@ -18,228 +183,33 @@ function Chevron() {
   )
 }
 
-/** 一条很长的细箭头 */
-function Arrow() {
-  return (
-    <svg viewBox="0 0 48 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
-      <path d="M0 6h44" />
-      <path d="M38 1.5L45.5 6 38 10.5" />
-    </svg>
-  )
-}
-
-/** 空画框：墙上只有一个挂钉 */
-function FrameIcon() {
-  return (
-    <svg width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d="M22 4v4" />
-      <rect x="10" y="8" width="24" height="28" />
-    </svg>
-  )
-}
-
-/** 空房间的主视觉：窗、床、一把椅，被切成三块错位的矩形 */
-function RoomScene() {
-  return (
-    <svg viewBox="0 0 880 640" role="img" aria-label="空房间：一扇窗、一张床、一把椅子，细线勾成的冷灰房间，画面碎成三块错位的矩形">
-      <defs>
-        <radialGradient id="cold-solitude-fog" cx="0.64" cy="0.22" r="0.8">
-          <stop offset="0" stopColor="#FAFBFB" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#FAFBFB" stopOpacity="0" />
-        </radialGradient>
-        <clipPath id="cold-solitude-frag-a">
-          <rect x="0" y="0" width="31.6%" height="100%" />
-        </clipPath>
-        <clipPath id="cold-solitude-frag-b">
-          <rect x="33%" y="0" width="33.6%" height="100%" />
-        </clipPath>
-        <clipPath id="cold-solitude-frag-c">
-          <rect x="68%" y="0" width="32%" height="100%" />
-        </clipPath>
-        {/* 整间房间只画一次，三块碎片各取所需 */}
-        <g id="cold-solitude-room">
-          {/* 墙 */}
-          <rect width="880" height="640" fill="#F1F4F5" />
-          {/* 地面线，画到一半就停 */}
-          <path d="M24 472H368M404 472H700M744 472H856" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          {/* 门，虚掩着，有一条边没画完 */}
-          <path d="M52 472V180H124V472" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <polygon points="52,180 88,198 88,468 52,472" fill="#FAFBFB" />
-          <path d="M52 180L88 198M88 198V468" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <circle cx="82" cy="330" r="2.5" fill="#5A6A72" />
-          {/* 窗，左上那一格最冷 */}
-          <rect x="132" y="88" width="216" height="256" fill="#FAFBFB" stroke="#5A6A72" strokeWidth="1.5" />
-          <rect x="133" y="89" width="107" height="127" fill="#DCE5EA" />
-          <path d="M240 88V344M132 216H348" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <path d="M116 344H364" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M124 352H356" stroke="#D3DADD" fill="none" />
-          {/* 从窗里进来的光 */}
-          <path d="M186 366L296 468M242 366L352 468" stroke="#D3DADD" fill="none" />
-          {/* 一把椅 */}
-          <path d="M492 318V404M480 318V404M480 318H492" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M412 404H500" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M416 404V472M492 404V472" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M416 448H492" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          {/* 地上唯一一本暗红的书 */}
-          <rect x="398" y="462" width="38" height="9" fill="#8A3B3E" />
-          {/* 床，被子掀开一半 */}
-          <rect x="568" y="402" width="252" height="26" fill="#FAFBFB" stroke="#5A6A72" strokeWidth="1.25" />
-          <rect x="652" y="402" width="168" height="26" fill="#E8ECEE" />
-          <path d="M652 402V428" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <rect x="586" y="384" width="56" height="18" fill="#FAFBFB" stroke="#5A6A72" strokeWidth="1.25" />
-          <rect x="560" y="428" width="268" height="8" fill="#DCE1E4" />
-          <path d="M576 436V472M812 436V472" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          {/* 一根吊线，灯泡没有亮 */}
-          <path d="M536 0V96" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <circle cx="536" cy="104" r="7" fill="none" stroke="#5A6A72" strokeWidth="1.5" />
-          {/* 雾 */}
-          <rect width="880" height="640" fill="url(#cold-solitude-fog)" />
-        </g>
-      </defs>
-      <g clipPath="url(#cold-solitude-frag-a)">
-        <use href="#cold-solitude-room" transform="translate(0 -16)" />
-      </g>
-      <g clipPath="url(#cold-solitude-frag-b)">
-        <use href="#cold-solitude-room" transform="translate(0 12)" />
-      </g>
-      <g clipPath="url(#cold-solitude-frag-c)">
-        <use href="#cold-solitude-room" transform="translate(0 -7)" />
-      </g>
-    </svg>
-  )
-}
-
-/** 作品一：六点的窗，碎成两块 */
-function WindowSketch() {
-  return (
-    <svg viewBox="0 0 480 360" role="img" aria-label="清晨的窗：窗帘缝里漏进一条灰蓝的光，画面碎成两块错位的矩形">
-      <defs>
-        <clipPath id="cold-solitude-w1-a">
-          <rect x="0" y="0" width="50%" height="100%" />
-        </clipPath>
-        <clipPath id="cold-solitude-w1-b">
-          <rect x="52.5%" y="0" width="47.5%" height="100%" />
-        </clipPath>
-        <g id="cold-solitude-w1-room">
-          <rect width="480" height="360" fill="#F1F4F5" />
-          <rect x="150" y="70" width="180" height="210" fill="#FAFBFB" stroke="#5A6A72" strokeWidth="1.5" />
-          <rect x="151" y="71" width="89" height="104" fill="#DCE5EA" />
-          <path d="M240 70V280M150 175H330" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <path d="M346 62C340 128 352 208 344 296" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <path d="M132 280H348" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M40 320H210M246 320H440" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-        </g>
-      </defs>
-      <g clipPath="url(#cold-solitude-w1-a)">
-        <use href="#cold-solitude-w1-room" transform="translate(0 -10)" />
-      </g>
-      <g clipPath="url(#cold-solitude-w1-b)">
-        <use href="#cold-solitude-w1-room" transform="translate(0 8)" />
-      </g>
-    </svg>
-  )
-}
-
-/** 作品二：一个人吃饭，碎成两块 */
-function TableSketch() {
-  return (
-    <svg viewBox="0 0 480 360" role="img" aria-label="傍晚的餐桌：一副碗筷、一只杯子，旁边的椅子空着，画面碎成两块错位的矩形">
-      <defs>
-        <clipPath id="cold-solitude-w2-a">
-          <rect x="0" y="0" width="53%" height="100%" />
-        </clipPath>
-        <clipPath id="cold-solitude-w2-b">
-          <rect x="55.5%" y="0" width="44.5%" height="100%" />
-        </clipPath>
-        <g id="cold-solitude-w2-room">
-          <rect width="480" height="360" fill="#F1F4F5" />
-          {/* 一盏没有点亮的灯 */}
-          <path d="M258 0V96" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <path d="M238 96H278L268 114H248Z" fill="#E8ECEE" stroke="#5A6A72" strokeWidth="1.5" />
-          {/* 一张桌 */}
-          <path d="M120 194H360" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M136 194V298M344 194V298" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M136 248H344" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          {/* 一只碗，一只杯 */}
-          <path d="M198 178h40c0 9-9 16-20 16s-20-7-20-16z" fill="#FAFBFB" stroke="#5A6A72" strokeWidth="1.25" />
-          <rect x="298" y="168" width="16" height="26" fill="none" stroke="#5A6A72" strokeWidth="1.25" />
-          {/* 旁边空着的椅 */}
-          <path d="M392 298V172" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M392 222H436M430 222V298" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M398 266H428" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <path d="M60 298H240M276 298H420" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-        </g>
-      </defs>
-      <g clipPath="url(#cold-solitude-w2-a)">
-        <use href="#cold-solitude-w2-room" transform="translate(0 8)" />
-      </g>
-      <g clipPath="url(#cold-solitude-w2-b)">
-        <use href="#cold-solitude-w2-room" transform="translate(0 -10)" />
-      </g>
-    </svg>
-  )
-}
-
-/** 作品三：走廊尽头的光，碎成两块 */
-function CorridorSketch() {
-  return (
-    <svg viewBox="0 0 480 360" role="img" aria-label="夜晚的走廊：灯关到只剩尽头一扇亮着的门，画面碎成两块错位的矩形">
-      <defs>
-        <clipPath id="cold-solitude-w3-a">
-          <rect x="0" y="0" width="55.8%" height="100%" />
-        </clipPath>
-        <clipPath id="cold-solitude-w3-b">
-          <rect x="60.8%" y="0" width="39.2%" height="100%" />
-        </clipPath>
-        <g id="cold-solitude-w3-room">
-          <rect width="480" height="360" fill="#F1F4F5" />
-          <path d="M20 44V316M460 44V316" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-          <path d="M20 44L292 120M460 44L364 120" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <path d="M20 316L292 260M460 316L364 260" stroke="#8E9EA5" strokeWidth="1.25" fill="none" />
-          <rect x="292" y="120" width="72" height="140" fill="#E8ECEE" stroke="#5A6A72" strokeWidth="1.25" />
-          <rect x="316" y="150" width="24" height="110" fill="#FAFBFB" stroke="#5A6A72" strokeWidth="1.5" />
-          <polygon points="316,260 340,260 368,316 300,316" fill="#E4EAEC" />
-          <path d="M20 316H200M236 316H460" stroke="#5A6A72" strokeWidth="1.5" fill="none" />
-        </g>
-      </defs>
-      <g clipPath="url(#cold-solitude-w3-a)">
-        <use href="#cold-solitude-w3-room" transform="translate(0 -8)" />
-      </g>
-      <g clipPath="url(#cold-solitude-w3-b)">
-        <use href="#cold-solitude-w3-room" transform="translate(0 6)" />
-      </g>
-    </svg>
-  )
-}
-
-/* 页面区块 */
-
 function SiteNav() {
   return (
     <header className="nav-wrap">
       <nav className="nav wrap" aria-label="主导航">
-        <a className="brand" href="#">
+        <a className="brand" href="#top">
           <span className="brand-mark" aria-hidden="true" />
-          空房间
+          寂岸美术馆
+          <span className="brand-code">EXH. 04 · WINTER</span>
         </a>
         <ul className="nav-links">
-          {LINKS.map(({ href, label }) => (
+          {NAV_LINKS.map(({ href, label }) => (
             <li key={href}>
               <a href={href}>{label}</a>
             </li>
           ))}
         </ul>
-        <Button variant="ghost" small href="#reserve" className="nav-cta">
-          预约看展
+        <Button variant="ghost" small href="#visit" className="nav-cta">
+          预约入场
         </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
-          {LINKS.map(({ href, label }) => (
+        <Menu className="menu" label="目录" icon={<Chevron />}>
+          {NAV_LINKS.map(({ href, label }) => (
             <a key={href} className="menu-link" href={href}>
               {label}
             </a>
           ))}
-          <Button href="#reserve" className="menu-cta">
-            预约看展
+          <Button href="#visit" small className="menu-cta">
+            预约入场
           </Button>
         </Menu>
       </nav>
@@ -247,182 +217,327 @@ function SiteNav() {
   )
 }
 
-function Hero() {
+function HeroSection({
+  moment,
+  onMomentChange,
+}: {
+  moment: LightMoment
+  onMomentChange: (id: LightMomentId) => void
+}) {
   return (
-    <section className="hero wrap">
+    <section className="hero wrap" id="aperture">
       <div className="hero-copy">
-        <p className="kicker">独居影像志 · Online Exhibition</p>
-        <h1>一个人住的第七年。</h1>
-        <p className="lede">
-          七个房间，七段独处的时辰。
-          <br />
-          照片不说话。它们只是待在那里。
-        </p>
-        <a className="drift-link" href="#works">
-          去看作品
-          <Arrow />
-        </a>
-      </div>
-      <figure className="hero-art">
-        <RoomScene />
-        <span className="mist" aria-hidden="true" />
-      </figure>
-    </section>
-  )
-}
-
-const WORKS = [
-  {
-    id: 'window',
-    no: '01',
-    title: '六点的窗',
-    note: '天没亮透，窗帘缝里先漏进来一条灰蓝。',
-    tags: ['清晨', '卧室'],
-    Art: WindowSketch,
-  },
-  {
-    id: 'table',
-    no: '02',
-    title: '一个人吃饭',
-    note: '一副碗筷。灶台上还剩半顿的动静。',
-    tags: ['厨房', '傍晚'],
-    Art: TableSketch,
-  },
-  {
-    id: 'corridor',
-    no: '03',
-    title: '走廊尽头的光',
-    note: '灯关到只剩一盏。路反而看清楚了。',
-    tags: ['夜晚', '走廊'],
-    Art: CorridorSketch,
-  },
-]
-
-function Works() {
-  return (
-    <section className="works wrap" id="works">
-      <div className="rule" aria-hidden="true" />
-      {WORKS.map(({ Art, ...work }) => (
-        <article className="work" key={work.id}>
-          <div className="work-head">
-            <h2>{work.title}</h2>
-            <span className="no">{work.no}</span>
-          </div>
-          <figure className="work-art">
-            <Art />
-          </figure>
-          <p className="work-note">{work.note}</p>
-          <div className="work-tags">
-            {work.tags.map((tag) => (
-              <Chip key={tag}>{tag}</Chip>
-            ))}
-          </div>
-        </article>
-      ))}
-    </section>
-  )
-}
-
-function Notes() {
-  return (
-    <section className="notes wrap" id="notes">
-      <div className="rule" aria-hidden="true" />
-      <div className="notes-body">
-        <p className="kicker">自述 · Notes</p>
-        <p>拍照第七年，家里还是一把椅子，一张床，一扇窗。东西少，不是穷干净。是留给回声用的。</p>
-        <p className="is-faint">下一张还没拍。窗台上那杯水凉了又添，添了又凉。光走了一圈，又回到六点——</p>
-      </div>
-    </section>
-  )
-}
-
-const SHOWS = [
-  ['12月14日', '线上 · 东厅', '早场'],
-  ['12月15日', '线上 · 西厅', '午场'],
-  ['12月21日', '线上 · 东厅', '晚场'],
-]
-
-function Schedule() {
-  return (
-    <section className="schedule wrap" id="visit">
-      <div className="section-bar">
-        <p className="kicker">观展信息 · Visit</p>
-        <span className="no">04</span>
-      </div>
-      <h2 className="section-title">三个场次，都在线上。</h2>
-      <div className="schedule-body">
-        <div className="board">
-          <Table head={['日期', '地点', '场次']} body={SHOWS} />
+        <p className="kicker">冬季摄影与空间建筑单展 · 2026.11 — 2027.02</p>
+        <div className="hero-title-group">
+          <h1 className="hero-title">冬雾与混凝土</h1>
+          <p className="hero-en">Winter Mist &amp; Raw Concrete</p>
         </div>
-        <Card className="printing">
-          <p className="kicker">03 号房间</p>
-          <Empty>
-            <FrameIcon />
-            <p className="t-body">还在冲洗。</p>
-          </Empty>
-          <Skeleton width="82%" />
-          <Skeleton width="58%" />
-          <p className="printing-note">印出来之前，先在这里等一会儿。</p>
-        </Card>
+        <p className="lede">
+          海雾压低了天际。北向天窗切开一道三十毫米的冷光，在现浇混凝土墙面停留二十四分钟，随后沉入蓝调。
+        </p>
+        <div className="hero-actions">
+          <Button variant="primary" href="#catalogue">
+            翻阅展品索引
+          </Button>
+          <span className="mono-index">59°54&apos;N · 寂岸东翼 B2</span>
+        </div>
+      </div>
+
+      <div className="hero-stage">
+        <figure className="aperture-mat">
+          <div
+            className="aperture-frame"
+            data-moment={moment.id}
+            role="img"
+            aria-label={`纯 CSS 光学建筑构图：${moment.time} ${moment.label}，天窗光缝透入混凝土展厅`}
+          >
+            <div className="aperture-sky" aria-hidden="true" />
+            <div className="aperture-wall-left" aria-hidden="true" />
+            <div className="aperture-wall-right" aria-hidden="true" />
+            <div className="aperture-plinth" aria-hidden="true" />
+            <div className="aperture-beam" aria-hidden="true" />
+            <div className="aperture-fog" aria-hidden="true" />
+            <div className="aperture-reticle" aria-hidden="true" />
+            <div className="aperture-hud-top" aria-hidden="true">
+              <span>{moment.slitSpec}</span>
+              <span>{moment.ev}</span>
+            </div>
+            <div className="aperture-hud-bottom" aria-hidden="true">
+              <span>NORTH CLERESTORY</span>
+              <span>
+                {moment.time} · {moment.kelvin}
+              </span>
+            </div>
+          </div>
+        </figure>
+
+        <div className="moment-controls" aria-label="展厅光影时刻切换">
+          <div className="moment-switcher" role="group" aria-label="选择观测时刻">
+            {LIGHT_MOMENTS.map((item) => {
+              const active = item.id === moment.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`moment-btn${active ? ' is-active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => onMomentChange(item.id)}
+                >
+                  <span>{item.time}</span>
+                  <span>{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
+          <div className="moment-telemetry">
+            <div className="telemetry-cell">
+              <span className="mono-index">色温 / KELVIN</span>
+              <span className="telemetry-value">{moment.kelvin}</span>
+            </div>
+            <div className="telemetry-cell">
+              <span className="mono-index">光缝照度 / ILLUMINANCE</span>
+              <span className="telemetry-value">{moment.lux}</span>
+            </div>
+            <div className="telemetry-cell">
+              <span className="mono-index">入射角度 / AZIMUTH</span>
+              <span className="telemetry-value">{moment.angle}</span>
+            </div>
+          </div>
+          <p className="moment-note">{moment.note}</p>
+        </div>
       </div>
     </section>
   )
 }
 
-function Reserve() {
-  const [sent, setSent] = useState(false)
+function CatalogueSection() {
+  const [filter, setFilter] = useState<MediumFilter>('全部')
+  const [expandedId, setExpandedId] = useState<string>(WORKS[0].id)
+
+  const visibleWorks = filter === '全部' ? WORKS : WORKS.filter((work) => work.medium === filter)
 
   useEffect(() => {
-    if (!sent) return
-    const timer = setTimeout(() => setSent(false), 3200)
-    return () => clearTimeout(timer)
-  }, [sent])
+    if (!visibleWorks.some((work) => work.id === expandedId) && visibleWorks.length > 0) {
+      setExpandedId(visibleWorks[0].id)
+    }
+  }, [filter, expandedId, visibleWorks])
 
   return (
-    <section className="reserve wrap" id="reserve">
-      <div className="section-bar">
-        <p className="kicker">预约 · Reservation</p>
-        <span className="no">05</span>
+    <section className="catalogue-section wrap" id="catalogue">
+      <div className="section-header">
+        <div className="section-header-rule">
+          <div className="rule" aria-hidden="true" />
+          <span className="mono-index">01 / CATALOGUE</span>
+        </div>
+        <div className="section-heading">
+          <p className="kicker">展品目录 · EXHIBITION INDEX</p>
+          <h2>四组空间摄影与构筑切片。</h2>
+        </div>
+        <div className="filter-bar" role="group" aria-label="按媒介筛选展品">
+          {FILTER_OPTIONS.map((option) => {
+            const active = filter === option
+            return (
+              <button
+                key={option}
+                type="button"
+                className={`filter-btn${active ? ' is-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => setFilter(option)}
+              >
+                {option}
+              </button>
+            )
+          })}
+          <Chip variant="highlight">共 {String(visibleWorks.length).padStart(2, '0')} 件</Chip>
+        </div>
       </div>
-      <h2 className="section-title">留一位。</h2>
-      <Card className="reserve-card">
-        <form className="reserve-form" onSubmit={(event) => event.preventDefault()}>
-          <Field label="姓名" placeholder="怎么称呼都可以" />
-          <Field label="邮箱" type="email" placeholder="name@example.com" helper="确认信会寄到这里。只寄这一封。" />
-          <Check type="checkbox">我独自前来</Check>
-          <Alert tone="info">看展不聊天。灯很暗，请慢慢走。</Alert>
-          <div className="reserve-actions">
-            <Button variant="secondary" onClick={() => setSent(true)}>
-              提交预约
-            </Button>
-            {sent && <Toast>已收到。房间给你留着。</Toast>}
+
+      <div className="catalog-list">
+        {visibleWorks.map((work) => {
+          const isOpen = expandedId === work.id
+          return (
+            <article className="catalog-item" key={work.id}>
+              <button
+                type="button"
+                className="catalog-trigger"
+                aria-expanded={isOpen}
+                onClick={() => setExpandedId(isOpen ? '' : work.id)}
+              >
+                <span className="mono-index">{work.plate}</span>
+                <span className="catalog-title">{work.title}</span>
+                <Chip variant={isOpen ? 'selected' : 'default'}>{work.medium}</Chip>
+                <span className="catalog-dims">{work.dims}</span>
+                <span className="catalog-toggle-label">{isOpen ? '− 收起档案' : '+ 展开档案'}</span>
+              </button>
+
+              {isOpen && (
+                <div className="catalog-detail">
+                  <div className={`study-plate ${work.studyVariant}`} aria-hidden="true">
+                    <span className="study-plate-tag">{work.studyLabel}</span>
+                  </div>
+                  <div className="catalog-meta">
+                    <p className="kicker">{work.gallery}</p>
+                    <p className="catalog-annotation">{work.annotation}</p>
+                    <div className="catalog-specs">
+                      <div className="spec-pair">
+                        <span className="mono-index">材质与工艺</span>
+                        <span className="spec-val">{work.material}</span>
+                      </div>
+                      <div className="spec-pair">
+                        <span className="mono-index">空间基准</span>
+                        <span className="spec-val">{work.protocol}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+function VisitSection() {
+  const [selectedSlotId, setSelectedSlotId] = useState<string>(SESSIONS[0].id)
+  const [visitorName, setVisitorName] = useState('')
+  const [visitorEmail, setVisitorEmail] = useState('')
+  const [quietAgreed, setQuietAgreed] = useState(true)
+  const [emailError, setEmailError] = useState<string | undefined>()
+  const [nameError, setNameError] = useState<string | undefined>()
+  const [toastText, setToastText] = useState<string | null>(null)
+
+  const selectedSlot = SESSIONS.find((item) => item.id === selectedSlotId) ?? SESSIONS[0]
+
+  useEffect(() => {
+    if (!toastText) return
+    const timer = setTimeout(() => setToastText(null), 3600)
+    return () => clearTimeout(timer)
+  }, [toastText])
+
+  function handleReserve(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const trimmedName = visitorName.trim()
+    const trimmedEmail = visitorEmail.trim()
+
+    let invalid = false
+    if (!trimmedName) {
+      setNameError('请填写姓名，以便核对入场名录。')
+      invalid = true
+    } else {
+      setNameError(undefined)
+    }
+
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setEmailError('信箱格式未完整。请确认包含 @ 与域名。')
+      invalid = true
+    } else {
+      setEmailError(undefined)
+    }
+
+    if (invalid) return
+
+    setToastText(`已留席 · ${trimmedName} · ${selectedSlot.label}`)
+  }
+
+  return (
+    <section className="visit-section wrap" id="visit">
+      <div className="section-header">
+        <div className="section-header-rule">
+          <div className="rule" aria-hidden="true" />
+          <span className="mono-index">02 / SCHEDULE &amp; ENTRY</span>
+        </div>
+        <div className="section-heading">
+          <p className="kicker">观展秩序与静默时段 · QUIET VIEWING</p>
+          <h2>冬季自然光入场名录。</h2>
+        </div>
+      </div>
+
+      <div className="visit-grid">
+        <div className="visit-brief">
+          <p className="lede">
+            每日仅开放三场自然光时段，每场限定十八位访客进入混凝土主厅，以保留长廊内的声学静默与墙面光影。
+          </p>
+          <Alert tone="info">
+            馆内维持 16°C 恒温与 38 dB 静默基准。展厅全程禁用闪光灯与连续快门。
+          </Alert>
+          <div className="capacity-box">
+            <div className="capacity-head">
+              <span className="mono-index">当前所选时段余位密度</span>
+              <span className="mono-index">
+                已登记 {selectedSlot.occupancy}% · 余 {selectedSlot.seatsLeft} 席
+              </span>
+            </div>
+            <Progress value={selectedSlot.occupancy} tone="primary" />
+            <p className="moment-note">所选场次：{selectedSlot.label}（{selectedSlot.hall}）</p>
           </div>
-        </form>
-      </Card>
-    </section>
-  )
-}
+        </div>
 
-function Voice() {
-  return (
-    <section className="voice wrap">
-      <div className="rule" aria-hidden="true" />
-      <figure className="voice-body">
-        <blockquote>看完出门，我在门口站了一会儿。说不清为什么。</blockquote>
-        <figcaption>一位看完上一期的人</figcaption>
-      </figure>
-    </section>
-  )
-}
+        <div className="visit-panels">
+          <div className="schedule-board">
+            <Table
+              head={['日期', '展厅动线', '自然光时段', '余席']}
+              body={SESSIONS.map((slot) => [slot.date, slot.hall, slot.window, `余 ${slot.seatsLeft} 位`])}
+            />
+            <div className="slot-selector" role="radiogroup" aria-label="选择预约时段">
+              <span className="mono-index">选择入场光影时段</span>
+              <div className="slot-radio-group">
+                {SESSIONS.map((slot) => (
+                  <Check
+                    key={slot.id}
+                    type="radio"
+                    name="viewing-slot"
+                    checked={selectedSlotId === slot.id}
+                    onChange={() => setSelectedSlotId(slot.id)}
+                  >
+                    {slot.label}
+                  </Check>
+                ))}
+              </div>
+            </div>
+          </div>
 
-function Cta() {
-  return (
-    <section className="cta wrap">
-      <div className="rule" aria-hidden="true" />
-      <div className="cta-body">
-        <h2>一个人来看，也没关系。</h2>
-        <p className="lede">预约不需要理由。来了，就给你留一盏灯。</p>
-        <Button href="#reserve">预约看展</Button>
+          <Card className="reserve-card">
+            <form className="reserve-form" onSubmit={handleReserve} noValidate>
+              <Field
+                label="访客姓名"
+                placeholder="用于核对入场名录"
+                value={visitorName}
+                onChange={(event) => {
+                  setVisitorName(event.target.value)
+                  if (nameError) setNameError(undefined)
+                }}
+                error={nameError}
+              />
+              <Field
+                label="电子回执信箱"
+                type="email"
+                placeholder="visitor@silencecoast.org"
+                helper="仅发送一次入场凭证与当日海雾观测简报。"
+                value={visitorEmail}
+                onChange={(event) => {
+                  setVisitorEmail(event.target.value)
+                  if (emailError) setEmailError(undefined)
+                }}
+                error={emailError}
+              />
+              <Check
+                type="checkbox"
+                checked={quietAgreed}
+                onChange={(event) => setQuietAgreed(event.target.checked)}
+              >
+                已知晓静默观展规约，独自或二人以内入场
+              </Check>
+              <div className="reserve-actions">
+                <Button variant="primary" type="submit" disabled={!quietAgreed}>
+                  登记观展时段
+                </Button>
+                {toastText && <Toast>{toastText}</Toast>}
+              </div>
+            </form>
+          </Card>
+        </div>
       </div>
     </section>
   )
@@ -432,23 +547,25 @@ function Footer() {
   return (
     <footer className="footer wrap">
       <div className="rule" aria-hidden="true" />
-      <p className="colophon">© 2026 空房间 · 独居影像志 —— 灯留着，人随意。</p>
+      <div className="footer-meta">
+        <span>寂岸美术馆 · SILENCE COAST MUSEUM · 冬季单展图录 EXH. 04</span>
+        <span>雾散之后，混凝土墙面仍保留光的刻度。</span>
+      </div>
     </footer>
   )
 }
 
 export default function Example() {
+  const [momentId, setMomentId] = useState<LightMomentId>('mist')
+  const currentMoment = LIGHT_MOMENTS.find((item) => item.id === momentId) ?? LIGHT_MOMENTS[0]
+
   return (
-    <article data-surface data-style="cold-solitude">
+    <article data-surface data-style="cold-solitude" id="top">
       <SiteNav />
       <main>
-        <Hero />
-        <Works />
-        <Notes />
-        <Schedule />
-        <Reserve />
-        <Voice />
-        <Cta />
+        <HeroSection moment={currentMoment} onMomentChange={setMomentId} />
+        <CatalogueSection />
+        <VisitSection />
       </main>
       <Footer />
     </article>

@@ -8,51 +8,53 @@ dial:
   variance: 6
   motion: 5
 color:
-  bg: '#FBF8EF'
-  surface: '#FFFEF8'
-  surface-muted: '#F4EFDC'
-  surface-strong: '#E9E1C6'
-  text: '#2F4634'
-  text-muted: '#66603F'
-  text-faint: '#8F9C80'
-  border: '#CBBB97'
-  primary: '#2F6EA5'
-  on-primary: '#FFFEF8'
-  primary-hover: '#3F7FB4'
-  primary-soft: '#D9E9F2'
-  on-primary-soft: '#1C4967'
-  accent-soft: '#F6D87A'
-  on-accent-soft: '#5C451A'
-  success: '#5E8B4B'
-  danger: '#B84B36'
-  danger-soft: '#F6DBC9'
-  on-danger-soft: '#6E2B16'
-  inverse: '#2F4634'
-  on-inverse: '#FBF8EF'
-  sky: '#A8D2EB'
-  sky-deep: '#7CB4DB'
-  cloud: '#FDFBF2'
-  mist: '#C6DCE9'
-  grass: '#94AF63'
-  grass-deep: '#70904A'
-  wheat: '#E4CB86'
-  roof: '#7F9D80'
-  wood: '#8B6B4F'
-  night: '#243628'
+  bg: '#F9F6EE'
+  surface: '#FFFDF8'
+  surface-muted: '#F0ECE0'
+  surface-strong: '#E4DEC9'
+  text: '#22382B'
+  text-muted: '#566350'
+  text-faint: '#84917B'
+  border: '#D2C9B0'
+  primary: '#2B6AA3'
+  on-primary: '#FFFDF8'
+  primary-hover: '#3A7BB5'
+  primary-soft: '#D9EAF6'
+  on-primary-soft: '#164066'
+  accent-soft: '#F7E19C'
+  on-accent-soft: '#594412'
+  success: '#4D7A43'
+  danger: '#B34532'
+  danger-soft: '#F7DBD2'
+  on-danger-soft: '#6B2316'
+  inverse: '#22382B'
+  on-inverse: '#F9F6EE'
+  sky-top: '#79B4DC'
+  sky-horizon: '#DCEAF4'
+  meadow: '#86A85C'
+  meadow-deep: '#5C7D42'
+  spring-mist: '#DDECE4'
+  autumn-wheat: '#E5BE73'
+  winter-hearth: '#D8C7B4'
+  cloud: '#FCF9F0'
+  spring-sky: '#A9CDBE'
+  autumn-sky: '#B8CDE0'
+  winter-sky: '#AEBFCF'
+  terracotta: '#C87D5E'
 font:
-  display: '"Long Cang", "Klee One", "Yuanti SC", "PingFang SC", "Noto Sans SC Variable", "Microsoft YaHei", cursive'
-  body: '"Yuanti SC", YouYuan, "M PLUS Rounded 1c", "PingFang SC", "Noto Sans SC Variable", "Microsoft YaHei", sans-serif'
-  label: '"Yuanti SC", YouYuan, "M PLUS Rounded 1c", "PingFang SC", "Noto Sans SC Variable", "Microsoft YaHei", sans-serif'
+  display: "'Shippori Mincho B1', 'Noto Serif SC Variable', serif"
+  body: "'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
+  label: "'Klee One', 'Noto Serif SC Variable', serif"
 type:
-  display: { font: display, size: 52px, weight: 400, line: 64px }
-  h1: { font: display, size: 36px, weight: 400, line: 46px }
-  h2: { font: display, size: 26px, weight: 400, line: 36px }
-  h3: { font: display, size: 20px, weight: 400, line: 30px }
-  lede: { font: body, size: 18px, weight: 400, line: 31px }
-  body: { font: body, size: 16px, weight: 400, line: 28px }
-  caption: { font: body, size: 14px, weight: 400, line: 22px }
-  label: { font: label, size: 14px, weight: 500, line: 20px, tracking: 0.02em }
-  label-caps: { font: label, size: 12px, weight: 500, line: 16px, tracking: 0.16em }
+  display: { font: display, size: 58px, weight: 700, line: 1.15, tracking: 0.02em }
+  h1: { font: display, size: 38px, weight: 700, line: 1.24, tracking: 0.01em }
+  h2: { font: display, size: 28px, weight: 700, line: 1.32, tracking: 0.01em }
+  h3: { font: display, size: 20px, weight: 500, line: 1.4 }
+  lede: { font: body, size: 18px, weight: 400, line: 1.72 }
+  body: { font: body, size: 16px, weight: 400, line: 1.78 }
+  caption: { font: body, size: 14px, weight: 400, line: 1.6 }
+  label: { font: label, size: 14px, weight: 600, line: 1.25, tracking: 0.02em }
+  label-caps: { font: label, size: 12px, weight: 600, line: 1.25, tracking: 0.14em }
 space:
   xs: 4px
   sm: 8px
@@ -60,23 +62,23 @@ space:
   lg: 24px
   xl: 32px
   2xl: 48px
-  section: clamp(4rem, 10vw, 7rem)
+  section: clamp(4rem, 9vw, 6.5rem)
 radius:
   sm: 10px
   md: 14px
   lg: 18px
-  xl: 26px
+  xl: 24px
   field: 14px
   control: 999px
   card: 20px
 border:
   width: 1.5px
 shadow:
-  card: '0 10px 24px -14px rgba(47, 70, 52, 0.16), 0 2px 4px rgba(47, 70, 52, 0.06)'
-  float: '0 26px 48px -18px rgba(47, 70, 52, 0.22)'
-  control: '0 2px 0 rgba(47, 70, 52, 0.12)'
-  control-hover: '0 3px 0 rgba(47, 70, 52, 0.16)'
-  control-active: '0 1px 0 rgba(47, 70, 52, 0.10)'
+  card: '0 10px 26px -14px rgba(34, 56, 43, 0.14), 0 2px 5px rgba(34, 56, 43, 0.05)'
+  float: '0 24px 48px -18px rgba(34, 56, 43, 0.20)'
+  control: '0 2px 0 rgba(34, 56, 43, 0.11)'
+  control-hover: '0 3px 0 rgba(34, 56, 43, 0.15)'
+  control-active: '0 1px 0 rgba(34, 56, 43, 0.09)'
 control:
   height: 48px
   height-sm: 40px
@@ -99,199 +101,123 @@ motion:
 
 ## 1. 氛围与气质
 
-手绘动画电影里的一幕夏天：水彩刷出来的天空，边缘软软的积云压得很低，远山蒙着一层淡蓝的雾，稻子绿得发亮，锈绿的屋顶上晒着白床单。画面主体是「场景」而不是「图案」——界面像是从一整幅风景里裁下来的一块，而不是往白底上贴装饰。它是风格致敬，不是复刻：不用任何吉卜力作品的角色、名字或形象，只借那种「什么都会好起来」的光。
+三鹰之森美术馆清澈画册与背景美术手稿的气质：水彩平涂与湿边晕染出晴朗高天、压得很低的柔云、带空气透视的远山草色，以及四季流转的光线变化。界面不是贴满卡通涂鸦的儿童画，而是装裱在暖白水彩纸上的田野风物志——呼吸松弛，留白能吹过风，每一块色面都带着纸纤维与水彩叠色的温润感。
 
-关键词：夏天、风、水彩、云、稻田、手绘线、怀旧、治愈、有生机。
+关键词：四季、风、水彩画册、明朝体书卷、低云天色、晴空蓝、苔绿阴影、治愈、不喧哗。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
-| 密度 | 3 / 10 | 乡下的疏朗。一屏只讲一件事，元素之间留出能吹过风的地方 |
-| 变化 | 6 / 10 | 风景的错落。全宽场景 Hero、左右交错的区块、四角不一致的手绘圆角。像田埂一样歪得有道理，不凌乱 |
-| 动效 | 5 / 10 | 有风，但风不着急。云一直在飘、稻子一直在摆，幅度小到容易错过；交互快而柔 |
+| 密度 | 3 / 10 | 乡野画册的疏朗。一屏只讲一件事，板块之间留出充足的水彩纸空白 |
+| 变化 | 6 / 10 | 画册的错落节奏。全宽水彩天色框、非对称双栏手账、带纸卡装裱感的错落版式 |
+| 动效 | 5 / 10 | 风吹过云层与指针的慢节奏，交互则保持轻快利落，绝不拖沓或喧宾夺主 |
 
-**手绘，而不是手抖。** 直线允许一点点不直（勾线、四角不一致的圆角、幅度小于 1° 的倾斜），但排版网格是齐的：版心居中、基线整齐、间距走刻度。「歪」只发生在画框和装饰上，不发生在文字对齐上。
+**书卷气与自然光。** 不使用潦草涂鸦字体，而是以典雅的明朝体（`Shippori Mincho B1` + `Noto Serif SC Variable`）作为标题脊梁，配合铅笔手账感注记体（`Klee One`）做眉标与节气标签。版心网格对齐严整，呼吸感靠留白与水彩氛围建立。
 
-**材质隐喻：水彩纸。** 不是玻璃、金属或塑料。没有高光、没有玻璃拟态、没有反光。质感来自两层：一层水彩纸纹（`effect.grain`，0.05，全页面常驻），和插画色块里半透明叠出来的笔触。阴影永远带苔绿色（`rgba(47, 70, 52, …)`），不用黑。
-
-**语气。** 像朋友写信：温暖、具体、生活化，短句。说「蝉声连成一片」，不说「极致体验」。不卖萌，不用 emoji，不堆感叹号。
+**材质隐喻：阿诗水彩纸（Arches）与多层水彩罩染。** 没有玻璃拟态、没有塑料反光、没有金属高光。质感由两层建立：全站常驻的水彩纸颗粒肌理（`effect.grain: 0.05`），以及多层 CSS 径向/线性水彩渐变晕染。所有投影统一使用深林苔绿的半透明色调（`rgba(34, 56, 43, …)`），禁用纯黑阴影。
 
 ## 2. 色彩
 
-明亮、自然、饱和适中。中性色全部偏暖偏绿——白是云的白、米白，绿是苔绿、稻绿，没有任何冷灰；交互色只有一个：晴空蓝。
+明亮、通透、自然微暖。中性色从水彩画纸白过渡到深林苔绿，杜绝冷灰；交互主色严格收束为夏日晴空蓝，点缀色只作阳光底衬与气象刻度。
 
-**云与大地（中性色）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.bg` | 云白 | `#FBF8EF` | 页面画布、默认底色。暖暖的云白，不是冷白 |
-| `color.surface` | 米白 | `#FFFEF8` | 卡片、输入框、浮起的表面。全系统最亮的颜色，用它代替纯白 |
-| `color.surface-muted` | 麦秆 | `#F4EFDC` | 悬停态、安静的凹槽、表头、画面里的浅色墙面 |
-| `color.surface-strong` | 沙粒 | `#E9E1C6` | 填充型输入、默认标签、骨架屏、小路上的土色 |
-| `color.border` | 淡木线 | `#CBBB97` | 发丝线：ui 组件自带的边框与分割线 |
-| `color.text-faint` | 灰绿 | `#8F9C80` | 占位符、禁用、装饰性文字。对云白只有 2.7:1，凡是需要阅读的内容都不要用它 |
-| `color.text-muted` | 橄榄褐 | `#66603F` | 次级文字、说明、标签。对云白 6.0:1 |
-| `color.text` | 深苔绿 | `#2F4634` | 主文字、深色表面、手绘勾线的基色。全系统最深的颜色，不用纯黑 |
-
-**交互色：晴空蓝**
+**画纸与林荫（中性色）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 晴空蓝 | `#2F6EA5` | 主按钮、链接、选中态、焦点环。天空蓝往深里压一档的「果酱色」，对云白 5.1:1。淡天蓝不做交互色，交互永远用这个深蓝 |
-| `color.on-primary` | 米白 | `#FFFEF8` | 晴空蓝上的文字与图标 |
-| `color.primary-hover` | 上午蓝 | `#3F7FB4` | 主按钮悬停时略提亮 |
-| `color.primary-soft` | 淡天蓝 | `#D9E9F2` | 浅色容器：选中行、柔和按钮、标签、CTA 面板的天空 |
-| `color.on-primary-soft` | 深海蓝 | `#1C4967` | 淡天蓝上的文字与图标 |
+| `color.bg` | 水彩纸白 | `#F9F6EE` | 页面主画布，清澈略暖的纸张底色 |
+| `color.surface` | 象牙纸面 | `#FFFDF8` | 卡片、表单、浮起的画册纸页 |
+| `color.surface-muted` | 浅麦底 | `#F0ECE0` | 悬停底面、表格表头、安静的次级区域 |
+| `color.surface-strong` | 沙砾底 | `#E4DEC9` | 默认标签底色、进度条轨道、输入禁用底 |
+| `color.border` | 枯麦线 | `#D2C9B0` | 发丝分割线、纸框装裱线 |
+| `color.text-faint` | 远山灰绿 | `#84917B` | 占位符、辅助刻度，不用于正文阅读 |
+| `color.text-muted` | 苔枝褐绿 | `#566350` | 副标题、说明文案、表格次级字。对画布对比度 5.90:1 |
+| `color.text` | 深林苔绿 | `#22382B` | 主标题、正文与精密仪表线。对画布对比度 11.65:1，替代纯黑 |
 
-淡天蓝上的文字只用深海蓝；晴空蓝上的文字只用米白；晴空蓝做的文字只放在云白、米白或淡天蓝上。
-
-**阳光：只做背景，不参与交互**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.accent-soft` | 向日葵 | `#F6D87A` | 阳光底色：高亮卡片、进度轨道、插画里的太阳和窗光。不做按钮、链接、文字 |
-| `color.on-accent-soft` | 蜂蜡褐 | `#5C451A` | 向日葵上的文字与图标 |
-
-**状态：只用在文字、小图标和小色块上**
+**交互色：夏日晴空蓝**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.success` | 草色 | `#5E8B4B` | 成功。只做提示条圆点和小图标，对云白 3.75:1，不要拿它当文字色 |
-| `color.danger` | 番茄红 | `#B84B36` | 错误与危险操作的文字，对云白 4.8:1 |
-| `color.danger-soft` | 番茄汽水 | `#F6DBC9` | 错误容器 |
-| `color.on-danger-soft` | 陈醋 | `#6E2B16` | 番茄汽水上的文字 |
+| `color.primary` | 晴空蓝 | `#2B6AA3` | 主按钮、选中边框、链接、焦点环。对画布 5.27:1 |
+| `color.on-primary` | 象牙纸面 | `#FFFDF8` | 主按钮上的文字与图标，对比度 5.59:1 |
+| `color.primary-hover` | 午后晴空 | `#3A7BB5` | 主按钮悬停微亮态 |
+| `color.primary-soft` | 浅晴空 | `#D9EAF6` | 提示条、选中标签、柔和按钮底色 |
+| `color.on-primary-soft` | 深海蓝 | `#164066` | 浅晴空上的文字，对比度 8.70:1 |
 
-**反色**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.inverse` | 深苔绿 | `#2F4634` | 深色 toast、tooltip，插画里的夜空 |
-| `color.on-inverse` | 云白 | `#FBF8EF` | 深苔绿上的文字、夜空里的星星 |
-
-**风景色：只进插画，不进界面**（色值与用途见第 8 节）：`color.sky` `color.sky-deep` `color.cloud` `color.mist` `color.grass` `color.grass-deep` `color.wheat` `color.roof` `color.wood` `color.night`。界面组件永远不用它们，风景画永远只用色板里的颜色。
-
-**阴影**永远带苔绿。卡片用 `shadow.card`，浮层用 `shadow.float`；按钮、标签这类「小木牌」用 `shadow.control` 三件套——一层 2px 的实心投影，悬停加厚、按下去变薄，像把木牌按进桌子。
-
-**禁用的颜色**：纯黑 `#000000`；纯白 `#FFFFFF` 做表面；冷灰（slate、zinc、蓝灰）；紫色；霓虹色；healing-warm 的柿子橙 + 蜜色组合；饱和度高于 80% 的强调色；任何第二种交互色相。
-
-## 3. 字体排印
-
-三种声线，都在「手写」这一边，但分工清楚：标题是毛笔随手写的，正文是圆珠笔慢慢写的，标签是铅笔规规矩矩写的。
-
-- **标题：`font.display`**。中文由 Long Cang 承担——放松的楷书手写，故事感全在这里。栈里 Long Cang 在前，让中文标题自始至终一种笔迹；Klee One 排在后面补字。`weight` 只有 400：Long Cang 没有粗体，标题层级全靠字号（display 52 / H1 36 / H2 26 / H3 20），永不加粗。
-- **正文：`font.body`**。中文按栈先落到系统圆体（macOS 的 Yuanti SC、Windows 的 YouYuan），保证一行中文自始至终一种笔迹；「M PLUS Rounded 1c」排在系统圆体之后，在没有圆体的环境里兜住拉丁字母与数字的圆润感；再往后是苹方与自托管的思源黑体。行高 1.7–1.75，一行最多 42 个汉字，次级文字用橄榄褐。字号：导语 18px、正文 16px、说明 14px。强调用晴空蓝或 500 字重，不用粗体。
-- **标签与界面：`font.label`**。与正文同一套栈，用 500 字重。按钮、标签、导航 14px / 500 / 0.02em 字距；眉标用 `type.label-caps`（12px / 500 / 0.16em 字距），像画框下方的小字条。
-- **族名要带引号**：栈里所有真实字体族名都写成带双引号的字符串（如 `"M PLUS Rounded 1c"`）——族名里出现以数字开头的词时，不加引号不是合法的 CSS 标识符，整条 `font` 声明会静默失效；serif、sans-serif、cursive 这类通用族不加引号。
-- **日文字体的边界**：M PLUS Rounded 1c、Klee One 只覆盖 JIS 字符，简体中文必须落到栈前面的系统圆体或后面的思源黑体。日文字体只负责给拉丁字母与数字写出圆润的铅笔感，不要让它直接对着汉字。
-- 散文里的数字用正文字体，开启等宽数字（`font-variant-numeric: tabular-nums`）；真正需要等宽的场景（时间表、价目）可以再用 label 声线加字距。
-- 标题可以微微歪：整行 `rotate(-0.5deg)` 到 `rotate(0.5deg)`，像写在招牌上。一个页面最多歪一处，正文永远不歪。
-
-**禁用**：Inter、Roboto、system-ui 做身份字体；黑体粗体大标题（含思源黑体的 700+ 做标题）；字重超过 500（正文强调允许 500）；渐变、描边、发光的文字。
-
-## 4. 组件规范
-
-- **按钮**：药丸形，高 48px（小号 40px），左右内边距 22px，label 声线 500。像一枚小木牌：
-  - 主按钮：晴空蓝底、米白字，垫 `shadow.control`。悬停提亮到 `color.primary-hover`、投影加厚到 `shadow.control-hover`；按下 `scale(0.97)`、投影压薄到 `shadow.control-active`。焦点是 2px 晴空蓝描边、向外 offset 3px。一个视图里只有一个主按钮。
-  - 次按钮：米白底加 1.5px 淡木线描边；或沙粒底加深苔绿文字。
-  - 柔和按钮：淡天蓝底、深海蓝文字。
-  - 文字按钮：橄榄褐文字，悬停加深到深苔绿。
-- **卡片**：基础组件的卡片是米白「纸牌」——20px 圆角、1.5px 淡木线描边、`shadow.card`，内边距 24–32px。页面自制的展示画框（场景插画、证言、CTA）可以做「木头招牌」：描边换成深苔绿 30% 透明度的手绘线，四角圆角刻意不一致（例如 `28px 36px 30px 42px`），并给整块小于 1° 的倾斜。同一页面招牌式画框不超过三处。卡片只用来归组相关内容；能用留白就用留白。
-- **输入框**：米白底，1.5px 淡木线描边，14px 圆角，高 48px。标签在上方（`type.label`，橄榄褐），辅助说明在下方（说明 14px，橄榄褐），错误说明在下方（番茄红）。不用浮动标签。
-- **标签（Chip）**：药丸形。默认沙粒底加深苔绿文字；选中用淡天蓝底加深海蓝文字；高亮用向日葵底加深蜂蜡文字。
-- **导航**：一块挂着的木牌。左边的字标用手写 display 声线加一枚小圆徽（徽里画一小栋房子或一丛稻子），中间四五个文字链接，右边一枚小号主按钮。宽屏是文字链接，窄屏收进带文字的菜单按钮（不要光秃秃的汉堡图标）。木牌底用米白或云白加 1.5px 手绘线，吸顶时底下压一条 1.5px 淡木线。
-- **加载**：骨架屏，形状与布局完全一致，沙粒底加缓慢（2.4s）的向日葵微光扫过。不用圆形转圈。
-- **空状态**：一幅小场景插画（一块空田、一把空椅子），一句像说话一样的文案，一个操作。不要只写「暂无数据」。
-- **错误状态**：就地提示，句子语气，带着安抚（「这一晚已经被订走了，换一天试试。」）。番茄汽水容器加陈醋文字，并给出明确的恢复操作。不只用颜色区分，一定配上文字或图标。
-- **Toast**：深苔绿底、云白文字（`color.inverse` / `color.on-inverse`），14px 圆角，`shadow.float`，前面带一枚草色或向日葵色的小圆点。语气像留张字条：「问出去了，看到信就回。」
-- **分割线**：1.5px 淡木线。能用留白就不用分割线。
-- **进度与滑块**：6px 沙粒轨道，晴空蓝填充。
-
-## 5. Hero 与版式
-
-Hero 是一整幅能走进去的风景，不是一张海报。
-
-- **全宽场景 Hero**：一幅横构图的大插画铺满整块 Hero——天空占上半，下半是稻田、小屋、晾衣绳。标题落在天空的留白处，底下垫一团半透明的积云白（`color.cloud` 兑透明）保证可读；文字永远不压在复杂画面上，天空里只留云和一只鸟。
-- **标题**：display 手写体，一句话，具体而温柔（「来住进夏天里。」）。不写口号，不堆感叹号。
-- **行动号召**：Hero 里只放一枚主按钮加一行小字说明；后面区块里再出现次级链接。
-- **特性区左右交错**：两栏 5/7 或 7/5，文字一栏、场景画框一栏，逐行交换方向；画框带轻微倾斜。禁用三个等宽卡片并排。
-- **不重叠**：除了 Hero 里「标题落在天空留白」这一处设计，任何文字不压在插画上。`z-index` 只给导航、弹窗和遮罩用。
-- **不要填充文字**：不要「向下滚动探索」、滚动箭头、跳动的箭头。
-
-版式规则：
-
-- **网格优先**。12 栏 CSS Grid，分栏走 5/7、7/5、4/8。不用 flexbox 的百分比算术（禁用 `calc(33% - 1rem)` 这类写法）。网格子项一律 `min-width: 0`。
-- **版心**最大 1200px 居中。左右内边距：手机 20px、平板 32px、桌面 64px（`--gutter: clamp(20px, 4vw, 64px)`）。
-- **纵向节奏**：区块间距用 `space.section`，块内走 8px 档位（8 / 16 / 24 / 32 / 48 / 64）。
-- **全高区块**用 `min-height: 100dvh`，不用 `100vh`。Hero 高度用 `clamp(560px, 92dvh, 900px)` 这类上限，不要无条件铺满。
-- **圆角语言**：控件用药丸，输入框 14px，卡片 20px，画框 26px 或四角不一致的手绘圆角。没有尖角。
-- **手绘线的来处**：界面里的深色勾线用 `color-mix(in srgb, var(--color-text) 30%, transparent)` 这类派生变量，和插画里 1.5–2px 的勾线是一支笔画的。
-
-## 6. 响应式
-
-硬性要求：每个屏幕都要在 375px、768px、1440px 三个宽度下成立，任何宽度都不出现横向滚动。
-
-- **900px 以下**：Hero 的文字层从场景上方挪出来，变成「文字在上、插画在下」的单栏；场景装进圆角画框，`aspect-ratio` 固定、SVG `max-width: 100%`，不生硬裁切。所有多栏布局塌成单栏，交错区恢复先文后图。叠放的按钮通栏。
-- **任何宽度**：网格子项 `min-width: 0`；长英文、日期、邮箱处 `overflow-wrap: anywhere`；SVG 一律 `max-width: 100%`。场景 SVG 用 `preserveAspectRatio="xMidYMid slice"` 配合固定高度裁切左右，重点内容（房子、路径）放在画面中央 60% 以内。
-- **字号缩放**：display `clamp(2.5rem, 7vw, 3.25rem)`，H1 `clamp(1.9rem, 4vw, 2.25rem)`。正文不小于 14px，尽量 16px。
-- **触控目标**：最小 44px。
-- **导航**：900px 以下链接收进带文字的菜单按钮，菜单面板用米白底加手绘线，像翻开的小本子。
-
-## 7. 动效
-
-一切动效的母题是**风**：慢、柔、不停，但从不大惊小怪。
-
-- **手感**：快交互 180ms（`motion.fast`），一般过渡 320ms（`motion.base`），氛围循环 640ms 以上（`motion.slow`）。缓出统一 `cubic-bezier(0.22, 1, 0.36, 1)`，不用线性，不用弹跳。
-- **常驻微循环（风一直在吹）**：
-  - 云慢慢横飘：`translateX` 20–40px，20–40s 一来一回，各云错开延迟；
-  - 稻田摆动：整块田以底部为轴 `rotate` 1–2°，7–10s；
-  - 床单在晾衣绳上摆：以挂点为轴 `rotate` 约 2°，4–6s；
-  - 光斑与萤火虫闪烁：`opacity` 0.15 到 1，2–4s，各自错开；
-  - 夜空星星极轻微地眨眼。
-- **入场**：标题、导语、按钮自下而上 14px 淡入，间隔 80ms 错开一次；区块插画跟随其文字一起出现。只在挂载时播一次，不随滚动重播。
-- **悬停**：卡片被风掀起 2px、阴影换 `shadow.float`；按钮投影加厚；插画内的局部（鸟、床单）可以加一档幅度。
-- **性能**：只动 `transform` 与 `opacity`。水彩纸纹放在 `pointer-events: none` 的伪元素上。`prefers-reduced-motion` 由底座统一关闭，不自写 JS 动画。
-
-## 8. 插画与图像
-
-插画是这套风格的主角。**画面主体是场景：天空、田野、房子、生活里的小物**（晾晒的床单、旧木门、一只鸟、一碗粥），不是图案、不是角色。
-
-- **画法**：水粉 / 水彩的平面插画。形状圆润、边缘柔和，勾线 1.5–2px、深色略透明（深苔绿兑透明），线条允许一点点不直。色块里用同色系半透明叠一层做笔触（例如稻田上叠 `color.grass-deep` 的横向笔触），远处一律加雾——远山、远树用 `color.mist` 压低对比，做出空气透视。
-- **题材**：夏天的乡间。积云、稻田、锈绿屋顶的小屋、晾衣绳、小路、鸟、蜻蜓、萤火虫、星空、一桌早饭。不画城市、办公室、仪表盘，不画任何吉卜力作品的角色、名字、场景复刻。
-- **装框**：大幅场景可以全宽出血；小场景装进圆角画框（`radius.xl` 或四角不一致的手绘圆角），框内 `aspect-ratio` 固定。一个区块只放一幅插画。
-- **只从色板取色**。SVG 里允许写死色值，但必须全部出自下面的表；半透明叠色、渐变两端也都取自表内颜色。渐变与 clipPath 的 id 以 `ghibli-` 开头。
-- **占位图**：不用外链图片。需要占位时画一幅小场景 SVG，或垫 `color.surface-muted` 色块加一句文案；头像用淡天蓝底的首字母。
-- **图标**：1.5px 描边、圆头圆角、单色（橄榄褐或深苔绿），20–24px；当前激活或主操作的图标用晴空蓝。任何地方都不用 emoji。
-
-**插画色板**（界面组件不使用这些颜色）：
+**阳光与状态色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.sky` | 天空蓝 | `#A8D2EB` | 白天的天空主体 |
-| `color.sky-deep` | 高天蓝 | `#7CB4DB` | 天空渐变的顶端、深一点的远空 |
-| `color.cloud` | 积云白 | `#FDFBF2` | 云、床单、米、汤碗；标题后的柔光也用它 |
-| `color.mist` | 雾蓝 | `#C6DCE9` | 空气透视：远山、远树、云的阴影 |
-| `color.grass` | 稻绿 | `#94AF63` | 稻田、草地、树叶的亮部 |
-| `color.grass-deep` | 田深绿 | `#70904A` | 稻田的笔触、树影、山脚 |
-| `color.wheat` | 麦黄 | `#E4CB86` | 小路、稻草人、麦秆、天顶的太阳 |
-| `color.roof` | 锈绿 | `#7F9D80` | 锈绿的铁皮屋顶、屋顶的水箱 |
-| `color.wood` | 暖木 | `#8B6B4F` | 木墙、门框、桌椅、晾衣绳的柱子 |
-| `color.night` | 夜山 | `#243628` | 夜景里的剪影、夜空的深端 |
+| `color.accent-soft` | 向日葵暖阳 | `#F7E19C` | 高亮标签、日照进度、暖阳底衬（不作主按钮） |
+| `color.on-accent-soft` | 蜂蜡深褐 | `#594412` | 向日葵底色上的文字，对比度 7.17:1 |
+| `color.success` | 草木绿 | `#4D7A43` | 成功圆点与状态标记 |
+| `color.danger` | 柿红 | `#B34532` | 错误提示文字与校验边框 |
+| `color.danger-soft` | 淡柿水彩 | `#F7DBD2` | 错误提示容器底色 |
+| `color.on-danger-soft` | 深赤褐 | `#6B2316` | 淡柿底色上的文字，对比度 8.53:1 |
+| `color.inverse` | 深林苔绿 | `#22382B` | Toast 字条底色 |
+| `color.on-inverse` | 水彩纸白 | `#F9F6EE` | Toast 字条文字，对比度 11.65:1 |
 
-界面中性色也常进画面：`color.bg`（云白）、`color.surface`（米白）、`color.surface-muted`（麦秆）、`color.surface-strong`（沙粒）、`color.primary-soft`（淡天蓝：字标徽记里的天空）、`color.accent-soft`（向日葵：太阳、窗光、萤火虫）、`color.primary`（晴空蓝：天空的深端）、`color.inverse`（深苔绿：夜空）、`color.on-inverse`（星星）、`color.text`（勾线与剪影）、`color.text-muted`（次级勾线）、`color.text-faint`（灰绿：早饭的热气）、`color.border`（浅色勾线）、`color.danger`（番茄红：蜻蜓、水桶）、`color.on-danger-soft`（陈醋：红色器物的暗部）。
+**四季水彩天空与草木专色**（用于 Hero 天色氛围与手账水彩色票头，通过 CSS 变量消费，不在组件内部硬编码）：`color.sky-top`（`#79B4DC`）、`color.sky-horizon`（`#DCEAF4`）、`color.meadow`（`#86A85C`）、`color.meadow-deep`（`#5C7D42`）、`color.spring-mist`（`#DDECE4`）、`color.autumn-wheat`（`#E5BE73`）、`color.winter-hearth`（`#D8C7B4`）、`color.cloud`（`#FCF9F0`）、`color.spring-sky`（`#A9CDBE`）、`color.autumn-sky`（`#B8CDE0`）、`color.winter-sky`（`#AEBFCF`）、`color.terracotta`（`#C87D5E`）。
 
-## 9. 反模式
+**禁用的颜色**：纯黑 `#000000`；纯白 `#FFFFFF`；冷灰（slate/zinc）；紫色；高饱和霓虹色与发光边缘。
 
-- 不使用吉卜力作品的角色、名字、标志或场景复刻（无脸男、龙猫、千与千寻……都不出现）。
-- 不用 emoji，界面、文案、代码、alt 文本里都不用。
-- 不用 3D 渲染、等距视图、渐变金属质感；不用赛博霓虹、发光描边、深底荧光。
-- 不用锐利几何：没有尖角、没有 0px 圆角、没有硬边的色块拼贴。
-- 不用无纹理的扁平矢量：大色块要叠笔触，页面要有水彩纸纹；不要 PowerPoint 剪贴画。
-- 不用黑体粗体大标题；display 不加粗，字重不超过 500。
-- 不用纯黑、纯白做表面、冷灰、紫色、第二种交互色相；不用 healing-warm 的柿子橙 + 蜜色。
-- 淡彩（淡天蓝、向日葵）不做按钮和链接，交互永远用晴空蓝。
-- 不要三个等宽卡片并排；不要便当盒磁贴；不要居中 Hero（全宽场景 Hero 例外，标题落在天空留白处）。
-- 文字不压在复杂画面上；不用「标签 // 年份」格式。
-- 不要填充性界面文字（「向下滚动探索」「上滑查看」）、滚动箭头、跳动的箭头。
-- 不用通用占位名（张三、Acme、Nexus）；不编造统计数据与凑整的假数字，没有真实数据就用 `[指标]` 占位；不要「关键数据」这类板块。
-- 不用 AI 味套话（「赋能」「无缝」「重塑」「引领未来」）；不堆感叹号；不制造紧迫感（「限时」「错过再等一年」）。
-- 界面取值只用 CSS 变量；写死的色值只允许出现在 SVG 里，且必须出自第 8 节的色板表。
-- 不用圆形转圈加载；不用光秃秃的汉堡图标；不用 `100vh`（用 `min-height: 100dvh`）。
+## 3. 排版
+
+三种气质分明的东亚书卷声线，全部通过 `@fontsource` 自托管：
+
+- **展示与标题：`font.display`**（`'Shippori Mincho B1', 'Noto Serif SC Variable', serif`）。清雅明朝体赋予汉字与假名极高的画册质感，配合 700 字重（`display` 58px / `h1` 38px / `h2` 28px）与 500 字重（`h3` 20px），字距略舒（`0.01em–0.02em`），无需涂鸦手写即可传达温柔叙事感。
+- **正文与散文：`font.body`**（`'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`）。正文字号 16px、行高 1.78；导语 18px、行高 1.72；说明 14px、行高 1.6。段落开启 `text-wrap: pretty` 或 `balance`，单行不超过 42 汉字。
+- **眉标与手账标签：`font.label`**（`'Klee One', 'Noto Serif SC Variable', serif`）。温润铅笔楷体字重 600，用于按钮、切换标签、节气眉标（`type.label-caps` 12px / 0.14em 字距），像写在画框右下角的铅笔注记。
+- **数字排版**：气象读数、列车时刻、节气纪日等场景统一开启 `font-variant-numeric: tabular-nums`，保持表盘与列表对齐严整。
+
+**禁用**：`Long Cang` 等难以辨认的潦草手写体；`Inter`、系统 `Yuanti SC`；文字渐变、描边或发光效果。
+
+## 4. 布局与空间
+
+画册式非对称网格，强调空气感与季节流动性：
+
+- **网格与版心**：主版心最大宽度 `1200px` 居中，左右留白 `--gutter: clamp(20px, 4vw, 64px)`。使用 12 栏 CSS Grid（`5fr / 7fr`、`7fr / 5fr`、`6fr / 6fr`），所有网格子项强制 `min-width: 0`。
+- **Hero 水彩画框**：全宽带圆角的水彩纸框（不直接硬切浏览器边缘），高度 `clamp(480px, 68vh, 660px)`（窄屏自动塌缩为自适高度），内部左栏为明朝体标题与四时切换控件，右栏为精密几何风向罗盘。
+- **非对称手账编排**：小院手账左侧为散文叙事与实时气象进度条，右侧为「1 张主幅水彩卡 + 2 张副幅水彩卡」的 2 栏交错结构，避免三等宽 SaaS 卡片矩阵。
+- **纵向节奏**：区块间距使用 `space.section`（`clamp(4rem, 9vw, 6.5rem)`），块内严格走 `4 / 8 / 16 / 24 / 32 / 48` 刻度。
+- **响应式断点**：900px 以下多栏塌为单栏，Hero 改为标题与四时切换在上、风向罗盘在下；375px / 768px / 1280px / 1440px 下保证零横向滚动，所有交互触控高度 ≥ 44px。
+
+## 5. 组件
+
+基础组件全部消费 `src/ui`，只在表面质感与季节语义上做温润配合：
+
+- **按钮（Button）**：全圆角药丸形（`999px`），高 `48px`（小号 `40px`），垫一层 2px 的苔绿实心底影 `shadow.control`，悬停略加厚，按下 `scale(0.97)` 压实；焦点环为 2px 晴空蓝外扩 `3px`。
+- **四时切换台（Season Switcher）**：4 枚并排或网格排列的药丸/纸签按钮（`春雨`、`盛夏`、`秋收`、`冬炉`），高度 ≥ 44px，激活态以晴空蓝框线与象牙纸面浮起，带 10px 节气小色点。
+- **手账风物卡（Journal Card）**：`20px` 圆角、1.5px 枯麦线描边、`shadow.card`。顶部采用纯 CSS 多层水彩渐变色票头（体现当季天空与物候色调），内部配合 `Chip` 节气标签与简洁叙事。
+- **气象进度条（Progress）**：`6px` 沙砾轨道，分别以晴空蓝（湿度）、蜂蜡深褐（日照）与苔枝褐绿（风力）展示当季实时数值。
+- **列车时刻表（Table）与预约表单（Card + Tabs + Field + Check + Alert + Toast）**：表头用浅麦底与铅笔手账字体；预约卡支持切换三间客房同步更新房型 `Chip`，支持校验输入日期并在提交后在卡片角浮出深林苔绿的 `Toast` 字条回执。
+
+## 6. 动效
+
+母题是**穿堂而过的微风**：慢、舒缓、顺滑，绝不做弹性过冲或高频率闪烁。
+
+- **缓动与时长**：快交互 `180ms`（`motion.fast`）、一般状态与季节色温过渡 `320ms–640ms`（`motion.base` / `motion.slow`），统一使用 `cubic-bezier(0.22, 1, 0.36, 1)`。
+- **季节环境切换**：切换「春雨 / 盛夏 / 秋收 / 冬炉」时，Hero 多层水彩渐变以 `640ms` 柔滑过渡，精密风向罗盘的风向针按真实方位角旋转，风物卡顺序轻柔上浮 `10px` 淡入。
+- **微循环**：Hero 天际云雾层做 28s 极慢速水平漂移（幅度 < 24px），风向罗盘外圈做细微呼吸微动；所有动画命名带 `ghibli-` 前缀，并严格遵守 `prefers-reduced-motion: reduce` 降级。
+
+## 7. 插画与材质
+
+彻底告别简笔画 SVG 与卡通涂鸦，画面锚点由**纯 CSS 多层水彩渐变材质 + 精密几何风向罗盘矢量**共同承担：
+
+- **纯 CSS 水彩天空与远山**：在 Hero 与风物卡色票头中，通过多层 `radial-gradient`（低云柔光、暖阳散射）叠加 `linear-gradient`（高空到天际的空气透视、远山草色梯度），再覆以极轻的水彩纸噪点纹理，呈现真实水彩的湿润边界与通透度。
+- **精密几何风向罗盘（Wind Compass）**：页面唯一的大幅矢量元素。由细线同心圆轨道、`360°` 精密分度线、四方位坐标轴（北/东/南/西）、季节风向指针与风速读数构成。线条控制在 `1px–1.5px`，仅使用 `--color-text`、`--color-primary` 与 `--color-border` 变量着色。
+- **极简图标与印记**：品牌印记与折叠箭头控制在 `24px` 以下，仅使用同心几何框或单线矢量，禁用任何具象人物、房屋或小动物简笔画。
+
+## 8. 文案语气
+
+像乡间老友在季节交替时寄来的明信片：克制、具象、有体温，不煽情、不说教。
+
+- **多用物候与感官细节**：写「梅雨落在青竹梢上，檐下听得见滴水声」「南风把云压得很低，七点半柴火粥刚好滚开」，不写「赋能您的诗意栖居」「打造极致度假体验」。
+- **数字真实克制**：列车班次、风速（`2.4 m/s`）、湿度（`68%`）、日照（`9.5 小时`）全部服务于四季风物氛围，不编造 SaaS 虚高百分比或毫秒指标。
+- **禁用**：emoji、多余感叹号、营销紧迫感（限时/抢购）、占位符假名。
+
+## 9. 禁用模式
+
+- 严禁绘制任何具象物体或场景简笔画 SVG（房屋、晾衣绳、碗筷、人物、太阳云朵、稻草人、蜻蜓、萤火虫等）。
+- 严禁使用 `Long Cang` 潦草体或系统 `Yuanti SC`；严禁使用 `Inter` 字体或 `>700` 黑体粗标题。
+- 严禁使用 `LABEL // 2025` 机械标签格式、emoji、外链图片或纯黑 `#000000` / 纯白 `#FFFFFF` 表面。
+- 严禁在 `example.css` 中散落硬编码 `#hex` 色值，所有颜色、字号、圆角、阴影与动效必须消费 `DESIGN.md` 派生的 CSS 变量。
+- 严禁堆砌三等宽 SaaS 特性卡片、假用户头像证言墙或无效装饰按钮；所有交互必须真实可用、触控区域 ≥ 44px。

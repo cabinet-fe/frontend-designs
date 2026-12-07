@@ -1,47 +1,137 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import './example.css'
-import { Avatar, Button, Card, Chip, Menu } from '../../src/ui'
+import { Button, Card, Chip, Menu, Progress, Tabs } from '../../src/ui'
 
-const LINKS = [
-  { href: '#write', label: '写手记' },
-  { href: '#timer', label: '小计时' },
-  { href: '#weekly', label: '一周晴天' },
-]
-
-export default function Example() {
-  return (
-    <article data-surface data-style="healing-warm">
-      <SiteNav />
-      <main>
-        <Hero />
-        <Features />
-        <Quote />
-        <Cta />
-      </main>
-      <Footer />
-      <p className="colophon wrap">© 2026 晒台 · 慢慢做，慢慢用</p>
-    </article>
-  )
+interface MomentEntry {
+  id: 'tea' | 'rain' | 'dusk'
+  tabLabel: string
+  dateLabel: string
+  lightNote: string
+  lines: string[]
+  defaultMoods: string[]
 }
 
-/* 图标与插画 */
+const MOMENTS: MomentEntry[] = [
+  {
+    id: 'tea',
+    tabLabel: '14:20 窗边热茶',
+    dateLabel: '12月12日 周五',
+    lightNote: '晴 · 南窗斜照 19°C',
+    lines: [
+      '午饭的蜜橘剥开时，指尖留了一点清苦的皮香。',
+      '百叶窗把桌面切出五道光斑，茶杯刚好停在第二道里。',
+      '不急着回消息，等这一壶白毫慢慢温下来。',
+    ],
+    defaultMoods: ['安稳', '屋里亮'],
+  },
+  {
+    id: 'rain',
+    tabLabel: '16:05 雨后书页',
+    dateLabel: '12月10日 周三',
+    lightNote: '阵雨初歇 · 柔散天光 15°C',
+    lines: [
+      '雨停后巷口飘来一阵湿润的松木与桂花余味。',
+      '翻到上周折角的那一页，书脊里夹着半片干银杏。',
+      '台灯先不开了，借着灰蓝天光再看十页。',
+    ],
+    defaultMoods: ['松一口气', '微困'],
+  },
+  {
+    id: 'dusk',
+    tabLabel: '17:40 橘色归途',
+    dateLabel: '12月08日 周一',
+    lightNote: '晚霞 · 暮色斜照 12°C',
+    lines: [
+      '走过天桥时，整条河面正被日落染成焦柿色。',
+      '在街角面包房买了一只还微温的核桃黑麦。',
+      '回到家先把包放下，在桌角写两句今天的光线。',
+    ],
+    defaultMoods: ['想散步', '安稳'],
+  },
+]
 
-/** 太阳点缀：字标、引言、行动区各用一次，core 是圆心的颜色 */
-function Sun({ className, core = '#F8E3B5' }: { className?: string; core?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="4.5" fill={core} />
-      <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" />
-    </svg>
-  )
+const MOOD_OPTIONS = ['安稳', '屋里亮', '松一口气', '微困', '想散步']
+
+interface DayRecord {
+  day: string
+  date: string
+  kind: 'sun' | 'cloud' | 'rain'
+  weather: string
+  mood: string
+  excerpt: [string, string]
+}
+
+const WEEK_LOG: DayRecord[] = [
+  {
+    day: '一',
+    date: '12月08日 周一',
+    kind: 'sun',
+    weather: '晴转晚霞 · 12°C',
+    mood: '想散步',
+    excerpt: ['傍晚在天桥上看了一眼焦柿色的河面。', '晚风有点凉，但怀里的黑麦面包还暖着。'],
+  },
+  {
+    day: '二',
+    date: '12月09日 周二',
+    kind: 'sun',
+    weather: '晴朗 · 16°C',
+    mood: '清醒',
+    excerpt: ['上午把堆了一周的旧邮件全部清完了。', '十一点的太阳照进厨房，煮了一锅红豆汤。'],
+  },
+  {
+    day: '三',
+    date: '12月10日 周三',
+    kind: 'rain',
+    weather: '阵雨初歇 · 15°C',
+    mood: '松一口气',
+    excerpt: ['雨点敲在铁皮雨棚上，听着反而容易专心。', '午后翻完了一本放了很久的建筑散文集。'],
+  },
+  {
+    day: '四',
+    date: '12月11日 周四',
+    kind: 'cloud',
+    weather: '多云 · 14°C',
+    mood: '微困',
+    excerpt: ['一整天都是柔和的漫射天光，窗帘没拉。', '两点半泡了陈皮普洱，靠在椅背上发了会儿呆。'],
+  },
+  {
+    day: '五',
+    date: '12月12日 周五',
+    kind: 'sun',
+    weather: '晴 · 南窗见光 19°C',
+    mood: '安稳',
+    excerpt: ['百叶窗的光斑一点点挪过桌面，像无声的日晷。', '周末就要来了，桌面收拾得只剩一只茶杯。'],
+  },
+  {
+    day: '六',
+    date: '12月13日 周六',
+    kind: 'sun',
+    weather: '晴好 · 18°C',
+    mood: '舒展',
+    excerpt: ['睡到九点半自然醒，被褥里有晒过的棉布味。', '下午骑车去植物园北门外喝了一杯热美式。'],
+  },
+  {
+    day: '日',
+    date: '12月14日 周日',
+    kind: 'cloud',
+    weather: '薄云 · 15°C',
+    mood: '慢下来',
+    excerpt: ['把买来的水仙放进素陶浅盘里，添好清水。', '明天又要开始忙了，今晚十点半前关灯。'],
+  },
+]
+
+const LINKS = [
+  { href: '#journal', label: '午后手记' },
+  { href: '#chronicle', label: '纸面编年' },
+  { href: '#weekly', label: '一周晴雨' },
+]
+
+const PAUSE_TOTAL_SECONDS = 15 * 60
+
+function formatClock(totalSeconds: number) {
+  const mins = Math.floor(totalSeconds / 60)
+  const secs = totalSeconds % 60
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }
 
 function Chevron() {
@@ -52,429 +142,316 @@ function Chevron() {
   )
 }
 
-const CLOUD = 'M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 12.2 3.2 3.2 0 0 0 7 18z'
-/** 下雨时云抬高一点，给雨丝留位置 */
-const RAIN_CLOUD = 'M7 16.5h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 10.7 3.2 3.2 0 0 0 7 16.5z'
-
-/** 天气图标：晴天、多云、小雨 */
-function Weather({ kind }: { kind: 'sun' | 'cloud' | 'rain' }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      {kind === 'sun' ? (
-        <>
-          <circle cx="12" cy="12" r="4.5" fill="#F2B596" />
-          <path
-            d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6L7 17M17 7l1.6-1.6"
-            fill="none"
-            stroke="#C96A43"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </>
-      ) : (
-        <>
-          <path
-            d={kind === 'rain' ? RAIN_CLOUD : CLOUD}
-            fill="#EDE3D2"
-            stroke="#9C8B7D"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-          {kind === 'rain' && (
-            <path
-              d="M9.5 19l-.8 1.8M14 19l-.8 1.8"
-              fill="none"
-              stroke="#726254"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          )}
-        </>
-      )}
-    </svg>
-  )
+function WeatherGlyph({ kind }: { kind: DayRecord['kind'] }) {
+  return <span className={`geo-weather is-${kind}`} aria-hidden="true" />
 }
 
-/** 窗边的午后：一盏茶、一盆绿植和一只睡着的猫 */
-function WindowScene() {
+export default function Example() {
+  const [momentIndex, setMomentIndex] = useState(0)
+  const [selectedMoods, setSelectedMoods] = useState<Record<string, string[]>>({
+    tea: MOMENTS[0].defaultMoods,
+    rain: MOMENTS[1].defaultMoods,
+    dusk: MOMENTS[2].defaultMoods,
+  })
+  const [secondsLeft, setSecondsLeft] = useState(PAUSE_TOTAL_SECONDS)
+  const [isPausedRunning, setIsPausedRunning] = useState(false)
+  const [activeDayIndex, setActiveDayIndex] = useState(4)
+
+  const currentMoment = MOMENTS[momentIndex]
+  const activeMoods = selectedMoods[currentMoment.id] ?? []
+  const activeDay = WEEK_LOG[activeDayIndex]
+  const elapsedPercent = Math.round(((PAUSE_TOTAL_SECONDS - secondsLeft) / PAUSE_TOTAL_SECONDS) * 100)
+
+  useEffect(() => {
+    if (!isPausedRunning) return
+    const timer = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setIsPausedRunning(false)
+          return 0
+        }
+        return prev - 1
+      })
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [isPausedRunning])
+
+  const toggleMood = (mood: string) => {
+    setSelectedMoods((prev) => {
+      const current = prev[currentMoment.id] ?? []
+      const exists = current.includes(mood)
+      const next = exists ? current.filter((item) => item !== mood) : [...current, mood]
+      return { ...prev, [currentMoment.id]: next }
+    })
+  }
+
+  const handleToggleTimer = () => {
+    if (secondsLeft === 0) {
+      setSecondsLeft(PAUSE_TOTAL_SECONDS)
+      setIsPausedRunning(true)
+      return
+    }
+    setIsPausedRunning((prev) => !prev)
+  }
+
+  const handleResetTimer = () => {
+    setIsPausedRunning(false)
+    setSecondsLeft(PAUSE_TOTAL_SECONDS)
+  }
+
+  const handleHeroAction = () => {
+    if (!isPausedRunning) {
+      if (secondsLeft === 0) setSecondsLeft(PAUSE_TOTAL_SECONDS)
+      setIsPausedRunning(true)
+    }
+    document.getElementById('afternoon-desk')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+
   return (
-    <svg
-      className="art"
-      viewBox="0 0 720 600"
-      role="img"
-      aria-label="冬日午后的窗边：窗台上一杯冒着热气的茶、一盆绿植和一只睡着的猫"
-    >
-      <defs>
-        <linearGradient id="hw-wall" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FAEBC9" />
-          <stop offset="1" stopColor="#F3DAAD" />
-        </linearGradient>
-        <linearGradient id="hw-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFFDF8" />
-          <stop offset="1" stopColor="#F8E3B5" />
-        </linearGradient>
-        <clipPath id="hw-pane">
-          <rect x="166" y="72" width="388" height="348" rx="18" />
-        </clipPath>
-        <clipPath id="hw-cup">
-          <path d="M328 372h68v24a34 32 0 0 1-68 0z" />
-        </clipPath>
-      </defs>
-      <g transform="translate(-50 -22) scale(1.14)">
-        {/* 墙与斜进来的光 */}
-        <rect x="-50" y="-22" width="820" height="690" fill="url(#hw-wall)" />
-        <polygon points="150,56 570,56 720,250 720,600 330,600" fill="#FFFDF8" opacity=".22" />
+    <article data-surface data-style="healing-warm">
+      <header className="nav-wrap">
+        <nav className="nav wrap" aria-label="主导航">
+          <a className="brand" href="#">
+            <span className="brand-seal" aria-hidden="true" />
+            <span className="brand-zh">晒台</span>
+            <span className="brand-en">Shaitai</span>
+          </a>
 
-        {/* 窗 */}
-        <rect x="150" y="56" width="420" height="380" rx="26" fill="#FFFDF8" />
-        <g clipPath="url(#hw-pane)">
-          <rect x="166" y="72" width="388" height="348" fill="url(#hw-sky)" />
-          <circle cx="466" cy="150" r="66" fill="#F9E0D0" opacity=".7" />
-          <circle cx="466" cy="150" r="44" fill="#F2B596" />
-          <g fill="#FFFDF8">
-            <ellipse cx="256" cy="128" rx="44" ry="13" />
-            <ellipse cx="284" cy="118" rx="28" ry="11" />
-            <ellipse cx="410" cy="92" rx="30" ry="9" opacity=".9" />
-          </g>
-          <path
-            d="M330 172q8-8 16 0q8-8 16 0M372 156q6-6 12 0q6-6 12 0"
-            fill="none"
-            stroke="#726254"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path d="M166 336Q250 272 344 322T554 308V420H166Z" fill="#B9C7AC" />
-          <path d="M166 376Q300 326 420 370T554 356V420H166Z" fill="#9DB294" />
-        </g>
-        <rect x="355" y="72" width="10" height="348" rx="5" fill="#FFFDF8" />
-        <rect x="166" y="212" width="388" height="10" rx="5" fill="#FFFDF8" />
+          <ul className="nav-links">
+            {LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
 
-        {/* 窗台 */}
-        <rect x="130" y="456" width="460" height="10" rx="5" fill="#E0D2B8" />
-        <rect x="118" y="436" width="484" height="20" rx="10" fill="#EDE3D2" />
+          <Button href="#afternoon-desk" small className="nav-cta">
+            记下此刻
+          </Button>
 
-        {/* 绿植 */}
-        <g className="plant">
-          <g fill="none" stroke="#55744E" strokeWidth="3" strokeLinecap="round">
-            <path d="M218 384q-2-44-30-70" />
-            <path d="M218 384q6-50 34-78" />
-            <path d="M218 384q-10-34 2-84" />
-          </g>
-          <g fill="#6F8C66">
-            <ellipse cx="184" cy="312" rx="9" ry="20" transform="rotate(-40 184 312)" />
-            <ellipse cx="254" cy="304" rx="9" ry="20" transform="rotate(34 254 304)" />
-            <ellipse cx="220" cy="296" rx="9" ry="21" transform="rotate(-4 220 296)" />
-            <ellipse cx="196" cy="344" rx="8" ry="16" transform="rotate(-58 196 344)" />
-            <ellipse cx="244" cy="348" rx="8" ry="16" transform="rotate(56 244 348)" />
-          </g>
-          <path d="M192 392h50l-6 44h-38z" fill="#C96A43" />
-          <rect x="187" y="382" width="60" height="13" rx="6.5" fill="#B5532B" />
-        </g>
+          <Menu className="menu" label="目录" icon={<Chevron />}>
+            {LINKS.map(({ href, label }) => (
+              <a key={href} className="menu-link" href={href}>
+                {label}
+              </a>
+            ))}
+            <Button href="#afternoon-desk" className="menu-cta">
+              记下此刻
+            </Button>
+          </Menu>
+        </nav>
+      </header>
 
-        {/* 茶 */}
-        <g className="cup">
-          <ellipse cx="362" cy="432" rx="54" ry="9" fill="#E5D9C3" />
-          <ellipse cx="362" cy="429" rx="54" ry="9" fill="#FFFDF8" />
-          <path d="M396 382q26 0 26 19t-26 19" fill="none" stroke="#FFFDF8" strokeWidth="8" strokeLinecap="round" />
-          <path d="M328 372h68v24a34 32 0 0 1-68 0z" fill="#FFFDF8" />
-          <path d="M328 392h68v12h-68z" fill="#B5532B" clipPath="url(#hw-cup)" />
-          <ellipse cx="362" cy="372" rx="34" ry="8" fill="#D9A441" />
-        </g>
-        <g className="steam" fill="none" stroke="#FFFDF8" strokeWidth="5" strokeLinecap="round">
-          <path d="M344 358q-9-14 0-26t0-26" />
-          <path d="M362 354q9-14 0-26t0-28" />
-          <path d="M380 358q-9-14 0-26t0-24" />
-        </g>
+      <main>
+        {/* Hero：5/7 非对称编排，左侧衬线大字与短导语，右侧百叶窗斜光纸面手记台 */}
+        <section className="hero wrap" id="journal">
+          <div className="hero-copy">
+            <p className="eyebrow">冬日午后 · 纸上生活手记</p>
+            <h1 className="hero-title">
+              慢一点，
+              <br />
+              下午还很长。
+            </h1>
+            <p className="lede">
+              三两行字，接住今天屋里的一片光。
+              <br />
+              不打卡，不连续，也不催你。
+            </p>
+            <div className="hero-actions">
+              <Button onClick={handleHeroAction}>
+                {isPausedRunning ? '回到十五分钟停顿' : '开始十五分钟停顿'}
+              </Button>
+              <span className="hero-issue">Volume 14 · 冬至卷</span>
+            </div>
+          </div>
 
-        {/* 猫 */}
-        <g className="cat">
-          <ellipse cx="512" cy="430" rx="86" ry="16" fill="#F2B596" />
-          <ellipse cx="512" cy="424" rx="86" ry="16" fill="#F9E0D0" />
-          <g className="cat-body">
-            <path d="M452 424Q450 376 498 368Q546 360 572 392Q586 410 580 424Z" fill="#9C8B7D" />
-            <g fill="none" stroke="#726254" strokeWidth="4" strokeLinecap="round" opacity=".5">
-              <path d="M492 376q4 14 0 26" />
-              <path d="M512 372q5 16 0 32" />
-              <path d="M532 376q5 14 1 26" />
-            </g>
-            <path d="M474 427q34 12 74 4" fill="none" stroke="#9C8B7D" strokeWidth="12" strokeLinecap="round" />
-            <path d="M540 392l-8-22l22 8z" fill="#9C8B7D" />
-            <path d="M572 390l12-20l4 24z" fill="#9C8B7D" />
-            <circle cx="560" cy="406" r="25" fill="#9C8B7D" />
-            <path d="M540 384l-3-8l9 3z" fill="#F2B596" />
-            <path d="M575 380l6-10l2 12z" fill="#F2B596" />
-            <path
-              d="M549 408q4 4 8 0M563 408q4 4 8 0"
-              fill="none"
-              stroke="#3D2E26"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <path d="M558 416h6l-3 4z" fill="#B5532B" />
-          </g>
-        </g>
-      </g>
-    </svg>
-  )
-}
+          <div className="blinds-stage" data-moment={currentMoment.id} id="afternoon-desk">
+            <div className="blinds-backdrop" aria-hidden="true" />
+            <div className="blinds-slats" aria-hidden="true" />
+            <div className="blinds-glow" aria-hidden="true" />
 
-/* 页面区块 */
+            <Card className="desk-card">
+              <div className="desk-top">
+                <Tabs
+                  className="desk-tabs"
+                  items={MOMENTS.map((item) => item.tabLabel)}
+                  value={momentIndex}
+                  onChange={setMomentIndex}
+                  aria-label="切换午后光影时段"
+                />
+              </div>
 
-function SiteNav() {
-  return (
-    <header className="nav-wrap">
-      <nav className="nav wrap" aria-label="主导航">
-        <a className="brand" href="#">
-          <Sun />
-          晒台
-        </a>
-        <ul className="nav-links">
+              <div className="desk-meta">
+                <span className="desk-date">{currentMoment.dateLabel}</span>
+                <span className="desk-light">
+                  <span className="desk-light-dot" aria-hidden="true" />
+                  {currentMoment.lightNote}
+                </span>
+              </div>
+
+              <div className="desk-lines" key={currentMoment.id}>
+                {currentMoment.lines.map((line, index) => (
+                  <p key={line} className={index === currentMoment.lines.length - 1 ? 'is-soft' : undefined}>
+                    {line}
+                  </p>
+                ))}
+              </div>
+
+              <div className="desk-moods" role="group" aria-label="标记此刻心境">
+                {MOOD_OPTIONS.map((mood) => {
+                  const selected = activeMoods.includes(mood)
+                  return (
+                    <button
+                      key={mood}
+                      type="button"
+                      className="mood-btn"
+                      aria-pressed={selected}
+                      onClick={() => toggleMood(mood)}
+                    >
+                      <Chip variant={selected ? 'selected' : 'default'}>{mood}</Chip>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="pause-box">
+                <div className="pause-head">
+                  <div className="pause-title-group">
+                    <span className="pause-label">十五分钟午后停顿</span>
+                    <span className="pause-status">
+                      {secondsLeft === 0
+                        ? '这一段静息已经收好，茶温刚好'
+                        : isPausedRunning
+                          ? '窗光慢慢移动，此刻不必回复任何事'
+                          : '随时可以停下，也可以随时继续'}
+                    </span>
+                  </div>
+                  <span className="pause-clock" aria-live="polite">
+                    {formatClock(secondsLeft)}
+                  </span>
+                </div>
+
+                <Progress value={elapsedPercent} tone="primary" />
+
+                <div className="pause-controls">
+                  <Button variant="tonal" small onClick={handleToggleTimer}>
+                    {secondsLeft === 0 ? '再来十五分钟' : isPausedRunning ? '暂歇一下' : '开始停顿'}
+                  </Button>
+                  <Button variant="ghost" small onClick={handleResetTimer} disabled={secondsLeft === PAUSE_TOTAL_SECONDS && !isPausedRunning}>
+                    重置时刻
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </section>
+
+        {/* 编辑部非对称双栏：左栏编年长评与装帧引文，右栏一周晴雨索引联动手记 */}
+        <section className="editorial wrap">
+          <div className="chronicle-col" id="chronicle">
+            <p className="eyebrow">纸面编年 · 为什么只留三行</p>
+            <h2>纸上的时间，不按秒计算</h2>
+            <p className="chronicle-p">
+              多数记录工具总想帮你统计效率：连续打卡多少天、字数有没有超过上周、心情曲线是不是足够积极。但在晒台，那些数字都被放回抽屉里。
+            </p>
+            <p className="chronicle-p">
+              你只需要留下一句今天的光线、一碗热汤的温度，或者一段不想被打扰的十五分钟。写不满三行也没关系，留白本来就是纸面的一部分。
+            </p>
+
+            <figure className="editorial-quote">
+              <blockquote>
+                以前写日记，总像在完成一项任务，断掉两天就不想再翻开。现在更像回家先把包放下，趁茶还没凉，在桌角记两句今天的太阳。
+              </blockquote>
+              <figcaption>
+                十二月读者来信 · 杭州南山路邮简
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="weekly-col" id="weekly">
+            <Card className="weekly-card">
+              <div className="weekly-head">
+                <div>
+                  <p className="eyebrow">一周晴雨索引</p>
+                  <h3>第 50 周 · 五日见晴</h3>
+                </div>
+                <span className="weekly-hint">点选日期翻阅</span>
+              </div>
+
+              <div className="weekly-strip" role="tablist" aria-label="一周七日心情索引">
+                {WEEK_LOG.map((entry, index) => {
+                  const active = index === activeDayIndex
+                  return (
+                    <button
+                      key={entry.day}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={`weekly-day${active ? ' is-active' : ''}`}
+                      onClick={() => setActiveDayIndex(index)}
+                    >
+                      <WeatherGlyph kind={entry.kind} />
+                      <span className="weekly-day-name">周{entry.day}</span>
+                      <span className="weekly-day-mood">{entry.mood}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="weekly-excerpt" key={activeDay.date} role="tabpanel">
+                <div className="weekly-excerpt-head">
+                  <span className="weekly-excerpt-date">{activeDay.date}</span>
+                  <span className="weekly-excerpt-weather">{activeDay.weather}</span>
+                </div>
+                <div className="weekly-excerpt-lines">
+                  {activeDay.excerpt.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+                <div className="weekly-excerpt-foot">
+                  <Chip variant="highlight">{activeDay.mood}</Chip>
+                  <span className="weekly-page-num">No. 0{activeDayIndex + 1} / 07</span>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </section>
+      </main>
+
+      {/* 书志式页脚 */}
+      <footer className="footer wrap">
+        <div className="footer-brand-col">
+          <a className="brand" href="#">
+            <span className="brand-seal" aria-hidden="true" />
+            <span className="brand-zh">晒台</span>
+            <span className="brand-en">Shaitai</span>
+          </a>
+          <p className="footer-note">太阳西斜之前，把今天安放好。</p>
+        </div>
+
+        <dl className="colophon-specs">
+          <div>
+            <dt>刊印字阶</dt>
+            <dd>Instrument Serif · 思源宋体</dd>
+          </div>
+          <div>
+            <dt>纸面底色</dt>
+            <dd>暖棉纸白 · 焦柿红</dd>
+          </div>
+          <div>
+            <dt>卷期</dt>
+            <dd>2026 冬日卷 · 慢慢做，慢慢用</dd>
+          </div>
+        </dl>
+
+        <ul className="footer-links">
           {LINKS.map(({ href, label }) => (
             <li key={href}>
               <a href={href}>{label}</a>
             </li>
           ))}
         </ul>
-        <Button href="#start" small className="nav-cta">
-          开始记录
-        </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
-          {LINKS.map(({ href, label }) => (
-            <a key={href} className="menu-link" href={href}>
-              {label}
-            </a>
-          ))}
-          <Button href="#start" className="menu-cta">
-            开始记录
-          </Button>
-        </Menu>
-      </nav>
-    </header>
-  )
-}
-
-function Hero() {
-  return (
-    <section className="hero wrap">
-      <div className="hero-copy">
-        <p className="eyebrow">给日常的心情手记</p>
-        <h1>
-          慢一点，
-          <br />
-          <span className="chip" aria-hidden="true">
-            <svg viewBox="0 0 40 26">
-              <rect width="40" height="26" fill="#F8E3B5" />
-              <path
-                d="M17 8.5c0-1.5 1.5-1.5 1.5-3M22 8.5c0-1.5 1.5-1.5 1.5-3"
-                fill="none"
-                stroke="#B5532B"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-              <path d="M28 12h2.5a3.5 3.5 0 0 1 0 7H28" fill="none" stroke="#FFFDF8" strokeWidth="2.5" />
-              <path d="M11 11h16v6a8 7 0 0 1-16 0z" fill="#FFFDF8" />
-              <path d="M11 13.5h16v3H11z" fill="#B5532B" />
-            </svg>
-          </span>{' '}
-          下午还很长。
-        </h1>
-        <p className="lede">
-          三行字，记下今天的一小片好天气。
-          <br />
-          不打卡，不连续，也不催你。
-        </p>
-        <Button href="#start">开始记录</Button>
-      </div>
-
-      <figure className="hero-art">
-        <WindowScene />
-      </figure>
-    </section>
-  )
-}
-
-const FEATURES = [
-  {
-    id: 'write',
-    eyebrow: '写手记',
-    title: '三行就够。',
-    copy: '今天天气怎么样，午饭吃了什么，有没有看到好看的云。写不完也没关系，一行也算数。',
-    Art: JournalCard,
-  },
-  {
-    id: 'timer',
-    eyebrow: '小计时',
-    title: '泡一壶茶的时间。',
-    copy: '选一款茶，剩下的交给计时。水开之前，什么都不用做。',
-    Art: TimerCard,
-  },
-  {
-    id: 'weekly',
-    eyebrow: '一周晴天',
-    title: '周末，翻翻晴天。',
-    copy: '把一周的心情铺在一张纸上。晴天、多云、小雨，都值得被看见。',
-    Art: WeeklyCard,
-  },
-]
-
-function Features() {
-  return (
-    <section className="features wrap">
-      {FEATURES.map(({ Art, ...feature }) => (
-        <Feature key={feature.id} {...feature} art={<Art />} />
-      ))}
-    </section>
-  )
-}
-
-function Feature({
-  id,
-  eyebrow,
-  title,
-  copy,
-  art,
-}: {
-  id: string
-  eyebrow: string
-  title: string
-  copy: string
-  art: ReactNode
-}) {
-  return (
-    <section className="feature" id={id}>
-      <div className="feature-copy">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
-        <p>{copy}</p>
-      </div>
-      <div className="feature-art">{art}</div>
-    </section>
-  )
-}
-
-function JournalCard() {
-  return (
-    <Card hover className="app-card">
-      <div className="app-head">
-        <span className="app-date">12月5日 周五</span>
-        <span className="app-weather">
-          <Weather kind="sun" />
-          晴，屋里有太阳
-        </span>
-      </div>
-      <p className="journal-line">午饭的番茄是甜的。</p>
-      <p className="journal-line">楼下的猫晒了一下午。</p>
-      <p className="journal-line is-faint">风把窗帘吹起来两次。</p>
-      <div className="app-tags">
-        <Chip>安稳</Chip>
-        <Chip>有点困</Chip>
-      </div>
-    </Card>
-  )
-}
-
-function TimerCard() {
-  return (
-    <Card hover className="app-card timer">
-      <div className="timer-ring">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle className="timer-track" cx="60" cy="60" r="52" />
-          <circle className="timer-fill" cx="60" cy="60" r="52" />
-        </svg>
-        <div className="timer-center">
-          <span className="timer-name">正山小种</span>
-          <span className="timer-time">1:24</span>
-        </div>
-      </div>
-      <div className="app-tags">
-        <Chip variant="selected">正山小种 3:00</Chip>
-        <Chip>龙井 2:30</Chip>
-        <Chip>陈皮 5:00</Chip>
-      </div>
-      <Button variant="tonal">暂停一下</Button>
-    </Card>
-  )
-}
-
-/** 一周的心情：天气、星期、当时的状态；周五是今天 */
-const WEEK = [
-  ['sun', '一', '安稳'],
-  ['sun', '二', '有精神'],
-  ['cloud', '三', '想睡觉'],
-  ['rain', '四', '有点闷'],
-  ['sun', '五', '屋里亮'],
-  ['sun', '六', '出门了'],
-  ['cloud', '日', '慢慢来'],
-] as const
-
-function WeeklyCard() {
-  return (
-    <Card hover className="app-card">
-      <div className="app-head">
-        <span className="app-date">这一周</span>
-        <span className="app-weather">五天有太阳</span>
-      </div>
-      <ul className="weekly-grid">
-        {WEEK.map(([weather, day, mood], index) => (
-          <li key={day} className={index === 4 ? 'is-today' : undefined}>
-            <Weather kind={weather} />
-            <span>{day}</span>
-            <em>{mood}</em>
-          </li>
-        ))}
-      </ul>
-    </Card>
-  )
-}
-
-function Quote() {
-  return (
-    <section className="quote wrap">
-      <figure className="quote-card">
-        <Sun className="quote-mark" />
-        <blockquote>以前写日记，总坚持不下来。现在像回家先把包放下，顺手写两句。</blockquote>
-        <figcaption>
-          <Avatar>岚</Avatar>
-          阿岚 · 用了四个月
-        </figcaption>
-      </figure>
-    </section>
-  )
-}
-
-function Cta() {
-  return (
-    <section className="cta wrap" id="start">
-      <div className="cta-card">
-        <Sun className="cta-sun" core="#FFFDF8" />
-        <h2>今天的太阳还没下山。</h2>
-        <p>写三行，就把这一小片好天气留下来了。</p>
-        <Button href="#">开始记录</Button>
-      </div>
-    </section>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="footer wrap">
-      <div>
-        <a className="brand" href="#">
-          <Sun />
-          晒台
-        </a>
-        <p>茶要凉了，下次再来。</p>
-      </div>
-      <ul className="footer-links">
-        {LINKS.map(({ href, label }) => (
-          <li key={href}>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-        <li>
-          <a href="#">写信给我们</a>
-        </li>
-      </ul>
-    </footer>
+      </footer>
+    </article>
   )
 }

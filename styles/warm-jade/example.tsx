@@ -1,258 +1,192 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import './example.css'
-import {
-  Alert,
-  Avatar,
-  Button,
-  Card,
-  Chip,
-  Field,
-  Menu,
-  Progress,
-  Switch,
-  Table,
-  Tabs,
-  Toast,
-} from '../../src/ui'
+import { Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast } from '../../src/ui'
 
-const LINKS = [
-  { href: '#craft', label: '工坊三步' },
-  { href: '#choose', label: '选玉' },
-  { href: '#meaning', label: '玉色' },
-  { href: '#visit', label: '来看料' },
+type JadeId = 'mutton' | 'spinach' | 'caramel' | 'ink'
+
+interface JadeSpecimen {
+  id: JadeId
+  name: string
+  latin: string
+  origin: string
+  oiliness: number
+  translucency: number
+  density: string
+  hardness: string
+  inscription: string
+  note: string
+}
+
+const SPECIMENS: JadeSpecimen[] = [
+  {
+    id: 'mutton',
+    name: '羊脂白玉',
+    latin: 'Nephrite · White Mutton-Fat',
+    origin: '和田玉龙喀什河 · 原生籽料',
+    oiliness: 94,
+    translucency: 78,
+    density: '2.95 g/cm³',
+    hardness: '6.3',
+    inscription: '白而不僵，似凝脂初化，光入三分而温。',
+    note: '透闪石含量逾九成九，纤维交织极细，背光可见均匀云絮。',
+  },
+  {
+    id: 'spinach',
+    name: '碧玉老青',
+    latin: 'Nephrite · Old Spinach Green',
+    origin: '天山北麓玛纳斯 · 老坑山流水',
+    oiliness: 86,
+    translucency: 62,
+    density: '3.01 g/cm³',
+    hardness: '6.5',
+    inscription: '压着灰度的深碧，阴天如苔，晴日似松烟。',
+    note: '含微量铬与二价铁，色沉而不艳，强光下边缘泛出一线青绿。',
+  },
+  {
+    id: 'caramel',
+    name: '糖色沁玉',
+    latin: 'Nephrite · Caramel Cortex',
+    origin: '昆仑北坡且末 · 红糖沁山料',
+    oiliness: 88,
+    translucency: 68,
+    density: '2.97 g/cm³',
+    hardness: '6.2',
+    inscription: '铁质顺着微隙慢慢沁入，像秋后化开的老红糖。',
+    note: '外缘糖皮向内渐淡为青白玉肉，暖褐与青意在同一块料里并行。',
+  },
+  {
+    id: 'ink',
+    name: '青花墨玉',
+    latin: 'Nephrite · Ink & Mist',
+    origin: '喀拉喀什河 · 聚墨籽料',
+    oiliness: 91,
+    translucency: 48,
+    density: '2.92 g/cm³',
+    hardness: '6.1',
+    inscription: '墨色不是漆，是石墨微粒散在青白里的烟波。',
+    note: '强光贴边透看可见青底游墨，远观素净，近看方见层次。',
+  },
 ]
 
-export default function Example() {
-  return (
-    <article data-surface data-style="warm-jade">
-      <Defs />
-      <SiteNav />
-      <main>
-        <Hero />
-        <Craft />
-        <Studio />
-        <Meaning />
-        <Quote />
-        <Cta />
-      </main>
-      <Footer />
-      <p className="colophon wrap">© 2026 璞 · 和田玉手作工作室 · 慢慢做，慢慢戴</p>
-    </article>
-  )
+const NAV_LINKS = [
+  { href: '#specimen', label: '透玉展台' },
+  { href: '#craft', label: '四道工序' },
+  { href: '#catalogue', label: '馆藏图谱' },
+  { href: '#appointment', label: '看料预约' },
+]
+
+const CRAFT_STEPS = [
+  {
+    num: '01',
+    id: 'select',
+    title: '选料 · 辨棉听音',
+    subtitle: 'Raw Selection & Transillumination',
+    copy: '原石先在案上静置过季，待表面水汽散尽，再以弱光贴皮打照。不追一眼白亮，专看内部纤维是否交织成毡、棉点是否散而不聚。',
+    metric: '静置观皮 90 日 · 弱光侧照辨絮',
+    plateType: 'light' as const,
+  },
+  {
+    num: '02',
+    id: 'cut',
+    title: '开料 · 随形规制',
+    subtitle: 'Proportioning Along the Grain',
+    copy: '下刀前先顺着糖皮与暗绺走向落墨。大料取璧，方正取牌，余下边角留作手串珠胚；料有脾气，工匠的线锯只顺着它走。',
+    metric: '好肉比例 1 : 3 · 顺绺避裂取正',
+    plateType: 'grid' as const,
+  },
+  {
+    num: '03',
+    id: 'polish',
+    title: '慢磨 · 退去镜面',
+    subtitle: 'Matte Satin & Hide Buffing',
+    copy: '从八百目油石一路细到三千目水砂，最后以生牛皮蘸细粉慢擦。我们故意退掉高抛光的玻璃贼光，让玉面留下柔哑的油脂感。',
+    metric: '十二道渐细水砂 · 生皮手擦收尾',
+    plateType: 'grit' as const,
+  },
+  {
+    num: '04',
+    id: 'nurture',
+    title: '盘养 · 手泽回光',
+    subtitle: 'Patina & Warmth Returned',
+    copy: '新出工坊的玉尚有几分生涩，需借净手微温与布袋长久摩挲。数月之后，原先压住的光会自己从玉肉深处缓缓返上来。',
+    metric: '净手温盘 · 布囊静养',
+    plateType: 'patina' as const,
+  },
+]
+
+const JADE_TABLE = {
+  head: ['玉料名录', '主产矿脉', '光学特征', '适制器型'],
+  body: [
+    ['羊脂白玉', '玉龙喀什河', '极低散射，通体微透似凝脂', '素面平安扣、手镯、礼璧'],
+    ['碧玉老青', '玛纳斯老坑', '色沉含蓄，迎光边缘呈青翠', '文房镇纸、扳指、素牌'],
+    ['糖色沁玉', '且末深山脉', '糖皮与青白肉自然过渡', '巧色把件、茶则、随形佩'],
+    ['青花墨玉', '喀拉喀什河', '石墨微粒悬浮，浓淡如烟波', '印章、香插、山水素牌'],
+  ],
 }
 
-/* 共用渐变、滤镜与裁剪：全页的 SVG 都从这里取，id 以 warm-jade- 开头 */
-
-function Defs() {
-  return (
-    <svg className="svg-defs" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="warm-jade-body" x1="0.1" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor="#C5D8CD" />
-          <stop offset="1" stopColor="#A3C2AD" />
-        </linearGradient>
-        <radialGradient id="warm-jade-depth" cx="0.32" cy="0.28" r="1">
-          <stop offset="0" stopColor="#F9FAF4" stopOpacity="0.8" />
-          <stop offset="0.45" stopColor="#F9FAF4" stopOpacity="0.1" />
-          <stop offset="1" stopColor="#2E6B4F" stopOpacity="0.3" />
-        </radialGradient>
-        <radialGradient id="warm-jade-mist">
-          <stop offset="0" stopColor="#F9FAF4" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#F9FAF4" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="warm-jade-sheen" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#F9FAF4" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#F9FAF4" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#F9FAF4" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="warm-jade-pebble" x1="0" y1="0" x2="0.7" y2="1">
-          <stop offset="0" stopColor="#C5D8CD" />
-          <stop offset="1" stopColor="#A3C2AD" />
-        </linearGradient>
-        <filter id="warm-jade-blur" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="9" />
-        </filter>
-        <filter id="warm-jade-blur-lg" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="18" />
-        </filter>
-        <clipPath id="warm-jade-ring">
-          <path
-            d="M110 300a240 240 0 1 0 480 0a240 240 0 1 0-480 0Z M258 300a92 92 0 1 0 184 0a92 92 0 1 0-184 0Z"
-            clipRule="evenodd"
-          />
-        </clipPath>
-      </defs>
-    </svg>
-  )
+const CELADON_TABLE = {
+  head: ['宋瓷釉色', '窑口参考', '釉质光感', '伴生玉料搭配'],
+  body: [
+    ['粉青釉', '南宋郊坛下官窑', '乳浊厚釉，酥光内蕴不刺眼', '配羊脂白玉，相映生暖'],
+    ['梅子青', '龙泉大窑巅峰期', '半透青碧，釉层如青玉叠翠', '配碧玉老青，沉稳成对'],
+    ['米黄开片', '哥窑金丝铁线', '釉面细碎开片，茶汤养出金丝', '配糖色沁玉，暖意同调'],
+    ['天青微蓝', '北宋汝窑清凉寺', '玛瑙入釉，雨过天晴薄雾感', '配青花墨玉，一青一墨'],
+  ],
 }
 
-/* 图标与插画 */
-
-function Chevron() {
+function ChevronIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-/** 大玉璧：半透的青玉圆环，内有云雾、透光边、一弯糖色与一圈极细描金，旁边卧两颗玉卵 */
-function JadeBi() {
-  return (
-    <svg
-      className="bi"
-      viewBox="0 0 760 620"
-      role="img"
-      aria-label="一块青白玉璧：玉身半透，里面浮着棉絮状的云雾，下缘带一弯糖色，环身嵌一圈极细的描金；旁边卧着两颗玉卵"
-    >
-      <ellipse cx="380" cy="540" rx="270" ry="42" fill="#D8DFD0" opacity=".6" />
-      <ellipse cx="614" cy="556" rx="88" ry="14" fill="#D8DFD0" opacity=".65" />
       <path
-        d="M110 300a240 240 0 1 0 480 0a240 240 0 1 0-480 0Z M258 300a92 92 0 1 0 184 0a92 92 0 1 0-184 0Z"
-        fillRule="evenodd"
-        fill="url(#warm-jade-body)"
-      />
-      <g clipPath="url(#warm-jade-ring)">
-        <rect x="100" y="50" width="500" height="500" fill="url(#warm-jade-depth)" />
-        <g className="bi-mist">
-          <ellipse cx="298" cy="212" rx="86" ry="46" fill="url(#warm-jade-mist)" />
-          <ellipse cx="430" cy="368" rx="104" ry="56" fill="url(#warm-jade-mist)" opacity=".7" filter="url(#warm-jade-blur-lg)" />
-          <ellipse cx="256" cy="392" rx="66" ry="34" fill="#2E6B4F" opacity=".16" filter="url(#warm-jade-blur-lg)" />
-          <ellipse cx="398" cy="196" rx="52" ry="26" fill="#F9FAF4" opacity=".5" filter="url(#warm-jade-blur)" />
-          <path
-            d="M214 448q88 44 196 12"
-            fill="none"
-            stroke="#F9FAF4"
-            strokeWidth="16"
-            strokeLinecap="round"
-            opacity=".2"
-            filter="url(#warm-jade-blur)"
-          />
-        </g>
-        <path
-          d="M209 441A200 200 0 0 1 152 286"
-          fill="none"
-          stroke="#E4C793"
-          strokeWidth="34"
-          strokeLinecap="round"
-          opacity=".42"
-          filter="url(#warm-jade-blur)"
-        />
-        <g className="bi-sheen">
-          <rect x="180" y="20" width="130" height="560" fill="url(#warm-jade-sheen)" transform="rotate(20 350 300)" />
-        </g>
-        <circle cx="350" cy="300" r="166" fill="none" stroke="#B3944B" strokeWidth="1.2" opacity=".85" />
-        <circle cx="350" cy="300" r="94" fill="none" stroke="#F9FAF4" strokeWidth="3" />
-        <circle cx="350" cy="300" r="237" fill="none" stroke="#F9FAF4" strokeWidth="2" opacity=".7" />
-      </g>
-      <path
-        d="M110 300a240 240 0 1 0 480 0a240 240 0 1 0-480 0Z M258 300a92 92 0 1 0 184 0a92 92 0 1 0-184 0Z"
-        fillRule="evenodd"
+        d="M4 6l4 4 4-4"
         fill="none"
-        stroke="#2E6B4F"
-        strokeOpacity=".3"
-        strokeWidth="1.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <g transform="rotate(-12 592 500)">
-        <ellipse cx="592" cy="500" rx="66" ry="46" fill="url(#warm-jade-pebble)" stroke="#2E6B4F" strokeOpacity=".22" />
-        <ellipse cx="568" cy="480" rx="30" ry="15" fill="#F9FAF4" opacity=".55" filter="url(#warm-jade-blur)" />
-        <ellipse cx="622" cy="516" rx="26" ry="12" fill="#E4C793" opacity=".45" filter="url(#warm-jade-blur)" />
-        <path d="M538 502a58 42 0 0 0 90 20" fill="none" stroke="#B3944B" strokeWidth="1" opacity=".6" />
-      </g>
-      <g transform="rotate(14 668 548)">
-        <ellipse cx="668" cy="548" rx="36" ry="24" fill="#C5D8CD" stroke="#2E6B4F" strokeOpacity=".2" />
-        <ellipse cx="656" cy="538" rx="16" ry="8" fill="#F9FAF4" opacity=".6" />
-      </g>
     </svg>
   )
 }
 
-/** 选料：案子上几块原石卵石 */
-function RoughArt() {
+function BrandMark() {
   return (
-    <svg viewBox="0 0 360 250" aria-hidden="true" className="craft-svg">
-      <ellipse cx="185" cy="216" rx="150" ry="16" fill="#D8DFD0" opacity=".6" />
-      <ellipse cx="140" cy="148" rx="95" ry="62" fill="#C5D8CD" stroke="#2E6B4F" strokeOpacity=".25" />
-      <ellipse cx="112" cy="116" rx="44" ry="22" fill="#F9FAF4" opacity=".6" filter="url(#warm-jade-blur)" />
-      <path d="M74 176a78 50 0 0 0 84 30" fill="none" stroke="#B3944B" strokeWidth="1" opacity=".6" />
-      <ellipse cx="258" cy="182" rx="66" ry="44" fill="#A3C2AD" stroke="#2E6B4F" strokeOpacity=".2" />
-      <ellipse cx="242" cy="160" rx="28" ry="14" fill="#F9FAF4" opacity=".5" filter="url(#warm-jade-blur)" />
-      <ellipse cx="282" cy="198" rx="24" ry="10" fill="#E4C793" opacity=".5" filter="url(#warm-jade-blur)" />
-      <ellipse cx="62" cy="202" rx="40" ry="26" fill="#D8DFD0" stroke="#2E6B4F" strokeOpacity=".2" />
-      <ellipse cx="52" cy="190" rx="16" ry="8" fill="#F9FAF4" opacity=".5" />
-    </svg>
-  )
-}
-
-/** 画活：一张玉牌的墨线稿，垫着打格子的虚线 */
-function SketchArt() {
-  return (
-    <svg viewBox="0 0 360 250" aria-hidden="true" className="craft-svg">
-      <rect x="44" y="26" width="272" height="192" rx="16" fill="#F9FAF4" stroke="#D6DECC" />
-      <path d="M180 56v148M104 128h152" stroke="#8A968A" strokeWidth="1" strokeDasharray="4 5" />
-      <rect x="128" y="76" width="104" height="100" rx="14" fill="none" stroke="#24312A" strokeWidth="1.5" />
-      <circle cx="180" cy="96" r="7" fill="none" stroke="#24312A" strokeWidth="1.5" />
-      <path d="M148 152q16-22 32-6t32-4" fill="none" stroke="#5A6A5E" strokeWidth="1.2" strokeLinecap="round" />
-      <path d="M180 84v86" stroke="#B3944B" strokeWidth="0.8" opacity=".8" />
-      <rect x="151" y="228" width="58" height="12" rx="6" fill="#A3C2AD" stroke="#2E6B4F" strokeOpacity=".2" />
-    </svg>
-  )
-}
-
-/** 抛光：一只镯子，上缘留着油脂光，旁边是磨石 */
-function PolishArt() {
-  return (
-    <svg viewBox="0 0 360 250" aria-hidden="true" className="craft-svg">
-      <ellipse cx="168" cy="224" rx="120" ry="14" fill="#D8DFD0" opacity=".6" />
-      <circle cx="168" cy="130" r="76" fill="none" stroke="#C5D8CD" strokeWidth="26" />
-      <path d="M92 130a76 76 0 0 0 152 0" fill="none" stroke="#A3C2AD" strokeWidth="26" />
-      <circle cx="168" cy="130" r="63" fill="none" stroke="#F9FAF4" strokeWidth="2.5" opacity=".9" />
-      <circle cx="168" cy="130" r="88" fill="none" stroke="#F9FAF4" strokeWidth="2" opacity=".7" />
-      <g className="polish-sheen" fill="none" stroke="#F9FAF4" strokeWidth="6" strokeLinecap="round">
-        <path d="M112 84a76 76 0 0 1 40-26" />
-        <path d="M100 116a76 76 0 0 1 8-22" />
-      </g>
-      <rect x="214" y="192" width="72" height="22" rx="11" fill="#C5D8CD" stroke="#2E6B4F" strokeOpacity=".22" />
-      <rect x="226" y="198" width="34" height="5" rx="2.5" fill="#E4C793" opacity=".7" />
-    </svg>
-  )
-}
-
-/* 页面区块 */
-
-function Wordmark() {
-  return (
-    <a className="brand" href="#" aria-label="璞 · 和田玉手作工作室，回到页首">
-      <span className="brand-kai" aria-hidden="true">
+    <a className="brand" href="#specimen" aria-label="璞 · 宋瓷与和田玉器物馆，回到展台">
+      <span className="brand-seal" aria-hidden="true">
         璞
       </span>
-      <span className="brand-sub">和田玉手作</span>
+      <span className="brand-text">
+        <span className="brand-title">宋瓷与和田玉器物馆</span>
+        <span className="brand-latin" lang="en">
+          PU ARCHIVE · SUZHOU
+        </span>
+      </span>
     </a>
   )
 }
 
-function SiteNav() {
+function TopBar() {
   return (
-    <header className="nav-wrap">
-      <nav className="nav wrap" aria-label="主导航">
-        <Wordmark />
+    <header className="topbar-wrap">
+      <nav className="topbar wrap" aria-label="馆藏导航">
+        <BrandMark />
         <ul className="nav-links">
-          {LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href}>{label}</a>
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <a href={link.href}>{link.label}</a>
             </li>
           ))}
         </ul>
-        <Button href="#visit" className="nav-cta">
+        <Button href="#appointment" small className="nav-cta">
           预约看料
         </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
-          {LINKS.map(({ href, label }) => (
-            <a key={href} className="menu-link" href={href}>
-              {label}
+        <Menu className="nav-menu" label="目录" icon={<ChevronIcon />}>
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} className="menu-item" href={link.href}>
+              {link.label}
             </a>
           ))}
-          <Button href="#visit" className="menu-cta">
+          <Button href="#appointment" small className="menu-cta">
             预约看料
           </Button>
         </Menu>
@@ -261,232 +195,321 @@ function SiteNav() {
   )
 }
 
-function Hero() {
+function OpticalSpecimenStage({ activeJade }: { activeJade: JadeSpecimen }) {
   return (
-    <section className="hero wrap">
-      <div className="hero-copy">
-        <p className="eyebrow">和田玉 · 手作工作室</p>
-        <h1>
-          玉养人，
-          <br />
-          人亦养玉。
-        </h1>
-        <p className="lede">我们在平江路的巷子里切料、画活、抛光。您来，慢慢看；不来，玉也等得起。</p>
-        <Button href="#visit">预约看料</Button>
+    <div className="specimen-stage" aria-live="polite">
+      <div className="specimen-frame-gold">
+        <div className="specimen-header">
+          <span className="specimen-serial">藏馆第 04 案 · 透光实测</span>
+          <span className="specimen-index" lang="en">
+            RI 1.61 · {activeJade.density}
+          </span>
+        </div>
+
+        {/* 纯 CSS 光学透玉标本：无任何 SVG，完全由多层渐变、遮罩、内透光晕与描金框线构筑 */}
+        <div className="jade-optics-chamber">
+          <div className="jade-specimen" data-jade={activeJade.id}>
+            <div className="jade-backlight" aria-hidden="true" />
+            <div className="jade-bi-disc" role="img" aria-label={`${activeJade.name}光学透玉标本`}>
+              <div className="jade-bi-mist" />
+              <div className="jade-bi-stain" />
+              <div className="jade-bi-sheen" />
+              <div className="jade-bi-gold-wire" />
+              <div className="jade-bi-aperture" />
+            </div>
+          </div>
+        </div>
+
+        {/* 鉴赏铭牌：随选中玉料同步更新 */}
+        <div className="specimen-plaque">
+          <div className="plaque-head">
+            <div>
+              <h2 className="plaque-name">{activeJade.name}</h2>
+              <p className="plaque-latin" lang="en">
+                {activeJade.latin}
+              </p>
+            </div>
+            <Chip variant="highlight">{activeJade.origin}</Chip>
+          </div>
+
+          <p className="plaque-inscription">“{activeJade.inscription}”</p>
+
+          <div className="plaque-metrics">
+            <div className="metric-item">
+              <div className="metric-label">
+                <span>表面油脂感</span>
+                <span className="metric-value">{activeJade.oiliness}%</span>
+              </div>
+              <Progress value={activeJade.oiliness} tone="primary" />
+            </div>
+            <div className="metric-item">
+              <div className="metric-label">
+                <span>迎光内透度</span>
+                <span className="metric-value">{activeJade.translucency}%</span>
+              </div>
+              <Progress value={activeJade.translucency} tone="accent" />
+            </div>
+          </div>
+
+          <dl className="plaque-specs">
+            <div>
+              <dt>矿石比重</dt>
+              <dd>{activeJade.density}</dd>
+            </div>
+            <div>
+              <dt>莫氏硬度</dt>
+              <dd>{activeJade.hardness}</dd>
+            </div>
+            <div>
+              <dt>馆藏备忘</dt>
+              <dd>{activeJade.note}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-      <figure className="hero-art">
-        <JadeBi />
-      </figure>
+    </div>
+  )
+}
+
+function HeroSection({
+  activeId,
+  onSelect,
+}: {
+  activeId: JadeId
+  onSelect: (id: JadeId) => void
+}) {
+  const activeJade = SPECIMENS.find((item) => item.id === activeId) ?? SPECIMENS[0]
+
+  return (
+    <section className="hero wrap" id="specimen">
+      <div className="hero-copy">
+        <p className="eyebrow">
+          平江路南段 · 宋瓷与和田玉常设展 · <i lang="en">Nephrite</i>
+        </p>
+        <h1>
+          光被吃进去，
+          <br />
+          再温和地透出来。
+        </h1>
+        <p className="lede">
+          新石浮亮而微凉，老玉却能敛光。点选下方四路藏品矿脉，借案前自然光细察玉肉里的云絮、沁缘与油脂回光。
+        </p>
+
+        <div className="specimen-selector" role="group" aria-label="切换玉料光学标本">
+          {SPECIMENS.map((item) => {
+            const isSelected = item.id === activeId
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`jade-switch-btn ${isSelected ? 'is-selected' : ''}`}
+                aria-pressed={isSelected}
+                onClick={() => onSelect(item.id)}
+              >
+                <span className={`jade-mineral-dot is-${item.id}`} aria-hidden="true" />
+                <span className="jade-switch-label">{item.name}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="hero-actions">
+          <Button href="#appointment">预约看这块料</Button>
+          <span className="hero-quiet-note">每日天光最佳时分：上午十时至午后三时</span>
+        </div>
+      </div>
+
+      <OpticalSpecimenStage activeJade={activeJade} />
     </section>
   )
 }
 
-const STEPS = [
-  {
-    id: 'rough',
-    eyebrow: '第一步 · 选料',
-    title: '先看料，再谈工。',
-    copy: '一快手料在案子上放三个月，是常事。看棉、看裂、看糖色走到哪。性子急了，料就看粗了。',
-    Art: RoughArt,
-  },
-  {
-    id: 'design',
-    eyebrow: '第二步 · 画活',
-    title: '画稿照着玉走。',
-    copy: '棉多就留作云，浅裂就借作水。画稿改到第三稿，不算讲究，是不忍心下刀。',
-    Art: SketchArt,
-  },
-  {
-    id: 'polish',
-    eyebrow: '第三步 · 抛光',
-    title: '光从里面回来。',
-    copy: '从粗砂到皮子，十几道，一道都省不得。磨好的玉不反光，握一会儿，光会自己回来。',
-    Art: PolishArt,
-  },
-]
+function CraftPlate({ type }: { type: 'light' | 'grid' | 'grit' | 'patina' }) {
+  return (
+    <div className={`craft-plate is-${type}`} aria-hidden="true">
+      <div className="craft-plate-inner">
+        {type === 'light' && (
+          <>
+            <div className="plate-beam" />
+            <div className="plate-ruler" />
+          </>
+        )}
+        {type === 'grid' && (
+          <>
+            <div className="plate-proportion-outer">
+              <div className="plate-proportion-inner" />
+            </div>
+          </>
+        )}
+        {type === 'grit' && (
+          <div className="plate-grit-bands">
+            <span className="grit-band is-800">800# 油石</span>
+            <span className="grit-band is-3000">3000# 水砂</span>
+            <span className="grit-band is-hide">生牛皮细擦</span>
+            <span className="grit-band is-oil">油脂回光</span>
+          </div>
+        )}
+        {type === 'patina' && (
+          <>
+            <div className="plate-patina-halo" />
+            <div className="plate-patina-core" />
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
 
-function Craft() {
+function CraftSection() {
   return (
     <section className="craft wrap" id="craft">
-      <header className="craft-head">
-        <p className="eyebrow">工坊</p>
-        <h2>一枚玉的三步</h2>
+      <header className="section-head">
+        <p className="eyebrow">制器四事 · 慢工长卷</p>
+        <h2>一枚玉从原石到手泽</h2>
       </header>
-      {STEPS.map(({ Art, ...step }) => (
-        <Feature key={step.id} {...step} art={<Art />} />
-      ))}
+
+      <div className="craft-scroll">
+        {CRAFT_STEPS.map((step, index) => (
+          <article key={step.id} className={`craft-row ${index % 2 === 1 ? 'is-reversed' : ''}`}>
+            <div className="craft-text">
+              <div className="craft-num-line">
+                <span className="craft-num" lang="en">
+                  {step.num}
+                </span>
+                <span className="craft-sub" lang="en">
+                  {step.subtitle}
+                </span>
+              </div>
+              <h3>{step.title}</h3>
+              <p className="craft-copy">{step.copy}</p>
+              <p className="craft-metric">{step.metric}</p>
+            </div>
+            <CraftPlate type={step.plateType} />
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
 
-function Feature({
-  id,
-  eyebrow,
-  title,
-  copy,
-  art,
-}: {
-  id: string
-  eyebrow: string
-  title: string
-  copy: string
-  art: ReactNode
-}) {
-  return (
-    <section className="feature" id={id}>
-      <div className="feature-copy">
-        <p className="eyebrow">{eyebrow}</p>
-        <h3>{title}</h3>
-        <p>{copy}</p>
-      </div>
-      <div className="feature-art">{art}</div>
-    </section>
-  )
-}
-
-/* 选玉：一张真的能换着看的界面卡 */
-
-const FORM_NOTES = [
-  '一颗吊坠的料不用大，细度好、棉少就成。',
-  '镯子最吃料，一块料只出得了一只，先看裂。',
-  '牌要一面画一面素，料得方正，宁整勿碎。',
-]
-
-function ChooseCard() {
-  const [form, setForm] = useState(0)
-  return (
-    <Card hover className="app-card" id="choose">
-      <div className="card-head">
-        <h2>今日案上的料</h2>
-        <span className="card-note">看中哪块，说一声就给您留着</span>
-      </div>
-      <Tabs items={['吊坠', '手镯', '玉牌']} value={form} onChange={setForm} />
-      <p className="choose-note">{FORM_NOTES[form]}</p>
-      <div className="jade-colors" role="group" aria-label="玉色">
-        <Chip variant="selected">
-          <i className="jade-dot is-mutton" aria-hidden="true" />
-          羊脂
-        </Chip>
-        <Chip>
-          <i className="jade-dot is-qingbai" aria-hidden="true" />
-          青白
-        </Chip>
-        <Chip>
-          <i className="jade-dot is-honey" aria-hidden="true" />
-          糖色
-        </Chip>
-        <Chip>
-          <i className="jade-dot is-bi" aria-hidden="true" />
-          碧玉
-        </Chip>
-        <Chip>
-          <i className="jade-dot is-mo" aria-hidden="true" />
-          墨玉
-        </Chip>
-      </div>
-      <Field label="刻字" placeholder="一个名字，或一个字" helper="手工錾刻，要多等七天" maxLength={4} />
-      <Alert tone="info">刻字不能赶。赶出来的字，十年后您自己会嫌。</Alert>
-      <Button href="#visit">预约看这块</Button>
-    </Card>
-  )
-}
-
-/* 工坊今日：坊里的活计与进度 */
-
-function AtelierCard() {
-  const [remind, setRemind] = useState(true)
-  const [called, setCalled] = useState(false)
-
-  useEffect(() => {
-    if (!called) return
-    const timer = setTimeout(() => setCalled(false), 3400)
-    return () => clearTimeout(timer)
-  }, [called])
+function CatalogueSection() {
+  const [tab, setTab] = useState(0)
+  const currentTable = tab === 0 ? JADE_TABLE : CELADON_TABLE
 
   return (
-    <Card hover className="app-card atelier-card">
-      <div className="card-head">
-        <h2>工坊今日</h2>
-        <span className="card-note">周三上午</span>
+    <section className="catalogue wrap" id="catalogue">
+      <div className="catalogue-head">
+        <div className="section-head">
+          <p className="eyebrow">
+            馆藏图谱 · <i lang="en">Material Index</i>
+          </p>
+          <h2>玉与宋瓷，同出一脉青白</h2>
+        </div>
+        <Tabs items={['和田玉四路标本', '宋瓷伴生釉色']} value={tab} onChange={setTab} />
       </div>
-      <div className="atelier-makers">
-        <Avatar>沈</Avatar>
-        <Avatar>周</Avatar>
-        <span className="atelier-line">沈师傅这只青白镯，出细到七成了。</span>
-      </div>
-      <Progress value={70} />
-      <div className="atelier-row">
-        <span id="atelier-remind">出细了叫您一声</span>
-        <Switch checked={remind} onChange={(event) => setRemind(event.target.checked)} aria-labelledby="atelier-remind" />
-      </div>
-      {called && <Toast>记下了。好了给您去电话，不催您回。</Toast>}
-      <Button variant="secondary" onClick={() => setCalled(true)}>
-        留个电话
-      </Button>
-      <p className="atelier-foot">只报进度，不打扰。</p>
-    </Card>
-  )
-}
 
-function Studio() {
-  return (
-    <section className="studio wrap">
-      <ChooseCard />
-      <AtelierCard />
-    </section>
-  )
-}
-
-/* 玉色与寓意 */
-
-const JADE_MEANINGS = [
-  ['羊脂', '透闪石极纯，白得像凝住的脂', '贴身戴，适合留给家里人'],
-  ['青白', '白里透一点青，最多见的一路', '头一回请玉的人，从这里看起'],
-  ['糖色', '铁质顺着裂浸进来，像化开的糖', '喜欢暖色调、常戴手串的人'],
-  ['碧玉', '含一点铬，绿得沉稳', '常出门的人，耐看也耐戴'],
-  ['墨玉', '石墨浸得深，黑里藏青', '话少的人，素净，不抢衣服'],
-]
-
-function Meaning() {
-  return (
-    <section className="meaning wrap" id="meaning">
-      <div className="meaning-copy">
-        <p className="eyebrow">
-          玉色与寓意 · <i lang="en">Nephrite</i>
-        </p>
-        <h2>一块玉的颜色，是它自己的经历。</h2>
-      </div>
-      <Card className="app-card meaning-card">
-        <Table head={['玉色', '怎么来的', '适合谁']} body={JADE_MEANINGS} />
+      <Card className="catalogue-card">
+        <Table head={currentTable.head} body={currentTable.body} />
       </Card>
     </section>
   )
 }
 
-function Quote() {
+function AppointmentSection({ selectedJade }: { selectedJade: JadeSpecimen }) {
+  const [visitorName, setVisitorName] = useState('')
+  const [needDarkroom, setNeedDarkroom] = useState(true)
+  const [nameError, setNameError] = useState('')
+  const [receiptCode, setReceiptCode] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!receiptCode) return
+    const timer = window.setTimeout(() => setReceiptCode(null), 5200)
+    return () => window.clearTimeout(timer)
+  }, [receiptCode])
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    const trimmed = visitorName.trim()
+    if (!trimmed) {
+      setNameError('请留个称呼，好在案前为您备茶。')
+      return
+    }
+    setNameError('')
+    const suffix = selectedJade.id === 'mutton' ? '01' : selectedJade.id === 'spinach' ? '02' : selectedJade.id === 'caramel' ? '03' : '04'
+    setReceiptCode(`WJ-${suffix}-${trimmed.slice(0, 2)}`)
+  }
+
   return (
-    <section className="quote wrap">
-      <figure className="quote-card">
-        <blockquote>挑了三个月，最后拿走的是一块青白。沈师傅没催我，说玉等得起，人也可以等等自己。</blockquote>
-        <figcaption>
-          <Avatar>澄</Avatar>
-          阿澄 · 上个月来提的镯子
-        </figcaption>
-      </figure>
+    <section className="appointment wrap" id="appointment">
+      <div className="appointment-copy">
+        <p className="eyebrow">平江路看料 · 一日三席</p>
+        <h2>不赶时间，带眼力来就好。</h2>
+        <p className="lede">
+          馆里不设陈列柜隔着玻璃看。预约落定后，掌眼师傅会把对应的标样与对照宋瓷瓷片一并请出锦盒，放在自然窗光下任您拿在手里细盘。
+        </p>
+        <p className="appointment-ritual">进门先净手，再对天光看结构；不催决定，也不留推销电话。</p>
+      </div>
+
+      <Card hover className="appointment-card">
+        <form className="appointment-form" onSubmit={handleSubmit} noValidate>
+          <div className="form-selected-banner">
+            <span className="banner-label">当前预留标样</span>
+            <Chip variant="selected">
+              <span className={`jade-mineral-dot is-${selectedJade.id}`} aria-hidden="true" />
+              {selectedJade.name}
+            </Chip>
+          </div>
+
+          <Field
+            label="您的称呼"
+            placeholder="例如：林先生 / 沈女士"
+            value={visitorName}
+            error={nameError}
+            helper={!nameError ? '仅作当日茶席登记，不对外发送消息' : undefined}
+            onChange={(event) => {
+              setVisitorName(event.target.value)
+              if (nameError) setNameError('')
+            }}
+          />
+
+          <Check
+            type="checkbox"
+            checked={needDarkroom}
+            onChange={(event) => setNeedDarkroom(event.target.checked)}
+          >
+            <span className="check-text">请同时准备弱光手电，查看玉肉内部交织棉絮</span>
+          </Check>
+
+          <div className="form-actions">
+            <Button type="submit">登记看料席位</Button>
+          </div>
+
+          {receiptCode && (
+            <Toast className="appointment-toast">
+              <span>
+                已为「{visitorName.trim()}」留出{selectedJade.name}席位（回执 {receiptCode}），周六窗光静候。
+              </span>
+            </Toast>
+          )}
+        </form>
+      </Card>
     </section>
   )
 }
 
-function Cta() {
+function ClosingColophon() {
   return (
-    <section className="cta wrap" id="visit">
-      <div className="cta-card">
-        <h2>好料不多，不用急，慢慢看。</h2>
-        <p>周六下午工坊开门。带上您想配的绳子，问题也一起带来。</p>
-        <Button variant="secondary" href="#choose">
-          先看看案上的料
+    <section className="closing wrap">
+      <div className="closing-slab">
+        <div className="closing-arc" aria-hidden="true" />
+        <p className="closing-eyebrow" lang="en">
+          ARCHIVAL EDITION · SUZHOU
+        </p>
+        <h2>好料不多，玉等得起人。</h2>
+        <p>周三至周日十时开馆 · 姑苏区平江路南端竹堂巷四号 · 逢雨天闭灯改借天光</p>
+        <Button variant="secondary" href="#specimen">
+          回到透玉展台
         </Button>
-        <span className="cta-note">工坊在平江路，进门先洗手，再看玉。</span>
       </div>
     </section>
   )
@@ -495,20 +518,37 @@ function Cta() {
 function Footer() {
   return (
     <footer className="footer wrap">
-      <div>
-        <Wordmark />
-        <p>玉等得起，我们也等得起。</p>
+      <div className="footer-brand">
+        <BrandMark />
+        <p className="footer-note">一块握久了的玉，光被吃进去，再温和地透出来。</p>
       </div>
       <ul className="footer-links">
-        {LINKS.map(({ href, label }) => (
-          <li key={href}>
-            <a href={href}>{label}</a>
+        {NAV_LINKS.map((link) => (
+          <li key={link.href}>
+            <a href={link.href}>{link.label}</a>
           </li>
         ))}
-        <li>
-          <a href="#">写信给我们</a>
-        </li>
       </ul>
+      <p className="colophon">© 2026 璞 · 宋瓷与和田玉器物馆</p>
     </footer>
+  )
+}
+
+export default function Example() {
+  const [activeId, setActiveId] = useState<JadeId>('mutton')
+  const activeJade = SPECIMENS.find((item) => item.id === activeId) ?? SPECIMENS[0]
+
+  return (
+    <article data-surface data-style="warm-jade">
+      <TopBar />
+      <main>
+        <HeroSection activeId={activeId} onSelect={setActiveId} />
+        <CraftSection />
+        <CatalogueSection />
+        <AppointmentSection selectedJade={activeJade} />
+        <ClosingColophon />
+      </main>
+      <Footer />
+    </article>
   )
 }

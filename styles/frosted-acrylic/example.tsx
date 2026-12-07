@@ -1,72 +1,485 @@
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Avatar, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Tabs } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Tabs, Toast } from '../../src/ui'
+
+type RoomKey = 'living' | 'bedroom' | 'study'
+type BrightnessLevel = 30 | 68 | 95
+type KelvinPreset = 2700 | 4000 | 6500
+
+interface RoomState {
+  key: RoomKey
+  name: string
+  fixtures: string
+  brightness: BrightnessLevel
+  kelvin: KelvinPreset
+  sunsetWarm: boolean
+}
+
+const INITIAL_ROOMS: RoomState[] = [
+  {
+    key: 'living',
+    name: '客厅',
+    fixtures: '三组光学面板在线',
+    brightness: 68,
+    kelvin: 4000,
+    sunsetWarm: true,
+  },
+  {
+    key: 'bedroom',
+    name: '卧室',
+    fixtures: '两组漫射灯槽在线',
+    brightness: 30,
+    kelvin: 2700,
+    sunsetWarm: true,
+  },
+  {
+    key: 'study',
+    name: '书房',
+    fixtures: '桌面主面板在线',
+    brightness: 95,
+    kelvin: 6500,
+    sunsetWarm: false,
+  },
+]
+
+const BRIGHTNESS_OPTIONS: { value: BrightnessLevel; label: string }[] = [
+  { value: 30, label: '30% 微光' },
+  { value: 68, label: '68% 舒适' },
+  { value: 95, label: '95% 明亮' },
+]
+
+const KELVIN_OPTIONS: { value: KelvinPreset; label: string; tag: string; spectrum: string }[] = [
+  { value: 2700, label: '2700K 暖烛', tag: '暖琥珀光谱 · 褪黑素友好', spectrum: 'warm' },
+  { value: 4000, label: '4000K 阅览', tag: '柔白自然光 · 显色指数 Ra 97', spectrum: 'neutral' },
+  { value: 6500, label: '6500K 晴昼', tag: '冷雾天光 · 高清专注时段', spectrum: 'cool' },
+]
+
+const SPECIMEN_LAYERS = [
+  {
+    id: 'l1',
+    code: 'LAYER 01',
+    title: '底层微棱镜均光膜',
+    blur: '10px',
+    thickness: '1.2 mm',
+    detail: '将侧入式点光源散射为连续面光源，消除颗粒感与明暗边界。',
+  },
+  {
+    id: 'l2',
+    code: 'LAYER 02',
+    title: '光学级导光 PMMA 芯材',
+    blur: '20px',
+    thickness: '6.0 mm',
+    detail: '92% 透光率浇铸亚克力板材，在板体内部完成全反射均匀导光。',
+  },
+  {
+    id: 'l3',
+    code: 'LAYER 03',
+    title: '表层微雾抗眩切片',
+    blur: '32px',
+    thickness: '1.8 mm',
+    detail: '精细哑光蚀刻表面与顶缘倒角切边，仅在边缘留下一线光学高光。',
+  },
+] as const
+
+const INITIAL_RULES = [
+  {
+    id: 'sunset',
+    label: '日落前 20 分钟自动向 2700K 平滑过渡',
+    enabled: true,
+  },
+  {
+    id: 'away',
+    label: '空间连续 45 分钟无活动后渐隐进入休眠',
+    enabled: false,
+  },
+  {
+    id: 'night',
+    label: '深夜走廊唤醒仅保留 12% 低照度微光',
+    enabled: true,
+  },
+]
 
 const LINKS = [
-  { href: '#scenes', label: '三个场景' },
-  { href: '#automation', label: '自动化' },
-  { href: '#download', label: '下载' },
+  { href: '#console', label: '空间光控' },
+  { href: '#optics', label: '光学层片' },
+  { href: '#automation', label: '节律规则' },
+  { href: '#invite', label: '内测' },
 ]
 
 export default function Example() {
+  const [rooms, setRooms] = useState<RoomState[]>(INITIAL_ROOMS)
+  const [activeRoomIndex, setActiveRoomIndex] = useState(0)
+  const [masterPower, setMasterPower] = useState(true)
+  const [focusedLayer, setFocusedLayer] = useState<(typeof SPECIMEN_LAYERS)[number]['id']>('l3')
+  const [rules, setRules] = useState(INITIAL_RULES)
+  const [email, setEmail] = useState('')
+  const [emailError, setEmailError] = useState('')
+  const [submittedEmail, setSubmittedEmail] = useState('')
+
+  const currentRoom = rooms[activeRoomIndex]
+
+  const updateCurrentRoom = (patch: Partial<RoomState>) => {
+    setRooms((prev) =>
+      prev.map((room, index) => (index === activeRoomIndex ? { ...room, ...patch } : room)),
+    )
+  }
+
+  const toggleRule = (id: string) => {
+    setRules((prev) =>
+      prev.map((rule) => (rule.id === id ? { ...rule, enabled: !rule.enabled } : rule)),
+    )
+  }
+
+  const handleInviteSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    const trimmed = email.trim()
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setEmailError('请输入有效的电子邮箱地址。')
+      setSubmittedEmail('')
+      return
+    }
+    setEmailError('')
+    setSubmittedEmail(trimmed)
+    setEmail('')
+  }
+
+  /* 计算实时环境光球参数：色温与亮度直接映射到整页背景折射光 */
+  const effectiveKelvin =
+    currentRoom.sunsetWarm && currentRoom.kelvin > 2700
+      ? currentRoom.kelvin - 300
+      : currentRoom.kelvin
+
+  const activePreset = KELVIN_OPTIONS.find((item) => item.value === currentRoom.kelvin) ?? KELVIN_OPTIONS[1]
+  const lumenOutput = masterPower ? Math.round(currentRoom.brightness * 11.2) : 0
+
+  const intensityScale = masterPower ? 0.45 + (currentRoom.brightness / 100) * 0.55 : 0.16
+  const warmWeight =
+    currentRoom.kelvin === 2700 ? 1 : currentRoom.kelvin === 4000 ? 0.52 : 0.22
+  const cobaltWeight =
+    currentRoom.kelvin === 6500 ? 1 : currentRoom.kelvin === 4000 ? 0.68 : 0.28
+  const mintWeight =
+    currentRoom.kelvin === 4000 ? 0.85 : currentRoom.kelvin === 6500 ? 0.6 : 0.32
+
+  const warmBias = currentRoom.sunsetWarm ? 0.18 : 0
+
+  const ambientStyle = {
+    '--lumo-warm-opacity': (Math.min(1, warmWeight + warmBias) * intensityScale).toFixed(2),
+    '--lumo-cobalt-opacity': (cobaltWeight * intensityScale).toFixed(2),
+    '--lumo-mint-opacity': (mintWeight * intensityScale).toFixed(2),
+    '--lumo-glow-scale': masterPower ? (0.9 + (currentRoom.brightness / 100) * 0.18).toFixed(2) : '0.82',
+  } as CSSProperties
+
+  const activeRuleCount = rules.filter((r) => r.enabled).length
+
   return (
-    <article data-surface data-style="frosted-acrylic">
+    <article data-surface data-style="frosted-acrylic" style={ambientStyle}>
+      {/* 全页共享动态光学折射环境底 */}
+      <div className="ambient-stage" aria-hidden="true">
+        <div className="ambient-orb ambient-orb--cobalt" />
+        <div className="ambient-orb ambient-orb--warm" />
+        <div className="ambient-orb ambient-orb--mint" />
+      </div>
+
       <SiteNav />
+
       <main>
-        <Hero />
-        <Scenes />
-        <LightDiagram />
-        <Automation />
-        <Quote />
-        <Cta />
+        <section className="hero" id="console">
+          <div className="hero-inner wrap">
+            <div className="hero-copy">
+              <p className="eyebrow">OPTICAL SPATIAL SYSTEM · LUMO 02</p>
+              <h1>让光退到玻璃后面。</h1>
+              <p className="lede">
+                柔光 Lumo 将空间照明收束为一块安静的光学亚克力切片。没有裸露灯珠，只有经过三层漫射的均匀柔雾与精准色温。
+              </p>
+              <div className="hero-actions">
+                <Button href="#invite">申请内测</Button>
+                <Button href="#optics" variant="secondary">
+                  查看光学结构
+                </Button>
+              </div>
+              <div className="hero-status" aria-live="polite">
+                <span className={`status-dot ${masterPower ? 'is-online' : ''}`} aria-hidden="true" />
+                <span className="status-text">
+                  {masterPower
+                    ? `${currentRoom.name}实时响应 · ${effectiveKelvin}K · ${currentRoom.brightness}% 照度`
+                    : '全屋光学系统已休眠'}
+                </span>
+              </div>
+            </div>
+
+            {/* 双层悬浮毛玻璃空间灯控台 */}
+            <div className="hero-console">
+              <Card hover className="console-main">
+                <div className="console-head">
+                  <div className="console-room-meta">
+                    <span className="console-title">{currentRoom.name}</span>
+                    <span className="console-sub">{masterPower ? currentRoom.fixtures : '休眠待机中'}</span>
+                  </div>
+                  <div className="master-power">
+                    <span className="master-label">全屋开关</span>
+                    <Switch
+                      checked={masterPower}
+                      onChange={(event) => setMasterPower(event.target.checked)}
+                      aria-label="全屋开关"
+                    />
+                  </div>
+                </div>
+
+                <Tabs
+                  items={rooms.map((r) => r.name)}
+                  value={activeRoomIndex}
+                  onChange={setActiveRoomIndex}
+                  aria-label="空间切换"
+                />
+
+                <div className="control-block">
+                  <div className="control-row">
+                    <span className="control-label">亮度档位</span>
+                    <span className="control-reading">
+                      {masterPower ? `${currentRoom.brightness}%` : '0%'}
+                    </span>
+                  </div>
+                  <Progress value={masterPower ? currentRoom.brightness : 0} />
+                  <div className="preset-grid" role="group" aria-label="亮度档位预设">
+                    {BRIGHTNESS_OPTIONS.map((option) => {
+                      const selected = currentRoom.brightness === option.value
+                      return (
+                        <button
+                          key={option.value}
+                          type="button"
+                          className={`preset-pill ${selected ? 'is-active' : ''}`}
+                          aria-pressed={selected}
+                          disabled={!masterPower}
+                          onClick={() => updateCurrentRoom({ brightness: option.value })}
+                        >
+                          {option.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div className="control-block">
+                  <div className="control-row">
+                    <span className="control-label">色温光谱</span>
+                    <span className="control-reading">{effectiveKelvin}K</span>
+                  </div>
+                  <div className="kelvin-row" role="group" aria-label="色温档位预设">
+                    {KELVIN_OPTIONS.map((option) => {
+                      const selected = currentRoom.kelvin === option.value
+                      const chipVariant = !selected
+                        ? 'default'
+                        : option.value === 2700
+                          ? 'highlight'
+                          : 'selected'
+                      return (
+                        <button
+                          key={option.value}
+                          type="button"
+                          className="chip-trigger"
+                          aria-pressed={selected}
+                          disabled={!masterPower}
+                          onClick={() => updateCurrentRoom({ kelvin: option.value })}
+                        >
+                          <Chip variant={chipVariant}>{option.label}</Chip>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div className="console-foot">
+                  <div className="sunset-row">
+                    <span className="sunset-label">随日落自动调暖</span>
+                    <Switch
+                      checked={currentRoom.sunsetWarm}
+                      disabled={!masterPower}
+                      onChange={(event) => updateCurrentRoom({ sunsetWarm: event.target.checked })}
+                      aria-label="随日落自动调暖"
+                    />
+                  </div>
+                  <Button
+                    variant="secondary"
+                    small
+                    onClick={() => {
+                      setRooms(INITIAL_ROOMS)
+                      setMasterPower(true)
+                    }}
+                  >
+                    恢复预设
+                  </Button>
+                </div>
+              </Card>
+
+              {/* 前方错落悬浮读数切片 */}
+              <div className="console-readout" aria-live="polite">
+                <div className="readout-top">
+                  <span className="readout-eyebrow">{currentRoom.name} · 光谱读数</span>
+                  <span className={`readout-badge ${currentRoom.sunsetWarm && masterPower ? 'is-warm' : ''}`}>
+                    {masterPower ? (currentRoom.sunsetWarm ? '日落暖偏 -300K' : '标准色温') : '待机'}
+                  </span>
+                </div>
+                <div className="readout-figures">
+                  <span className="readout-kelvin">{masterPower ? `${effectiveKelvin}K` : 'OFF'}</span>
+                  <span className="readout-lumen">{lumenOutput} lm</span>
+                </div>
+                <div className={`spectrum-bar is-${activePreset.spectrum} ${!masterPower ? 'is-off' : ''}`} aria-hidden="true">
+                  <i />
+                </div>
+                <p className="readout-note">
+                  {masterPower ? activePreset.tag : '打开全屋开关以恢复空间环境光折射。'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 纯 CSS 三层亚克力折射标本 */}
+        <section className="optics-section wrap" id="optics">
+          <div className="optics-copy">
+            <p className="eyebrow">OPTICAL LAMINATION</p>
+            <h2>三层导光亚克力，只留柔雾，不留眩光。</h2>
+            <p className="lede">
+              通过不同雾度与折射率的光学板材错位叠合，将高亮度侧发光转化为均匀通透的空间介质。点击右侧或下方层片，检视每一层的模糊扩散参数。
+            </p>
+            <div className="layer-specs" role="tablist" aria-label="光学层片结构">
+              {SPECIMEN_LAYERS.map((layer) => {
+                const isSelected = focusedLayer === layer.id
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`layer-spec-btn ${isSelected ? 'is-active' : ''}`}
+                    onClick={() => setFocusedLayer(layer.id)}
+                  >
+                    <div className="layer-spec-head">
+                      <span className="layer-code">{layer.code}</span>
+                      <span className="layer-meta">
+                        {layer.thickness} · blur {layer.blur}
+                      </span>
+                    </div>
+                    <strong className="layer-title">{layer.title}</strong>
+                    <span className="layer-detail">{layer.detail}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="specimen-stage" aria-label="三层磨砂亚克力折射物理标本">
+            <div className="specimen-emitter" aria-hidden="true" />
+            <div className="specimen-stack">
+              {SPECIMEN_LAYERS.map((layer, index) => {
+                const isActive = focusedLayer === layer.id
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    onClick={() => setFocusedLayer(layer.id)}
+                    className={`specimen-slice specimen-slice--${index + 1} ${isActive ? 'is-focused' : ''}`}
+                    aria-label={`${layer.title}，模糊半径 ${layer.blur}`}
+                  >
+                    <span className="slice-bar">
+                      <span className="slice-code">{layer.code}</span>
+                      <span className="slice-blur">backdrop {layer.blur}</span>
+                    </span>
+                    <span className="slice-name">{layer.title}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 节律自动化规则 */}
+        <section className="automation-section wrap" id="automation">
+          <div className="automation-copy">
+            <p className="eyebrow">CIRCADIAN RHYTHM</p>
+            <h2>光随日照迁移，无需反复起身。</h2>
+            <p className="lede">
+              节律引擎在本地完成运算，每次色温过渡保持两分钟缓变，让视觉适应先于意识察觉。
+            </p>
+          </div>
+
+          <Card className="automation-card">
+            <div className="automation-head">
+              <h3>空间节律规则</h3>
+              <Chip variant="selected">已启用 {activeRuleCount} 项</Chip>
+            </div>
+            <div className="automation-list">
+              {rules.map((rule) => (
+                <div key={rule.id} className="automation-row">
+                  <Check
+                    type="checkbox"
+                    checked={rule.enabled}
+                    onChange={() => toggleRule(rule.id)}
+                  >
+                    {rule.label}
+                  </Check>
+                </div>
+              ))}
+            </div>
+            <Alert tone="info">
+              {activeRuleCount > 0
+                ? `当前共有 ${activeRuleCount} 条规则生效，色温切换前 10 分钟会写入面板待命队列。`
+                : '当前未启用自动规则，所有空间维持手动调光模式。'}
+            </Alert>
+          </Card>
+        </section>
+
+        {/* 克制的内测申请 */}
+        <section className="invite-section wrap" id="invite">
+          <Card className="invite-card">
+            <div className="invite-copy">
+              <p className="eyebrow">EARLY ACCESS</p>
+              <h2>把第一块光学面板挂进家里。</h2>
+              <p className="lede">留下邮箱即可登记首批试用名额，按登记次序发出邀请。</p>
+            </div>
+            <form className="invite-form" onSubmit={handleInviteSubmit} noValidate>
+              <Field
+                label="电子邮箱"
+                type="email"
+                value={email}
+                onChange={(event) => {
+                  setEmail(event.target.value)
+                  if (emailError) setEmailError('')
+                }}
+                placeholder="hello@lumo-optics.cn"
+                helper="仅用于发送内测固件与安装手册。"
+                error={emailError}
+              />
+              <Button type="submit">申请内测</Button>
+            </form>
+            {submittedEmail && (
+              <div className="invite-toast-wrap">
+                <Toast>已记录 {submittedEmail} 的试用登记，首批光学面板将于下月按序发出。</Toast>
+              </div>
+            )}
+          </Card>
+        </section>
       </main>
-      <Footer />
-      <p className="colophon wrap">© 2026 柔光 Lumo · 灯是家里最安静的一件家具</p>
+
+      <footer className="footer wrap">
+        <div className="footer-brand">
+          <a className="brand" href="#">
+            <Logo />
+            柔光 Lumo
+          </a>
+          <p className="footer-note">光学空间照明系统 · 少而精确的设计。</p>
+        </div>
+        <ul className="footer-links">
+          {LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </footer>
     </article>
   )
 }
-
-/* 小零件 */
-
-/** 字标：一块小板，板心一团光 */
-function Logo() {
-  return (
-    <svg className="logo" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2.5" y="2.5" width="19" height="19" rx="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="4.5" fill="currentColor" opacity=".35" />
-      <circle cx="12" cy="12" r="2.25" fill="currentColor" />
-    </svg>
-  )
-}
-
-function Chevron() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-/** 四颗螺柱：面板「被架起来」的证明，位置交给 CSS */
-function Studs() {
-  return (
-    <span className="studs" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
-  )
-}
-
-/** 插画里四颗螺柱的坐标，对着面板四角内缩 30px */
-const STUDS = [
-  [330, 126],
-  [630, 126],
-  [330, 446],
-  [630, 446],
-] as const
-
-/* 页面区块 */
 
 function SiteNav() {
   return (
@@ -83,16 +496,16 @@ function SiteNav() {
             </li>
           ))}
         </ul>
-        <Button href="#download" small className="nav-cta">
+        <Button href="#invite" small className="nav-cta">
           申请内测
         </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
+        <Menu className="menu" label="导航" icon={<Chevron />}>
           {LINKS.map(({ href, label }) => (
             <a key={href} className="menu-link" href={href}>
               {label}
             </a>
           ))}
-          <Button href="#download" className="menu-cta">
+          <Button href="#invite" className="menu-cta">
             申请内测
           </Button>
         </Menu>
@@ -101,322 +514,21 @@ function SiteNav() {
   )
 }
 
-function Hero() {
+/** 24px 极简几何光学环标 */
+function Logo() {
   return (
-    <section className="hero">
-      <div className="glow-field" aria-hidden="true">
-        <i className="glow glow-mint" />
-        <i className="glow glow-peach" />
-        <i className="glow glow-sky" />
-      </div>
-      <div className="hero-inner wrap">
-        <div className="hero-copy">
-          <p className="eyebrow">智能氛围灯 · 内测中</p>
-          <h1>光，可以更柔一点。</h1>
-          <p className="lede">
-            柔光 Lumo 把家里的灯当作一层面板：
-            <br />
-            亮度、色温、场景，一格一格，调到刚刚好。
-          </p>
-          <Button href="#download">申请内测</Button>
-        </div>
-        <div className="hero-stack">
-          <AppCard />
-          <TempPanel />
-        </div>
-      </div>
-    </section>
+    <svg className="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="1.75" fill="currentColor" />
+    </svg>
   )
 }
 
-/** 后面的面板：App 的控制界面 */
-function AppCard() {
+function Chevron() {
   return (
-    <Card hover className="app-card">
-      <Studs />
-      <div className="app-head">
-        <span className="app-title">客厅</span>
-        <span className="app-room">三盏灯都在线</span>
-      </div>
-      <Tabs items={['客厅', '卧室', '书房']} aria-label="房间" />
-      <div className="app-slider">
-        <div className="slider-row">
-          <span className="slider-name">亮度</span>
-          <span className="slider-value">68%</span>
-        </div>
-        <Progress value={68} />
-      </div>
-      <div className="app-slider">
-        <div className="slider-row">
-          <span className="slider-name">色温</span>
-          <span className="slider-value">暖白</span>
-        </div>
-        <Progress value={45} />
-      </div>
-      <div className="app-scenes">
-        <Chip variant="selected">阅读</Chip>
-        <Chip>晚餐</Chip>
-        <Chip>影院</Chip>
-      </div>
-      <div className="app-foot">
-        <span className="app-auto">随日落自动调暖</span>
-        <Switch defaultChecked aria-label="随日落自动调暖" />
-        <Button variant="secondary">全部关灯</Button>
-      </div>
-    </Card>
-  )
-}
-
-/** 前面的小面板：只露一个当前读数 */
-function TempPanel() {
-  return (
-    <div className="temp-panel">
-      <Studs />
-      <span className="temp-label">客厅 · 色温</span>
-      <span className="temp-value">3400K</span>
-      <span className="temp-note">暖白，读起来不费眼</span>
-    </div>
-  )
-}
-
-const SCENES = [
-  {
-    name: '阅读',
-    glow: 'mint',
-    value: 35,
-    title: '光落在纸页上，不落在眼睛里。',
-    copy: '读书的半小时，把亮度压到三成，色温落到最暖的一档。纸页是亮的，房间是暗的，就差这一点。',
-  },
-  {
-    name: '晚餐',
-    glow: 'peach',
-    value: 60,
-    title: '饭菜上桌，光往暖里退一档。',
-    copy: '蜜桃色的光从板后透出来，菜色好看，人也坐得住。一顿饭吃完，没人想起去开大灯。',
-  },
-  {
-    name: '影院',
-    glow: 'sky',
-    value: 12,
-    title: '电影开场，灯沉到椅背后面。',
-    copy: '只留一线天蓝色的微光，够看清遥控器，不够打断画面。散场之后，光会自己慢慢回来。',
-  },
-] as const
-
-function Scenes() {
-  return (
-    <section className="scenes wrap" id="scenes">
-      {SCENES.map((scene) => (
-        <div className="scene" key={scene.name}>
-          <div className="scene-copy">
-            <p className="eyebrow">场景 · {scene.name}</p>
-            <h2>{scene.title}</h2>
-            <p>{scene.copy}</p>
-          </div>
-          <ScenePanel name={scene.name} glow={scene.glow} value={scene.value} />
-        </div>
-      ))}
-    </section>
-  )
-}
-
-function ScenePanel({ name, glow, value }: { name: string; glow: 'mint' | 'peach' | 'sky'; value: number }) {
-  return (
-    <div className={`scene-art scene-art--${glow}`}>
-      <Card className="scene-card">
-        <Studs />
-        <div className="scene-head">
-          <Chip variant="selected">{name}</Chip>
-          <span className="scene-mode">场景进行中</span>
-        </div>
-        <div className="scene-slider">
-          <div className="slider-row">
-            <span className="slider-name">亮度</span>
-            <span className="slider-value">{value}%</span>
-          </div>
-          <Progress value={value} />
-        </div>
-      </Card>
-    </div>
-  )
-}
-
-/** 视觉锚点：一块磨砂板的剖面，光从板后来，散成一团柔雾 */
-function LightDiagram() {
-  return (
-    <figure className="diagram wrap">
-      <svg
-        className="diagram-art"
-        viewBox="0 0 960 600"
-        role="img"
-        aria-label="磨砂亚克力面板的剖面：薄荷、蜜桃与天蓝三团光在板后亮着，透过半透明的板面散成柔雾；面板由四颗螺柱架起，下方铺开一池浅光。"
-      >
-        <defs>
-          <radialGradient id="frosted-acrylic-glow-mint">
-            <stop offset="0" stopColor="#C7EFE0" stopOpacity=".9" />
-            <stop offset="1" stopColor="#C7EFE0" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="frosted-acrylic-glow-peach">
-            <stop offset="0" stopColor="#FFDCC3" stopOpacity=".9" />
-            <stop offset="1" stopColor="#FFDCC3" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="frosted-acrylic-glow-sky">
-            <stop offset="0" stopColor="#C9E3F8" stopOpacity=".95" />
-            <stop offset="1" stopColor="#C9E3F8" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="frosted-acrylic-pool">
-            <stop offset="0" stopColor="#FFFFFF" stopOpacity=".75" />
-            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="frosted-acrylic-shade">
-            <stop offset="0" stopColor="#233036" stopOpacity=".16" />
-            <stop offset="1" stopColor="#233036" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="frosted-acrylic-plate" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#FFFFFF" stopOpacity=".74" />
-            <stop offset="1" stopColor="#FFFFFF" stopOpacity=".42" />
-          </linearGradient>
-          <clipPath id="frosted-acrylic-window">
-            <rect x="300" y="96" width="360" height="380" rx="36" />
-          </clipPath>
-          <filter id="frosted-acrylic-soften" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="36" />
-          </filter>
-        </defs>
-
-        {/* 板后的三团光源 */}
-        <circle className="drift drift-a" cx="332" cy="248" r="185" fill="url(#frosted-acrylic-glow-mint)" />
-        <circle className="drift drift-b" cx="648" cy="182" r="165" fill="url(#frosted-acrylic-glow-peach)" />
-        <circle className="drift drift-c" cx="578" cy="428" r="175" fill="url(#frosted-acrylic-glow-sky)" />
-
-        {/* 透过板面的光：模糊后裁进板窗 */}
-        <g clipPath="url(#frosted-acrylic-window)">
-          <g filter="url(#frosted-acrylic-soften)">
-            <circle cx="332" cy="248" r="150" fill="url(#frosted-acrylic-glow-mint)" />
-            <circle cx="648" cy="182" r="135" fill="url(#frosted-acrylic-glow-peach)" />
-            <circle cx="578" cy="428" r="140" fill="url(#frosted-acrylic-glow-sky)" />
-          </g>
-        </g>
-
-        {/* 桌面的光池与板底的接触影 */}
-        <ellipse cx="480" cy="530" rx="310" ry="48" fill="url(#frosted-acrylic-pool)" />
-        <ellipse cx="480" cy="498" rx="205" ry="22" fill="url(#frosted-acrylic-shade)" />
-
-        {/* 板面：半透明的白，顶缘接住一线亮边 */}
-        <rect x="300" y="96" width="360" height="380" rx="36" fill="url(#frosted-acrylic-plate)" />
-        <rect
-          x="300.75"
-          y="96.75"
-          width="358.5"
-          height="378.5"
-          rx="35.25"
-          fill="none"
-          stroke="rgb(255 255 255 / 0.55)"
-          strokeWidth="1.5"
-        />
-        <path d="M340 98.5h280" stroke="rgb(255 255 255 / 0.9)" strokeWidth="2" strokeLinecap="round" />
-
-        {/* 四颗螺柱 */}
-        {STUDS.map(([x, y]) => (
-          <g key={`${x}-${y}`}>
-            <circle cx={x} cy={y} r="8" fill="rgb(255 255 255 / 0.65)" stroke="rgb(255 255 255 / 0.9)" strokeWidth="1" />
-            <circle cx={x} cy={y} r="3.5" fill="#8E9FA8" />
-          </g>
-        ))}
-
-        {/* 悬浮的微粒 */}
-        <g className="drift drift-b" fill="rgb(255 255 255 / 0.8)">
-          <circle cx="228" cy="150" r="3" />
-          <circle cx="716" cy="322" r="4" />
-          <circle cx="214" cy="418" r="2.5" />
-          <circle cx="742" cy="452" r="2.5" />
-        </g>
-      </svg>
-      <figcaption>板后是三团光，板前是一屋子柔雾。</figcaption>
-    </figure>
-  )
-}
-
-function Automation() {
-  return (
-    <section className="automation wrap" id="automation">
-      <div className="automation-copy">
-        <p className="eyebrow">自动化</p>
-        <h2>让光自己变化。</h2>
-        <p>设一次就够了。每条自动化都会先提醒、再执行，不合适随时改回来。</p>
-      </div>
-      <Card className="auto-card">
-        <Studs />
-        <h3>日常自动化</h3>
-        <div className="auto-list">
-          <Check type="checkbox" defaultChecked>
-            日落后，光慢慢变暖
-          </Check>
-          <Check type="checkbox">最后一个人离开，灯自己歇下</Check>
-          <Check type="checkbox" defaultChecked>
-            睡前一键落到夜灯档
-          </Check>
-        </div>
-        <Alert tone="info">改动会先提醒一次，不会立刻生效。</Alert>
-        <Button variant="tonal">新建一条自动化</Button>
-      </Card>
-    </section>
-  )
-}
-
-function Quote() {
-  return (
-    <section className="quote wrap">
-      <figure className="quote-card">
-        <blockquote>把客厅调到 2700K 那天起，晚上十点就自然想睡了。</blockquote>
-        <figcaption>
-          <Avatar>遥</Avatar>
-          之遥 · 柔光内测用户
-        </figcaption>
-      </figure>
-    </section>
-  )
-}
-
-function Cta() {
-  return (
-    <section className="cta wrap" id="download">
-      <div className="cta-card">
-        <Studs />
-        <div className="cta-copy">
-          <p className="eyebrow">内测</p>
-          <h2>把第一盏灯交给柔光。</h2>
-          <p>邮箱留下就好，邀请按顺序发出，一周两批。不发广告。</p>
-        </div>
-        <form className="cta-form" onSubmit={(event) => event.preventDefault()}>
-          <Field label="邮箱" type="email" placeholder="name@example.com" helper="只用来发邀请和更新。" />
-          <Button type="submit">申请内测</Button>
-        </form>
-      </div>
-    </section>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="footer wrap">
-      <div>
-        <a className="brand" href="#">
-          <Logo />
-          柔光 Lumo
-        </a>
-        <p>把家里的光，调成想要的样子。</p>
-      </div>
-      <ul className="footer-links">
-        {LINKS.map(({ href, label }) => (
-          <li key={href}>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-        <li>
-          <a href="#">写信给我们</a>
-        </li>
-      </ul>
-    </footer>
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }

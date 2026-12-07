@@ -1,48 +1,52 @@
 ---
 name: 清冷疏离
 en: Cold Solitude
-summary: 雾散之后，房间里只剩下自己和回声。
+summary: 冬雾降临海岸美术馆，混凝土墙面只余光缝、细线与静默回声。
 order: 4
 dial:
   density: 2
   variance: 7
   motion: 2
 color:
-  bg: '#F1F4F5'
-  surface: '#FAFBFB'
-  surface-muted: '#E8ECEE'
-  surface-strong: '#DCE1E4'
-  text: '#242E33'
-  text-muted: '#5A6A72'
-  text-faint: '#8E9EA5'
-  border: '#D3DADD'
-  primary: '#37596B'
-  on-primary: '#F1F4F5'
-  primary-hover: '#2C4B5C'
-  primary-soft: '#DCE5EA'
-  on-primary-soft: '#22333C'
-  accent-soft: '#E4EAEC'
-  on-accent-soft: '#32444D'
-  success: '#4C7266'
-  danger: '#8A3B3E'
-  danger-soft: '#E9D8D9'
-  on-danger-soft: '#4F2426'
-  inverse: '#1B2429'
-  on-inverse: '#EDF1F2'
+  bg: '#F2F4F5'
+  surface: '#F9FAFA'
+  surface-muted: '#E7ECEE'
+  surface-strong: '#DCE3E6'
+  border: '#CFD8DC'
+  text: '#1B2328'
+  text-muted: '#52626B'
+  text-faint: '#84949D'
+  primary: '#2D5266'
+  on-primary: '#F9FAFA'
+  primary-hover: '#38657D'
+  primary-soft: '#DFE7EB'
+  on-primary-soft: '#1F3B4A'
+  accent-soft: '#DFE7EB'
+  on-accent-soft: '#264252'
+  success: '#3D6659'
+  danger: '#8C3B3E'
+  danger-soft: '#F0DFDF'
+  on-danger-soft: '#5E2225'
+  inverse: '#1B2328'
+  on-inverse: '#F2F4F5'
+  void-deep: '#11181C'
+  concrete-shadow: '#2A3942'
+  twilight-slate: '#1E3342'
+  mist-beam: '#EDF1F3'
 font:
-  display: Cormorant Garamond Variable, Noto Serif SC Variable, Songti SC, serif
-  body: Manrope Variable, PingFang SC, Noto Sans SC Variable, Noto Sans SC, Microsoft YaHei, sans-serif
-  label: Manrope Variable, PingFang SC, Noto Sans SC Variable, Noto Sans SC, Microsoft YaHei, sans-serif
+  display: "'Cormorant Garamond Variable', 'Noto Serif SC Variable', serif"
+  body: "'Manrope Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
+  label: "'Geist Mono Variable', 'Noto Sans SC Variable', monospace"
 type:
-  display: { font: display, size: 38px, weight: 300, line: 48px, tracking: 0.02em }
-  h1: { font: display, size: 28px, weight: 300, line: 38px, tracking: 0.02em }
-  h2: { font: display, size: 22px, weight: 400, line: 30px, tracking: 0.02em }
-  h3: { font: display, size: 17px, weight: 400, line: 24px }
-  lede: { font: body, size: 16px, weight: 300, line: 28px }
-  body: { font: body, size: 15px, weight: 400, line: 26px }
-  caption: { font: body, size: 13px, weight: 400, line: 20px }
-  label: { font: label, size: 12px, weight: 500, line: 16px, tracking: 0.2em }
-  label-caps: { font: label, size: 11px, weight: 500, line: 16px, tracking: 0.24em }
+  display: { font: display, size: 68px, weight: 300, line: 1.05, tracking: -0.02em }
+  h1: { font: display, size: 44px, weight: 300, line: 1.15, tracking: -0.015em }
+  h2: { font: display, size: 28px, weight: 400, line: 1.28, tracking: -0.01em }
+  h3: { font: display, size: 19px, weight: 400, line: 1.4 }
+  lede: { font: body, size: 17px, weight: 300, line: 1.7 }
+  body: { font: body, size: 15px, weight: 400, line: 1.75 }
+  caption: { font: body, size: 13px, weight: 400, line: 1.6 }
+  label: { font: label, size: 12px, weight: 500, line: 1.2, tracking: 0.1em }
+  label-caps: { font: label, size: 11px, weight: 500, line: 1.2, tracking: 0.18em }
 space:
   xs: 4px
   sm: 8px
@@ -50,11 +54,12 @@ space:
   lg: 24px
   xl: 32px
   2xl: 48px
-  section: clamp(4rem, 12vw, 11rem)
+  section: clamp(4.5rem, 11vw, 10rem)
 radius:
-  sm: 1px
-  md: 2px
+  sm: 0px
+  md: 0px
   lg: 2px
+  xl: 2px
   field: 0px
   control: 0px
   card: 2px
@@ -62,203 +67,142 @@ border:
   width: 1px
 shadow:
   card: none
-  float: none
+  float: 0 12px 32px -16px rgba(27, 35, 40, 0.10)
 control:
   height: 48px
   height-sm: 44px
   padding-x: 24px
-  press: scale(0.98)
+  press: scale(0.985)
   focus-width: 1px
   focus-offset: 4px
   label-transform: uppercase
 effect:
-  fog: radial-gradient(ellipse 62% 46% at 68% 18%, rgb(255 255 255 / 0.55), transparent 72%)
+  fog: radial-gradient(ellipse 66% 52% at 64% 24%, rgba(249, 250, 250, 0.64), transparent 74%)
 motion:
   fast: 240ms
   base: 480ms
-  slow: 800ms
+  slow: 840ms
   ease: cubic-bezier(0.45, 0, 0.25, 1)
 ---
 
 # 清冷疏离 · Cold Solitude
 
-> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
+> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下文说明这套北欧独立美术馆图录与建筑光影系统的设计准则。
 
 ## 1. 氛围与气质
 
-一个空房间。雾散了，光是从窗外进来的，灰蓝的，不暖。墙是水泥色，地上有一把椅子，桌上的水杯凉了很久。没有别人。这套风格要做的就是那个房间：冷、空、静，元素彼此离得很远，像一部北欧电影的空镜。它更像一张没写完的信纸或一幅细线的建筑草图，而不是一个产品。
+海岸美术馆的冬季展厅。海雾贴着玻璃幕墙推进，天窗只切开一道窄缝，冷光在清水混凝土墙面上缓慢偏移。四周安静，只听见脚步和空气循环的低频。这套风格并不扮演活泼的商业产品，而是一本建筑摄影单展图录与空间观察索引。
 
-关键词：冷、空、静、雾、细线、错位、未完成。
+关键词：冬雾、清水混凝土、光缝、发丝细线、超大留白、克制错位。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
-| 密度 | 2 / 10 | 大面积的空。一屏只有一两个元素，其余全是底色。留白不是间隙，是内容本身 |
-| 变化 | 7 / 10 | 刻意的错位。标题下移、图片偏栏、线在中间断掉、图碎成几块。但错位有网格，不是乱 |
-| 动效 | 2 / 10 | 几乎不动。只有雾在漂，其余的都站着 |
+| 密度 | 2 / 10 | 极度疏朗。大面积冷雾灰白画布本身即空间容器，只用留白与 1px 细线组织阅读秩序 |
+| 变化 | 7 / 10 | 建筑感的不对称网格。标题下移、光缝画框偏右悬置、展品索引与预约区错位分布，全部受控于 12 栏网格 |
+| 动效 | 2 / 10 | 接近静止。只有光线切换时的缓慢显影与一层几乎不可察觉的雾气位移 |
 
-「性冷淡」指极简与克制：去装饰、冷灰、细线、方角、无阴影。「破碎」指安静的断裂：断线、碎片、错位、没写完的句子——不是数字故障（RGB 错色 glitch），是「一根没画完的线」。「孤寂」指距离：字很小、间距极大、对齐偏出中轴，让人觉得「被留在外面」。克制的另一面是有设计感：每个偏移都落在 12 栏网格上。
+**材质隐喻：哑光冷灰混凝土与光学磨砂玻璃。** 不采用暖纸纹、不模拟木质肌理、不做玻璃拟态高光。层次靠 1px 雾线、冷灰明度梯度与光缝投影构成，唯一允许的环境渐变是极淡的雾气径向晕染（`effect.fog`）与光学光束梯度。
 
-**材质隐喻：哑光的冷墙。** 不是纸（不暖）、不是玻璃（不反光）、不是金属。没有高光，没有投影，没有纹理。唯一允许的「材料效果」是一层极淡的雾（`effect.fog`）。
-
-**语气。** 短句。句号很多。不煽情，不解释，不喊人。像自言自语：「一个人住的第七年。」不用感叹号，不制造紧迫感。
+**语气。** 冷静、精确、不煽情。用建筑图录与策展档案的平实陈述句，避免感叹号与情绪化修辞。
 
 ## 2. 色彩
 
-整套色板全是冷调。中性色从雾白到水泥灰，全部带一点蓝；交互色只有一个；全系统只有一处暗红，像房间里唯一的血色，极少量地用。
+全系统坚持冷调灰阶体系：从冷雾灰白到寒铁深墨均含微量冷蓝倾向；交互色相仅保留深渊海蓝灰一脉；仅在危险提示中启用克制的暗冷红。
 
-**雾与水泥（中性色）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.bg` | 雾白 | `#F1F4F5` | 页面画布、默认底色。冷，不偏黄，像阴天的窗光 |
-| `color.surface` | 霜白 | `#FAFBFB` | 最亮的一档：卡片、浮层、插画里「受光」的面。用它代替纯白 |
-| `color.surface-muted` | 雾灰 | `#E8ECEE` | 悬停态、安静的凹槽、表头、插画里次亮的区域 |
-| `color.surface-strong` | 冷水泥 | `#DCE1E4` | 填充型输入、骨架屏、插画里最重的灰面 |
-| `color.border` | 雾线 | `#D3DADD` | 发丝线：边框、分割线、断裂线。全系统的结构都靠它 |
-| `color.text-faint` | 灰蓝 | `#8E9EA5` | 占位符、禁用、装饰性文字、插画的次级线条。对雾白只有 2.5:1，凡是需要阅读的内容都不要用它——「没写完」的淡出感靠破折号收尾和留白表达，不靠降对比度 |
-| `color.text-muted` | 青灰 | `#5A6A72` | 次级文字、说明、标签、导航链接，也是插画的主结构线色。对雾白 5.08:1 |
-| `color.text` | 冷墨 | `#242E33` | 主文字、深色表面。蓝灰黑，不用纯黑 |
-
-**唯一的交互色：霜蓝**
+**冷雾与混凝土（中性色）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 冻青 | `#37596B` | 主按钮、链接、选中态、焦点、输入框底线。低饱和的蓝灰，对雾白 6.78:1；它是这片冷灰里唯一「活」的颜色，所以更要省着用 |
-| `color.on-primary` | 霜白 | `#F1F4F5` | 冻青上的文字与图标 |
-| `color.primary-hover` | 深冻 | `#2C4B5C` | 主按钮悬停时略加深（变深不是变亮，冷的东西往深里走） |
-| `color.primary-soft` | 雾蓝 | `#DCE5EA` | 浅一档的容器：柔和按钮、选中标签、Alert、插画里的冷光 |
-| `color.on-primary-soft` | 深青灰 | `#22333C` | 雾蓝上的文字与图标 |
+| `color.bg` | 冷雾灰白 | `#F2F4F5` | 画布底色，呈阴天漫射光下的中性冷灰白 |
+| `color.surface` | 霜白 | `#F9FAFA` | 卡片、菜单浮层与受光界面表面，避免刺眼纯白 |
+| `color.surface-muted` | 浅雾灰 | `#E7ECEE` | 悬停底色、静音区块凹槽、展品微缩底面 |
+| `color.surface-strong` | 冷水泥 | `#DCE3E6` | 禁用态容器、骨架占位、标签底色与建筑灰面 |
+| `color.border` | 雾线 | `#CFD8DC` | 1px 发丝分割线、断线、输入框底线与图录框线 |
+| `color.text-faint` | 灰蓝 | `#84949D` | 占位符、禁用文案、角落坐标刻度。禁止用于正文阅读 |
+| `color.text-muted` | 青灰 | `#52626B` | 次级说明、策展批注、导航链接与展签标签（对画布对比度 5.74:1） |
+| `color.text` | 寒铁深墨 | `#1B2328` | 主标题、正文与图录主索引（对画布对比度 14.45:1） |
 
-霜蓝上的文字只用霜白；霜蓝做的文字只放在雾白或霜白上，放在雾蓝底上时改用深青灰。
-
-**环境光：只做背景，不参与交互**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.accent-soft` | 灰青 | `#E4EAEC` | 极淡的灰青：进度轨道、骨架微光、区块的底光、插画里最淡的一层。不做按钮、链接、图标 |
-| `color.on-accent-soft` | 石青 | `#32444D` | 灰青上的文字与图标 |
-
-**状态：全页唯一的暖色是冻伤的红，只许极少量**
+**唯一交互色相：深渊海蓝灰**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.success` | 冷苔 | `#4C7266` | 成功。带蓝调的苔绿，只做小图标与文字 |
-| `color.danger` | 冻伤红 | `#8A3B3E` | 错误文字、破坏性操作，以及插画里唯一的暗红小物（一本书、一只杯子）。面积不要超过画面 1% |
-| `color.danger-soft` | 冷粉灰 | `#E9D8D9` | 错误容器 |
-| `color.on-danger-soft` | 深冻红 | `#4F2426` | 冷粉灰上的文字 |
+| `color.primary` | 深渊海蓝灰 | `#2D5266` | 主操作按钮、激活态指示、焦点外框、进度条填充（对画布 7.58:1） |
+| `color.on-primary` | 霜白 | `#F9FAFA` | 深渊海蓝灰底上的反白文字（对比度 8.00:1） |
+| `color.primary-hover` | 浅渊海蓝 | `#38657D` | 悬停时略微提升亮度层次，克制不张扬 |
+| `color.primary-soft` | 冰雾蓝灰 | `#DFE7EB` | 选中态胶囊、信息提示条底色 |
+| `color.on-primary-soft` | 墨蓝灰 | `#1F3B4A` | 冰雾蓝灰上的高对比度文字（对比度 9.41:1） |
 
-**反色**
+**环境底色与状态色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.inverse` | 冷墨 | `#1B2429` | 深色 Toast、tooltip |
-| `color.on-inverse` | 雾白 | `#EDF1F2` | 冷墨上的文字 |
+| `color.accent-soft` | 冰雾灰青 | `#DFE7EB` | 环境微弱强调底色、进度条配对底面 |
+| `color.on-accent-soft` | 寒青 | `#264252` | 冰雾灰青上的文字与图标（对比度 8.45:1） |
+| `color.success` | 冷苔绿 | `#3D6659` | 预约成功与通过状态微标 |
+| `color.danger` | 寒赭红 | `#8C3B3E` | 校验错误提示文字与边框 |
+| `color.danger-soft` | 冻粉灰 | `#F0DFDF` | 错误提示容器底色 |
+| `color.on-danger-soft` | 深冻红 | `#5E2225` | 冻粉灰容器上的高对比文字（对比度 9.43:1） |
+| `color.inverse` | 寒铁深墨 | `#1B2328` | 底部确认 Toast 与深色反显块 |
+| `color.on-inverse` | 冷雾灰白 | `#F2F4F5` | 深墨底上的反显文字（对比度 14.45:1） |
 
-**阴影永远是 `none`。** 冷的东西不浮起来。层次靠雾线、留白和灰阶深浅，不靠投影。
+**建筑光学专色（供纯 CSS 光缝构图与阴影层次消费）**
 
-**禁用的颜色**：任何暖色（米黄、奶油、橙、赭、暖灰）；纯黑 `#000000`；纯白 `#FFFFFF` 做表面；高饱和蓝、紫、霓虹；第二种交互色相；除雾气径向渐变外的一切渐变。
+- `color.void-deep` (`#11181C`)、`color.concrete-shadow` (`#2A3942`)、`color.twilight-slate` (`#1E3342`)、`color.mist-beam` (`#EDF1F3`)：全部声明在色板中并映射为 CSS 变量，禁止在样式表中散落硬编码色值。
 
-## 3. 字体排印
+## 3. 排版
 
-字要小，声线要轻。三种声线，都压着嗓子。
+采用「纪念碑式极细衬线 + 精密冷调无衬线 + 建筑刻度等宽字体」的三重声线：
 
-- **标题：`font.display`**。Cormorant Garamond Variable 300–400 负责拉丁字母与数字，是刻在石头上的衬线；中文落到思源宋体 200–300 的极细宋。标题不用粗体：层级靠字号与留白，不靠重量。display 38px、H1 28px、H2 22px、H3 17px——H1 就是 Hero 主标题的尺寸，不要更大。字距放宽 0.02em，像刻字时刻意留出的缝。
-- **正文：`font.body`**。Manrope 300/400 + 苹方 / 思源黑体。正文 15px / 400，行高 26px；导语 16px / 300。一段不超过 28em 宽。次级文字用青灰；「话没说完」的未完成感交给破折号收尾与段后留白，不用更浅的颜色。
-- **标签与界面：`font.label`**。Manrope 500，12px，字距 0.2em，拉丁全大写（`control.label-transform` 已设 uppercase）；眉标用 `type.label-caps`（11px / 0.24em）。中文没有大小写，靠加宽的字距（0.2–0.24em）得到同样的疏离感。
-- **数字**：界面读数用正文字体加 `font-variant-numeric: tabular-nums`；编号（01、02）用 `type.label-caps`，灰蓝，放在很远的角落。
-- **字重上限**：标签 500，其余一律 ≤ 400。没有粗体标题这回事。
+- **展示与标题 `font.display`**：`'Cormorant Garamond Variable', 'Noto Serif SC Variable', serif`。依靠 300/400 的极细字重与大尺度对比建立剧场级张力，拒绝粗体堆砌。
+  - `display`: `68px` / 字重 `300` / 行高 `1.05` / 字距 `-0.02em`（Hero 主展题，窄屏通过 `clamp()` 平滑收缩）
+  - `h1`: `44px` / 字重 `300` / 行高 `1.15` / 字距 `-0.015em`
+  - `h2`: `28px` / 字重 `400` / 行高 `1.28` / 字距 `-0.01em`
+  - `h3`: `19px` / 字重 `400` / 行高 `1.4`
+- **正文与导语 `font.body`**：`'Manrope Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`。导语 `17px / 300 / 1.7`；正文 `15px / 400 / 1.75`；注脚 `13px / 400 / 1.6`。正文栏宽控制在 `28em`–`34em`，保持优雅呼吸。
+- **标号与技术刻度 `font.label`**：`'Geist Mono Variable', 'Noto Sans SC Variable', monospace`。`label` 为 `12px / 500 / 1.2 / 0.1em`；`label-caps` 为 `11px / 500 / 1.2 / 0.18em`。展品编号、光影时刻读数、坐标经纬、表格数字全部开启 `font-variant-numeric: tabular-nums`。
 
-**禁用**：Inter、Roboto、system-ui 做身份字体；字重 ≥ 600 的标题与正文；渐变、描边、发光的文字；超大字号（任何超过 display 38px 的标题）。
+## 4. 布局与空间
 
-## 4. 组件规范
+- **12 栏非对称建筑网格**：桌面端使用 `repeat(12, minmax(0, 1fr))` 与 `clamp(20px, 5vw, 72px)` 侧边留白，版心上限 `1160px`。
+- **节奏与留白**：区块纵向间距消费 `--space-section`（`clamp(4.5rem, 11vw, 10rem)`）。用留白与 `1px` 发丝断线分割内容，而非层层嵌套的填充卡片。
+- **断裂线（Broken Hairline）**：宽度受限（约 55%–60%）的 1px 雾线，在近末端处留出一小段缺口，体现静谧未完的建筑结构感。
+- **全高度区块**：使用 `min-height: 100dvh` 替代 `100vh`，避免移动端地址栏跳动。
 
-- **按钮**：方角（`radius.control` = 0px），高 48px（小号 44px，是触控下限），左右内边距 24px。
-  - 主按钮：冻青底、霜白文字。全视图只有一个。悬停加深到 `color.primary-hover`，没有光晕。
-  - 次按钮：透明底加 1px 雾线描边，像信纸上的签名栏。
-  - 柔和按钮：雾蓝底、深青灰文字。
-  - 文字按钮：青灰文字，悬停到冷墨。
-  - 按下 `scale(0.98)`，几乎看不出的下沉。焦点是 1px 冻青描边、向外 offset 4px——一圈细线，离元素远远的。悬停是极慢的颜色 / 透明度变化，不是弹起。
-- **卡片**：无底色（透明，露出雾白），1px 雾线，2px 圆角，内边距 24–32px。或者更彻底：不要四条边，只用上下两条断线（见「断裂线」）。卡片只在确实需要归组时用。
-- **输入框**：透明底、只有 1px 底线，像信纸上的填空；方角，高 48px。标签在上方（`type.label`，青灰，加宽字距），辅助说明在下方（`type.caption`，青灰），错误说明在下方（冻伤红）。不用浮动标签，不用满框。
-- **标签**：方角。默认冷水泥底加冷墨文字；选中用雾蓝底加深青灰文字；高亮用灰青底加石青文字。
-- **导航**：一条 1px 雾线压底。左边小字标（衬线，20px 上下），中间两三个 12px 加宽字距的链接，右边一个细字操作。不贴边，不加重。
-- **加载**：骨架屏，形状与布局一致，冷水泥底扫灰青微光。不用圆形转圈。
-- **空状态**：一幅细线小画，一句短话，一个操作。短话不用「暂无数据」，用「这一格还空着。」
-- **错误状态**：就地一句话，不道歉不安慰（「邮箱少了一截。再看一眼。」）。冷粉灰容器加深冻红文字，给出明确的下一步。
-- **Toast**：冷墨底、雾白文字（`color.inverse` / `color.on-inverse`），2px 圆角，无阴影，一句话就够。
-- **表格**：去掉表头底色（页面里覆盖 `ui-table th` 的背景），只留 1px 细线；数字开 `tabular-nums`。行与行之间靠细线呼吸。
-- **分割线：断裂线**是本风格的标志性结构——一条 1px 雾线，只画约 60% 宽，在末端附近断开一小段（用底色块在绝对定位的线上抠掉一段即可）。能用断裂线就不要通栏通线。
-- **进度与滑块**：6px 灰青轨道，冻青填充，方角。进度条少用——它太「产品」了。
+## 5. 组件
 
-## 5. Hero 与版式
+- **方角克制**：控件与输入框圆角 `0px`，卡片圆角 `2px`，边框统一 `1px solid var(--color-border)`。
+- **卡片无投影**：`shadow.card` 为 `none`，仅在悬浮菜单或浮层提示中保留极轻弥散阴影 `shadow.float`。
+- **按钮**：常规高 `48px`、小号 `44px`，左右内边距 `24px`。焦点态使用 `1px` 深渊海蓝灰外框与 `4px` 外偏移，形成冷静精确的框选感。
+- **输入框**：在本风格成品页面中，输入框采用透明底与仅底部 `1px` 细线设计（信纸/展签填写线），激活时底线切换为 `color.primary`。
+- **发丝索引表与表格**：去掉厚重灰底表头，以 `1px` 上下边线与等宽数字分隔信息，支持行内展开策展批注与材质明细。
+- **触控底线**：所有按钮、导航链接、筛选标签、时刻切换钮与复选框均保证不低于 `44px` 的点击热区。
 
-Hero 是推开门看见的那个房间，不是一段推销。
+## 6. 动效
 
-- **标题要小**：用 `type.h1`（28px）就够。「一个人住的第七年。」比一行 96px 的粗黑更冷。标题下移两行落位，像话说得迟了一步。
-- **错位分栏**：12 栏 CSS Grid。标题占左 1–5 栏并整体下移；插画占右 6–12 栏，顶端比标题高出一截；或镜像过来。禁用居中 Hero。
-- **碎块插画**：主视觉一幅细线 SVG（空房间：窗、床、椅），用 clipPath 切成 3 块错位的矩形，块与块之间留 8–12px 的缝，缝里露出底色。每块整体上下错开 6–16px。安静的破碎，不是故障。
-- **窄栏自述**：正文段落限制在约 28em，放在偏栏（如 3–8 栏），左边留出大空。结尾可以用一句拖着破折号的短话，像没写完——但颜色仍用青灰，不降对比度。
-- **编号**（01、02）：`type.label-caps`，灰蓝，放在区块很远的角落（标题行的另一端、图块的上方），与内容隔开一段距离。
-- **行动号召**：只放一个主按钮（冻青）。按钮下面不放小字，不放次级链接。
-- **不填充**：没有「向下滚动探索」，没有箭头。雾会引人往下走。
+房间里几乎静止，唯有光影在时刻更迭时缓缓推移。
 
-版式规则：
+- **缓动曲线**：`cubic-bezier(0.45, 0, 0.25, 1)`，配合 `fast: 240ms`、`base: 480ms`、`slow: 840ms`。零回弹、零弹簧、零缩放弹跳。
+- **时刻光影过渡**：切换清晨、阴昼、蓝调时刻时，纯 CSS 建筑光缝的角度、光束透明度、灰阶墙面明度与雾层浓度在 `840ms` 内同步渐进演变。
+- **微弱雾气漂移**：仅在 Hero 光学画框内保留一层 `pointer-events: none` 的慢速雾气渐变呼吸动画（28s 循环），遵守 `prefers-reduced-motion` 自动静止规则。
 
-- **12 栏网格，刻意错位**：每个元素都落在栏上，但起点和高度刻意不同——标题迟两行、图早一截、段落窄一档。错位是设计出来的，不是随手的。不用 flexbox 百分比算术（禁用 `calc(33% - 1rem)`）。
-- **版心**最大 1120px 居中。左右内边距用 `--gutter`：clamp(20px, 5vw, 72px)——手机 20px、桌面 72px，中间随视口过渡。
-- **纵向节奏**：区块间距用 `space.section`（clamp(4rem, 12vw, 11rem)），桌面 10rem 起步。空就是版式。
-- **层级顺序**：先用留白分隔，其次断裂线，最后才是卡片。
-- **不重叠**：文字不压图，雾不压字。`z-index` 只给导航、菜单和雾层。
-- **全高区块**用 `min-height: 100dvh`，不用 `100vh`。
+## 7. 插画与材质
 
-## 6. 响应式
+- **绝对禁止简笔画与具象卡通 SVG**：不使用手绘线条家具、器物、人物或风景简笔画。
+- **纯 CSS 建筑光学构图**：主视觉「雾面建筑光缝」完全由多层 CSS 线性/径向渐变、几何裁切面、1px 坐标标尺、十字准星与光束投影组成，随交互实时改变光学参数。
+- **展品研究切片**：每件展品展开后呈现专属的纯 CSS 空间灰阶研究面（如双柱隙光、北向高窗阶梯、海平雾带渐变、声学腔体切面），与文字参数构成严谨的展览图录。
+- **图标节制**：仅在折叠菜单等必需界面处使用 `16px` 单色 `1.5px` 线性 UI 指示箭头，全站禁用 emoji 与外部图库图片。
 
-硬性要求：每个屏幕都要在 375px、768px、1440px 三个宽度下成立。
+## 8. 文案语气
 
-- **768px 以下**：多栏塌成单栏，错位保留但收敛——图与文上下叠，段落用 `margin-left: 8%–16%` 的小幅偏移代替整栏错位，不要全贴左。
-- **任何宽度都不出现横向滚动**：网格子项 `min-width: 0`；长英文与数字处 `overflow-wrap: anywhere`；SVG `max-width: 100%`。
-- **字号缩放**：Hero 与区块标题直接用 h1 / h2 的固定字号（28px / 22px），本就不大；只有真的需要更大的 display 时用 `clamp(1.9rem, 4vw, 2.375rem)`。正文保持 15px，不小于 13px（caption）。
-- **触控目标**：最小 44px（`control.height-sm` 就是 44）。
-- **导航**：窄屏把链接收进带文字的菜单按钮（`Menu` 组件），不要光秃秃的汉堡图标。
-- **碎块插画**：保留破碎与错位，块缝用 clipPath 的百分比定义、随画面等比缩放；不要为了省事把图换回完整的一块。
+- 使用专业、内敛、具有建筑与摄影策展质感的中文与英文副标。
+- 展品参数使用真实感材质描述（如：`Baryta 银盐手工放大`、`现浇清水混凝土试件`、`432Hz 低频声场驻波`）与严谨尺寸单位（`cm`、`mm`、`K`、`lx`）。
+- 提示与错误反馈直接陈述事实，不堆砌客套或感叹号（例如：`"请填写姓名，以便核对入场名录。"`）。
 
-## 7. 动效
+## 9. 禁用模式
 
-几乎不动。房间里唯一在动的是雾。
-
-- **手感**：慢而长。fast 240ms / base 480ms / slow 800ms，缓动 `cubic-bezier(0.45, 0, 0.25, 1)`。没有弹簧，没有弹跳，没有回弹。
-- **入场：雾一样的淡入**。600–900ms，几乎纯 opacity（位移 0–8px 且只许一次）。元素像从雾里显影，逐个错开 120–160ms。只在挂载时播一次，滚动不重播。
-- **悬停：透明度的呼吸**。图片与卡面静息在 opacity 0.7，悬停 800ms 缓慢升到 1；文字链接在青灰与冷墨之间缓慢过渡。要更含蓄的场合用 0.6 → 1。没有抬起，没有放大。
-- **常驻微循环，只有一层**：极慢漂移的雾（`effect.fog`，20–30s 一循环，translate 幅度 ≤ 6%）。页面不追逐「处处有生命感」，空就是空。
-- **性能**：只动 `transform` 与 `opacity`。雾放在 `pointer-events: none` 的伪元素或独立图层上。`prefers-reduced-motion` 由底座统一关掉。
-
-## 8. 插画与图像
-
-- **风格**：细线建筑草图。1–1.5px 描边，直线与准确的透视，形状少，线条常有「没画完」的——某条边只画一半，某个面留着空。颜色只从本系统取。不要 3D 渲染，不要扁平卡通，不要图库照片。
-- **线的层级要能读出来**：主结构线（门窗床椅的轮廓、走廊的墙）用青灰 `#5A6A72`、1.5px；次级线（地面线、窗棂、横档、吊线）用灰蓝 `#8E9EA5`、1–1.25px；雾气与光用雾线 `#D3DADD`。灰蓝在雾白上只有 2.5:1，只许做次级线——一幅画里如果只剩灰蓝，房间会从纸上消失。
-- **题材**：空房间、窗、床、一把椅、走廊、雾、光线。家具是安静的，人不出现（或只留一件随身物）。一幅画里最多一处冻伤红（一本书、一只杯子），面积 ≤ 1%。
-- **碎片化**：大幅插画用 clipPath 切成 2–4 块错位的矩形（块间留缝、整体上下错开几像素），这是本风格的视觉签名。渐变与 clipPath 的 id 一律以 `cold-solitude-` 开头。
-- **允许的渐变只有一种**：极淡的雾气径向渐变（`effect.fog` 或 SVG 内等价的 radialGradient，霜白 → 透明）。其余一律不许。
-- **内联 SVG 允许的色值**（写死在插画里也必须出自色板，与 CSS 变量一一对应）：雾白 `#F1F4F5`、霜白 `#FAFBFB`、雾灰 `#E8ECEE`、冷水泥 `#DCE1E4`、雾线 `#D3DADD`、灰蓝 `#8E9EA5`、青灰 `#5A6A72`、冷墨 `#242E33`、冻青 `#37596B`、雾蓝 `#DCE5EA`、冻伤红 `#8A3B3E`。
-- **装框**：插画不装圆角画框（没有圆角可装），直接以碎块浮在底色上；四周留大空。
-- **占位图**：不用外链图片。缺图就用骨架屏或一幅细线小画。
-- **图标**：1px–1.5px 描边，方头或圆头皆可但全页统一，单色（青灰或灰蓝），20–24px。激活态用冻青。任何地方不用 emoji。
-
-## 9. 反模式
-
-- 不用任何暖色：米黄、奶油、橙、赭、暖灰、暖光，全都不行。
-- 不用大于 4px 的圆角；没有药丸、没有圆形按钮。
-- 不用阴影；不用发光；不用除雾气径向渐变外的一切渐变；不用纹理、纸纹、噪点。
-- 不用 emoji，界面、文案、代码、alt 文本里都不用。
-- 不用大字号粗体标题：标题不超过 38px、字重不超过 400；全页没有粗体段落。
-- 不用三个等宽卡片并排；不用居中 Hero；不用满版通栏大图。
-- 不做故障风：不要 RGB 错位、扫描线、glitch 抖动。破碎是安静的。
-- 不重叠元素；雾不压字；文字不压图。
-- 不要填充性文案（「向下滚动探索」「上滑查看」）、滚动箭头、跳动的箭头。
-- 不用通用占位名（张三、Acme、Nexus）；不编造统计数据，没有真实数据就用 `[指标]` 占位；不要凑整的假数字；不要「关键数据」板块。
-- 不用「标签 // 年份」这种格式。
-- 不用 AI 味套话（「赋能」「无缝」「重塑」「引领未来」）；不用感叹号；不制造紧迫感；不堆形容词。
-- 不用 Inter、Roboto 做身份字体；不用纯黑；不用纯白做表面。
-- 字重不超过 500（仅标签）；正文不小于 13px。
-- 不用圆形转圈加载；不用光秃秃的汉堡图标；不用 `h-screen`（用 `min-height: 100dvh`）。
-- 冻青全页只有一种交互色相，别为它加伙伴；冻伤红一处画面最多出现一次。
+- 禁止使用任何暖黄、奶油、橙棕等暖色调与高饱和霓虹色。
+- 禁止使用 `> 2px` 圆角（胶囊、药丸按钮、圆形徽章均禁用）。
+- 禁止使用纯黑 `#000000` 或大面积刺眼纯白 `#FFFFFF`。
+- 禁止使用粗体（`>= 600`）标题、文字发光、渐变字或廉价霓虹投影。
+- 禁止使用常规 SaaS 三栏卡片堆叠、假数据看板、`LABEL // YEAR` 标签格式或占位名称。
+- 禁止在 375px / 768px / 1280px / 1440px 任何视口产生横向滚动。

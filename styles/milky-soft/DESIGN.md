@@ -1,51 +1,56 @@
 ---
 name: 奶乎乎治愈
 en: Milky Soft
-summary: 一团刚打发的奶油。软胖、奶香、一捏就回弹。
+summary: 柔雾奶油与手工慕斯般的舒软治愈质感，圆润饱满、回弹温润。
 order: 3
 dial:
   density: 3
   variance: 5
   motion: 5
 color:
-  bg: '#FDF4F4'
-  surface: '#FFFBFA'
-  surface-muted: '#F9E8E7'
-  surface-strong: '#F2DBD4'
-  border: '#F2CFD3'
-  text: '#4A2E2B'
-  text-muted: '#8A5A55'
-  text-faint: '#BC9B9D'
-  primary: '#B23A55'
-  on-primary: '#FFF4F2'
-  primary-hover: '#C14E67'
-  primary-soft: '#FADDE1'
-  on-primary-soft: '#7E2437'
-  accent-soft: '#FAECC9'
-  on-accent-soft: '#7D5514'
-  success: '#3F7D52'
-  danger: '#A22F42'
-  danger-soft: '#F9DCDC'
-  on-danger-soft: '#6C1F2E'
-  inverse: '#43292B'
-  on-inverse: '#F9EBE9'
-  mint: '#C4E7D2'
-  butter: '#FFE9AE'
-  berry: '#E96A92'
+  bg: '#FBF6F3'
+  surface: '#FFFDFB'
+  surface-muted: '#F4EAE5'
+  surface-strong: '#EBDCD4'
+  border: '#E5D1C8'
+  text: '#3A2522'
+  text-muted: '#725550'
+  text-faint: '#A48781'
+  primary: '#B33951'
+  on-primary: '#FFFDFB'
+  primary-hover: '#C64760'
+  primary-soft: '#F9E2E7'
+  on-primary-soft: '#6D182A'
+  accent-soft: '#F5E8CE'
+  on-accent-soft: '#634818'
+  success: '#4D7A5E'
+  danger: '#BD3A3A'
+  danger-soft: '#FADEDD'
+  on-danger-soft: '#731C1C'
+  inverse: '#3A2522'
+  on-inverse: '#FBF6F3'
+  strawberry: '#F2BAC4'
+  strawberry-deep: '#D4687D'
+  custard: '#F4DFB6'
+  custard-deep: '#D4A253'
+  matcha: '#BFD8C6'
+  matcha-deep: '#6B9A79'
+  ceramic-highlight: 'rgb(255 253 251 / 0.85)'
+  cocoa-shadow: 'rgb(84 48 42 / 0.14)'
 font:
-  display: '"Baloo 2 Variable", ZCOOL QingKe HuangYou, Yuanti SC, YouYuan, PingFang SC, sans-serif'
-  body: Quicksand Variable, PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif
-  label: '"Baloo 2 Variable", PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif'
+  display: "'Bricolage Grotesque Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
+  body: "'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
+  label: "'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
 type:
-  display: { font: display, size: 48px, weight: 400, line: 60px }
-  h1: { font: display, size: 34px, weight: 400, line: 46px }
-  h2: { font: display, size: 24px, weight: 400, line: 34px }
-  h3: { font: display, size: 19px, weight: 400, line: 28px }
-  lede: { font: body, size: 18px, weight: 500, line: 31px }
-  body: { font: body, size: 16px, weight: 500, line: 28px }
-  caption: { font: body, size: 14px, weight: 500, line: 23px }
-  label: { font: label, size: 14px, weight: 700, line: 20px, tracking: 0.01em }
-  label-caps: { font: label, size: 12px, weight: 700, line: 16px, tracking: 0.14em }
+  display: { font: display, size: 60px, weight: 700, line: 1.1, tracking: '-0.03em' }
+  h1: { font: display, size: 38px, weight: 700, line: 1.2, tracking: '-0.02em' }
+  h2: { font: display, size: 28px, weight: 700, line: 1.28, tracking: '-0.015em' }
+  h3: { font: display, size: 20px, weight: 600, line: 1.35 }
+  lede: { font: body, size: 18px, weight: 500, line: 1.65 }
+  body: { font: body, size: 16px, weight: 400, line: 1.65 }
+  caption: { font: body, size: 14px, weight: 500, line: 1.55 }
+  label: { font: label, size: 13px, weight: 600, line: 1.2, tracking: '0.02em' }
+  label-caps: { font: label, size: 11px, weight: 700, line: 1.2, tracking: '0.14em' }
 space:
   xs: 4px
   sm: 8px
@@ -53,243 +58,161 @@ space:
   lg: 24px
   xl: 32px
   2xl: 48px
-  section: clamp(4rem, 10vw, 7rem)
+  section: clamp(4rem, 9vw, 6.5rem)
 radius:
-  sm: 14px
-  md: 20px
-  lg: 28px
-  xl: 40px
-  field: 22px
+  sm: 12px
+  md: 18px
+  lg: 24px
+  xl: 32px
+  field: 16px
   control: 999px
-  card: 32px
+  card: 28px
 border:
-  width: 2px
+  width: 1.5px
 shadow:
-  card: 'inset 0 2px 0 rgb(255 255 255 / 0.5), 0 18px 40px -18px rgba(122, 62, 74, 0.18), 0 4px 10px -4px rgba(122, 62, 74, 0.07)'
-  float: 'inset 0 2px 0 rgb(255 255 255 / 0.5), 0 32px 64px -24px rgba(122, 62, 74, 0.24), 0 8px 20px -8px rgba(122, 62, 74, 0.10)'
-  control: '0 6px 16px -6px rgba(122, 62, 74, 0.20), inset 0 2px 0 rgb(255 255 255 / 0.35)'
-  control-hover: '0 10px 22px -8px rgba(122, 62, 74, 0.26), inset 0 2px 0 rgb(255 255 255 / 0.35)'
-  control-active: 'inset 0 3px 6px rgb(122 62 74 / 0.18)'
+  card: 'inset 0 2px 0 rgb(255 255 255 / 0.75), 0 18px 42px -18px rgba(84, 48, 42, 0.14), 0 4px 12px -4px rgba(84, 48, 42, 0.06)'
+  float: 'inset 0 2px 0 rgb(255 255 255 / 0.8), 0 28px 60px -22px rgba(84, 48, 42, 0.2), 0 8px 20px -6px rgba(84, 48, 42, 0.08)'
+  control: 'inset 0 2px 0 rgb(255 255 255 / 0.65), 0 8px 18px -8px rgba(84, 48, 42, 0.16)'
+  control-hover: 'inset 0 2px 0 rgb(255 255 255 / 0.75), 0 12px 24px -8px rgba(84, 48, 42, 0.22)'
+  control-active: 'inset 0 3px 6px rgba(84, 48, 42, 0.16)'
 control:
-  height: 52px
+  height: 48px
   height-sm: 44px
-  padding-x: 26px
-  press: scale(0.94)
-  focus-width: 3px
+  padding-x: 24px
+  press: scale(0.95)
+  focus-width: 2.5px
   focus-offset: 3px
 effect:
-  grain: 0.035
+  grain: 0.03
 motion:
   fast: 180ms
-  base: 300ms
-  slow: 520ms
-  ease: cubic-bezier(0.34, 1.56, 0.64, 1)
+  base: 320ms
+  slow: 540ms
+  ease: cubic-bezier(0.34, 1.45, 0.64, 1)
 ---
 
 # 奶乎乎治愈 · Milky Soft
 
-> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
+> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明这套风格的设计决策与使用约束。
 
 ## 1. 氛围与气质
 
-刚打发的鲜奶油，被装进了一只软软的团子里。这套风格比治愈暖调更幼态、更圆胖：一切形状都像充了气——按钮、卡片、头像都是大圆角的「胖块」，边上是奶滴、云朵和带腮红的团子。它像一个手作捏捏乐品牌的店面：软糯、奶香、有点傻乎乎，但每一样东西都做得认真。
+首尔与东京独立甜品工作室的晨间温度：刚打发到七分挺度的低温慕斯，盛在带着微暖釉面的手工柔雾陶瓷碟里。它保有软糯、圆润、轻盈与可触摸的治愈感，但彻底告别幼态卡通或甜腻过头的堆砌，转而追求一种成年人也会心安的克制柔感。
 
-关键词：奶油、牛奶、布丁、棉花糖、软糯、胖乎乎、回弹。
+关键词：奶油燕麦、手工慕斯、柔雾陶瓷、温润回弹、烘焙温度、舒缓空气感。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
-| 密度 | 3 / 10 | 奶油要留出蓬松的空间。每个视图只讲一件事，元素少而胖，留白多 |
-| 变化 | 5 / 10 | 错落的大小对比。文案偏左、画板偏右；产品卡两大一小、高低错开。不僵硬，也不凌乱 |
-| 动效 | 5 / 10 | 有回弹。缓动略过冲，按下像被捏瘪，松手慢慢鼓回来。但整体安静治愈，不闹 |
+| 密度 | 3 / 10 | 像刚打发的淡奶油一样保留蓬松留白。每个视口只承载一个视觉重心，信息舒展、节奏缓慢 |
+| 变化 | 5 / 10 | 稳中有致的不对称节奏。Hero 左文字右光影雕塑台，Bento 卡片错落微沉，既有呼吸感又保持秩序 |
+| 动效 | 5 / 10 | 绵密缓慢的弹性过渡。按下有微凹按压感，松手带恰到好处的缓回弹，不喧闹、不跳跃 |
 
-**软，是形状和阴影一起软。** 全系统没有锐角：控件是胖药丸，卡片 32px 起步，装饰板可以用四角不同的「团子形」圆角。阴影厚而软——多层、大模糊、低透明度、暖莓棕色调，读起来像「陷进奶油里」；控件和卡片顶部保留一线受光（阴影里的 inset 高光），那是奶油表面最上面的那层奶皮。
+**软，来自受光与层叠的体量。** 全系统拒绝锋利直角：控件使用大药丸圆角，卡片采用 28px 柔雾倒角，描边收细至 1.5px 的温和陶土奶边。所有表面顶部保留一线柔和白瓷高光（`inset 0 2px 0 rgb(255 255 255 / 0.75)`），配合暖可可调的弥散外影，形成「奶油陶瓷器皿」般的触觉轮廓。
 
-**材质隐喻：鲜奶油、棉花糖、哑光软胶。** 不是玻璃、塑料、金属。没有镜面高光，没有玻璃拟态。唯一的纹理是一层几乎看不见的雾面颗粒（`effect.grain`），让表面摸起来像捏捏乐的硅胶，而不是亮面贴纸。
-
-**语气。** 软萌、简短、口语。短句，日常用词，可以用「～」收尾；不用 emoji，不堆感叹号，不肉麻。像店员递给你一只团子时说的那句话，不像广告。
+**材质隐喻：打发奶油、柔雾釉面陶瓷、微孔慕斯。** 不做高反光镜面玻璃，不做廉价霓虹发光。仅借由 `effect.grain: 0.03` 的细腻哑光颗粒与多层径向光影渐变，塑造接近实体器物与甜点切面的温润肌理。
 
 ## 2. 色彩
 
-整套色板是暖粉调的奶与果酱：中性色从奶白到可可，没有冷灰；粉彩很多，但粉彩永远不做交互色。
+整套色板取自低温乳制品、烘焙可可与浆果果泥：暖燕麦奶白铺底，深烘焙可可压住字重，覆盆子红承担唯一交互主轴，风味专色只做器物与材质表现，绝不直接用于高对比正文或交互主色。
 
-**奶与可可（中性色）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.bg` | 牛奶白 | `#FDF4F4` | 页面画布。带一点粉的奶白，不是米黄——这是它和治愈暖调最直观的区别 |
-| `color.surface` | 纯奶白 | `#FFFBFA` | 卡片、输入框、浮起的表面。全系统最亮的颜色，用它代替纯白 |
-| `color.surface-muted` | 淡奶粉 | `#F9E8E7` | 悬停态、安静的凹槽、表头、插画板的衬底 |
-| `color.surface-strong` | 奶茶 | `#F2DBD4` | 填充型输入、默认标签、进度条轨道、骨架屏 |
-| `color.border` | 奶盖粉 | `#F2CFD3` | 描边与分割线。2px 的奶盖色，带贴纸白边的手感 |
-| `color.text-faint` | 奶沫 | `#BC9B9D` | 占位符、禁用文字、装饰性文字。对牛奶白只有约 2.3:1，允许低于 4.5，但凡是需要阅读的内容都不要用它 |
-| `color.text-muted` | 红豆沙 | `#8A5A55` | 次级文字、说明、标签 |
-| `color.text` | 可可棕 | `#4A2E2B` | 主文字、深色表面。全系统最深的颜色，不用纯黑 |
-
-**交互色：果酱，不是粉**
+**奶油与可可（中性色阶）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 草莓酱 | `#B23A55` | 主按钮、链接、选中态、焦点环、进度填充。是同色相的深莓果色，不是淡粉——粉彩永远当不了 primary |
-| `color.on-primary` | 奶白 | `#FFF4F2` | 草莓酱上的文字与图标 |
-| `color.primary-hover` | | `#C14E67` | 主按钮悬停时略提亮，像酱被抹开了一点 |
-| `color.primary-soft` | 草莓奶 | `#FADDE1` | 浅色容器：选中标签、柔和按钮、Hero 画板、插画板 |
-| `color.on-primary-soft` | 烤莓 | `#7E2437` | 草莓奶上的文字与图标 |
+| `color.bg` | 奶油燕麦白 | `#FBF6F3` | 页面画布。带着一丝烘烤燕麦暖意的低饱和奶白 |
+| `color.surface` | 温润瓷白 | `#FFFDFB` | 卡片、输入框、浮层与陶瓷容器顶面 |
+| `color.surface-muted` | 浅奶杏 | `#F4EAE5` | 次级底衬、交互切换轨道、静默区块背景 |
+| `color.surface-strong` | 烘烤杏仁奶 | `#EBDCD4` | 填充型容器、进度轨道、默认标签底色、凹槽底座 |
+| `color.border` | 柔陶奶边 | `#E5D1C8` | 1.5px 的微暖边线与器皿轮廓 |
+| `color.text-faint` | 轻可可灰 | `#A48781` | 占位符、辅助刻度与装饰序号，不承载正文阅读 |
+| `color.text-muted` | 浅焙可可 | `#725550` | 说明文案、风味注释、次级标签，对 `bg` 对比度 6.25:1 |
+| `color.text` | 深烘焙可可 | `#3A2522` | 主标题、正文与深色锚点，对 `bg` 对比度 13.34:1 |
 
-草莓酱上的文字只用奶白；草莓酱做的文字只放在牛奶白或纯奶白上，放在有色底上时改用烤莓。
-
-**环境光：只做背景，不参与交互**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.accent-soft` | 蛋黄奶黄 | `#FAECC9` | 奶黄底色：行动号召板、高亮标签、进度轨道的微光。不做按钮、链接、图标 |
-| `color.on-accent-soft` | 深蜜 | `#7D5514` | 蛋黄奶黄上的文字与图标 |
-
-**状态：只用在文字和小图标上，不做大面积填充**
+**交互与语义色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.success` | 抹茶脆 | `#3F7D52` | 成功 |
-| `color.danger` | 树莓砖 | `#A22F42` | 错误与危险操作的文字。比主色更深、更砖，别和草莓酱混淆 |
-| `color.danger-soft` | 奶莓 | `#F9DCDC` | 错误容器 |
-| `color.on-danger-soft` | 深莓砖 | `#6C1F2E` | 奶莓上的文字 |
+| `color.primary` | 覆盆子红 | `#B33951` | 主按钮、焦点环、激活状态、进度填充。饱和适中且足够深沉，对 `bg` 达 5.41:1 |
+| `color.on-primary` | 瓷白 | `#FFFDFB` | 主色按钮与填充块上的文字，对比度 5.72:1 |
+| `color.primary-hover` | 亮覆盆子 | `#C64760` | 主按钮悬停态微提亮 |
+| `color.primary-soft` | 蔷薇淡奶 | `#F9E2E7` | 选中标签、柔和提示容器、风味切换浅底 |
+| `color.on-primary-soft` | 深浆果酒 | `#6D182A` | 浅红容器上的文字，对比度 9.40:1 |
+| `color.accent-soft` | 香草卡仕达 | `#F5E8CE` | 工作室手记板、高亮风味标签底色 |
+| `color.on-accent-soft` | 焦糖棕 | `#634818` | 卡仕达底色上的文字，对比度 7.01:1 |
+| `color.success` | 鼠尾草绿 | `#4D7A5E` | 预订确认、出品完成状态圆点与标记 |
+| `color.danger` | 烤莓砖红 | `#BD3A3A` | 校验错误提示与警示边界 |
+| `color.danger-soft` | 淡莓红 | `#FADEDD` | 错误提示条容器 |
+| `color.on-danger-soft` | 深莓褐 | `#731C1C` | 错误容器上的文字，对比度 8.66:1 |
+| `color.inverse` | 深可可黑 | `#3A2522` | Toast 浮层、反色状态徽章 |
+| `color.on-inverse` | 燕麦奶白 | `#FBF6F3` | 反色表面上的文字，对比度 13.34:1 |
 
-**反色**
+**风味材质专色（仅用于 CSS 光影雕塑与材质标本，不直接承载文字）**
 
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.inverse` | 深可可 | `#43292B` | Toast、tooltip |
-| `color.on-inverse` | 奶泡 | `#F9EBE9` | 深可可上的文字 |
+- `color.strawberry`（`#F2BAC4`）与 `color.strawberry-deep`（`#D4687D`）：覆盆子玫瑰慕斯体的高光与暗部过渡。
+- `color.custard`（`#F4DFB6`）与 `color.custard-deep`（`#D4A253`）：焦糖燕麦布蕾体的暖金柔雾渐变。
+- `color.matcha`（`#BFD8C6`）与 `color.matcha-deep`（`#6B9A79`）：宇治初摘抹茶生巧的微苦青绿过渡。
+- `color.ceramic-highlight` 与 `color.cocoa-shadow`：用于多层 CSS 径向高光与柔雾投影。
 
-**装饰色：只做插画与贴纸，不承载文字**
+## 3. 排版
 
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.mint` | 薄荷奶绿 | `#C4E7D2` | 插画里的抹茶团、产品卡的抹茶衬底 |
-| `color.butter` | 奶黄 | `#FFE9AE` | 插画里的星星、黄油小块 |
-| `color.berry` | 莓果粉 | `#E96A92` | 插画里的莓果、贴纸点缀 |
+告别低幼卡通字体，改用兼具几何温柔感与当代编辑张力的字体组合：
 
-这三个颜色没有配 `on-*`，对比度也不够：只做插画填充、贴纸底、色块，永远不在上面直接放字。确实要写字时，换成 `primary-soft` + `on-primary-soft` 这样的正式配对。
+- **展示与标题 `font.display`**：`'Bricolage Grotesque Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`。Bricolage Grotesque 的微妙圆润转折与柔和字怀，能精准传达高端烘培坊的现代品味；字重 600–700，字距收紧至 `-0.03em`（Display）与 `-0.02em`（H1），形成饱满紧凑的视觉块面。
+- **正文与界面 `font.body` / `font.label`**：`'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`。开放匀称的字形结构保证长句与配方说明的清晰度。
+- **字阶规范**：
+  - `display`: `60px` / `700` / `1.1` / `-0.03em`
+  - `h1`: `38px` / `700` / `1.2` / `-0.02em`
+  - `h2`: `28px` / `700` / `1.28` / `-0.015em`
+  - `h3`: `20px` / `600` / `1.35`
+  - `lede`: `18px` / `500` / `1.65`
+  - `body`: `16px` / `400` / `1.65`
+  - `caption`: `14px` / `500` / `1.55`
+  - `label`: `13px` / `600` / `1.2` / `0.02em`
+  - `label-caps`: `11px` / `700` / `1.2` / `0.14em`
+- **数字排版**：价格、克重与风味百分比统一开启 `font-variant-numeric: tabular-nums`，保证交互切换时数值对齐不跳动。
 
-**阴影**永远是暖莓棕（`rgba(122, 62, 74, …)`），不用黑。卡片用 `shadow.card`，浮层用 `shadow.float`；控件带 `shadow.control`（外阴影加顶部一线受光），按下时换成 `shadow.control-active` 的内凹阴影，像被捏进奶油里。
+## 4. 布局与空间
 
-**禁用的颜色**：纯黑 `#000000`；纯白 `#FFFFFF` 做表面；冷灰（slate、zinc、蓝灰）；紫色与紫罗兰；霓虹色；饱和度高于 80% 的强调色；治愈暖调的柿子橙 `#B5532B` 与蜜色 `#F8E3B5`（那是另一套风格的温度，别串味）；任何第二种交互色相。
+- **版心与留白**：桌面端最大版心 `1180px`，采用随视口流式缩放的 `--gutter: clamp(20px, 4vw, 64px)`，区块纵向间距由 `--space-section`（`clamp(4rem, 9vw, 6.5rem)`）控制，留出充裕的空气缓冲。
+- **非对称编排**：
+  - 顶栏为漂浮柔枕质感导航条（`surface` 底色 + `1.5px` 边线 + `shadow.card`），桌面端平铺字标、三枚导航锚点与实时礼盒计数 CTA；窄屏切换至 `Menu` 下拉面板。
+  - Hero 采用 `5fr / 7fr` 非对称结构：左侧稳重展示标题、配方简述与主操作按钮；右侧整块区域留给可交互的 **3D 柔雾慕斯光影雕塑与风味切换台**。
+  - 每日三款 Bento 甜点展台采用 12 栏网格（`5 / 4 / 3` 比例与微错落下沉），平板端回落为两栏，手机端归为单栏齐平。
+  - 礼盒定制区采用 `5fr / 7fr` 双栏：左侧为实时同步的四格陶瓷托盘视觉化预览，右侧为规格、保鲜与手写卡片定制表单。
+- **响应式底线**：`375px`、`768px`、`1280px`、`1440px` 均零横向滚动；所有网格子项强制 `min-width: 0`；全部可点击按钮、风味切换器、托盘格位与链接触控热区不少于 `44px`。
 
-## 3. 字体排印
+## 5. 组件
 
-一套胖乎乎的圆体声线，不用衬线。
+全部基础交互复用 `src/ui` 组件（`Button`、`Card`、`Chip`、`Progress`、`Field`、`Check`、`Switch`、`Alert`、`Menu`、`Toast`），通过 CSS 变量自然呈现奶陶瓷性格：
 
-- **标题：`font.display`**。拉丁字母与数字用 Baloo 2（圆滚滚、自带奶感），中文落到站酷庆科黄油体——像黄油刻出来的字，天生胖，只用 400 字重，不要加粗。系统兜底是圆体：Yuanti SC（macOS 圆体）、YouYuan（Windows 幼圆）。注意：`Baloo 2 Variable` 里的「2」以数字开头，CSS 里必须带引号写成 `"Baloo 2 Variable"`，否则整条字体声明失效。层级靠字号拉开：display 48px、H1 34px、H2 24px、H3 19px。标题短而软，一口气读完。
-- **正文：`font.body`**。Quicksand 是圆几何无衬线，500 字重（圆体在 400 下太瘦，立不起来），中文用苹方、思源黑体。行高放松到 1.75，段落宽度不超过 38em；次级文字用红豆沙。字号：导语 18px、正文 16px、说明 14px。
-- **标签与界面：`font.label`**。回到 Baloo 2 的 700 字重——按钮、标签、导航要有奶胖的厚度。标签 14px / 700 / 0.01em；标题上方的眉标用 `type.label-caps`（12px / 700 / 0.14em 字距）。
-- **数字**：价格、软度读数用 Baloo 2（在 label 或 display 里都有），开 `font-variant-numeric: tabular-nums`。价格的数字可以放大到 26–28px 单独成行，是页面里最「值钱」的胖数字。
-- 不用衬线做标题，任何位置都不用。日文圆体字体（Klee One、M PLUS Rounded 1c 等）只覆盖 JIS 字符，盖不住简体中文，这套风格不用它们。
+- **按钮（`Button`）**：高 `48px`（小号 `44px`），全圆药丸弧度，带有顶部陶瓷高光与按下微缩回弹（`scale(0.95)` + 内嵌阴影）。主按钮为覆盆子红，次按钮为瓷白配柔陶描边，柔和按钮为蔷薇淡奶底。
+- **卡片（`Card`）**：`28px` 大圆角 + `1.5px` 暖边 + `shadow.card`。悬停态仅增强表面浮起影与温和微膨，不做夸张弹跳。
+- **标签（`Chip`）**：药丸圆角，默认烘烤杏仁奶底；选中态切至蔷薇淡奶与深浆果文字；高亮季节限定用香草卡仕达配焦糖棕。
+- **进度条（`Progress`）**：用于表达甜点的绵密气孔度、回弹指数、甜度平衡与礼盒装填进度，轨道圆润、填充平滑过渡。
+- **表单控件（`Field` / `Switch` / `Check`）**：`16px` 圆角输入框，聚焦时呈 `2.5px` 覆盆子焦点环；`Switch` 与 `Check` 用于冰袋保鲜、丝带手写卡与盒型切换。
 
-**禁用**：Inter、Roboto、system-ui 作为身份字体；通用衬线（Times New Roman、Georgia、宋体系做标题）；字重超过 700；渐变、描边或发光的文字；把字距压到字形相碰。
+## 6. 动效
 
-## 4. 组件规范
+- **缓动性格**：使用 `cubic-bezier(0.34, 1.45, 0.64, 1)`，提供温柔但不夸张的慢回弹触感；快速交互 `180ms`，状态切换 `320ms`，雕塑光影与进场 `540ms`。
+- **风味光影过渡**：切换雕塑台风味时，慕斯体块的径向渐变色域、底座晕光、风味指标进度条同步以 `320ms` 平滑过渡，带来真实的器物温度变化感。
+- **呼吸微循环**：雕塑台核心慕斯球体与底座光晕维持极其克制的 8 秒长周期柔和呼吸缩放（幅度 ≤ 2.5%），仅动画 `transform` 与 `opacity`，并在 `prefers-reduced-motion: reduce` 下自动归零。
 
-- **按钮**：胖药丸，高 52px（小号 44px），左右内边距 26px，Baloo 2 的 700 字重标签。
-  - 主按钮：草莓酱底、奶白字，带 `shadow.control`（软外阴影 + 顶部一线受光）。悬停提亮到 `color.primary-hover`，没有光晕。
-  - 次按钮：纯奶白底加 2px 奶盖粉描边，或淡奶粉底加可可棕文字。
-  - 柔和按钮：草莓奶底、烤莓字。
-  - 文字按钮：红豆沙字，悬停加深到可可棕。
-  - 按下 `scale(0.94)`，像被捏瘪，同时换成内凹阴影；松手用回弹缓动鼓回来。焦点是 3px 草莓酱描边、向外 offset 3px。一个视图里只有一个主按钮。
-- **卡片**：纯奶白底，32px 圆角，2px 奶盖粉描边，`shadow.card`，内边距 32px。装饰性的板子（Hero 画板、行动号召板）可以用四角不同的团子形圆角，例如 `border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%`；装表单和正文的容器用规整的 32–40px。悬停「胖一圈」`scale(1.02)`。卡片只用来归组内容，能用留白就不用盒子。
-- **输入框**：纯奶白底，2px 奶盖粉描边，22px 圆角，高 52px。标签在上方（`type.label`，红豆沙），辅助说明在下方（`type.caption`，红豆沙），错误说明在下方（树莓砖）。不用浮动标签。
-- **标签**：胖药丸。默认奶茶底加可可棕字；选中用草莓奶底加烤莓字；高亮用蛋黄奶黄底加深蜜字。
-- **导航**：贴顶的奶白长条，底部一条 2px 奶盖粉。左边是圆体字标配一枚奶滴图标，中间三四个文字链接（红豆沙，悬停变草莓酱），右边一个小号主按钮。窄屏收进带「菜单」文字的下拉，不用光秃秃的汉堡图标。
-- **加载**：骨架屏，形状与布局完全一致，奶茶底加缓慢（2.4s）的奶黄微光扫过。不用圆形转圈。
-- **空状态**：一只瘪掉的小团子插画，一句软话，一个操作。不要只写「暂无数据」。
-- **错误状态**：就地提示，句子语气，带着安抚（「哎呀，掉出去了，再来一次～」）。奶莓容器加深莓砖文字，并给出明确的恢复操作。不只用颜色区分，一定配上文字或图标。
-- **Toast**：深可可底、奶泡字（`color.inverse` / `color.on-inverse`），20px 圆角，`shadow.float`，胖胖的一条。
-- **分割线**：2px 奶盖粉。能用留白就不用分割线。
-- **进度与滑块**：奶茶色轨道（示例里加粗到 12px 更有奶油感），草莓酱填充，圆头。进度在这套风格里常用来表达「软硬度」，旁边配一句几分软的说明。
+## 7. 插画与材质
 
-## 5. Hero 与版式
+- **零简笔画 SVG 原则**：严禁绘制任何具象卡通生物、人脸表情、云朵、星星或手绘食物简笔画。全站 SVG 仅限 `< 24px` 的极简界面符号（如向下折线箭头）。
+- **纯 CSS 3D 柔雾光影材质**：所有核心视觉锚点（Hero 慕斯雕塑台、每日 Bento 甜点断面标本、四格陶瓷托盘内的风味圆胚）完全通过多层 CSS `radial-gradient`、`linear-gradient`、`inset` 边缘受光、表面高光弧与暖可可柔雾阴影构筑立体体量，辅以 `effect.grain` 颗粒呈现手工慕斯与哑光陶瓷的细腻肌理。
 
-Hero 是一块刚裱好花的奶油画板，不是一段推销词。
+## 8. 文案语气
 
-- **非对称分栏**：左对齐的文字列（5/12）挨着插画板（7/12）。禁用居中 Hero。文字偏左是固定站位，插画永远在右。
-- **插画板**：一块团子形的画板（四角不同的有机圆角），底色草莓奶或蛋黄奶黄，上面装一幅只用本色板画的插画：被捏扁的团子、奶滴、星星、云朵。它是一个视图里唯一的情绪锚点，其它元素都退后让它呼吸。
-- **标题**：display 字体，最多两行，软而具体（「捏一下，烦恼就扁了。」）。可以在词与词之间嵌一枚与字同高的迷你团子插画（行内插画），是这套风格的标志性小心思。不要口号，不堆感叹号。
-- **克制行动号召**：一个主药丸按钮。不放次级链接，按钮下面不放小字。
-- **不要填充文字**：不要「向下滚动探索」、滚动箭头、跳动的箭头。
-- **不重叠**：文字不压在插画上，各占各的区域。
+- 像一位在东京或首尔经营小型独立甜品工作室的甜点师：专注配方细节、温度、空气感与口感层次，温柔、克制、具体。
+- 多用真实烘焙与感官词汇（如「低温打发」「6°C 冷藏」「前调覆盆子果泥」「微苦宇治初摘」），少用空洞修辞。
+- 禁用感叹号堆砌、禁用紧迫营销词、禁用任何 emoji。
 
-版式规则：
+## 9. 禁用模式
 
-- **网格优先，大小错落。** 12 栏 CSS Grid。内容区用 5/7 分栏；产品卡两大一小：span 5、span 4、span 3，第二张下坠 48px、第三张下坠 96px，像三只团子滚在地上。禁止三个等宽卡片并排，不用 `calc(33% - 1rem)` 这类 flexbox 算术。
-- **版心**最大 1140px 居中，比常规窄一点，是 cozy 的宽度。左右内边距：手机 20px、平板 32px、桌面 64px（`--gutter`）。
-- **纵向节奏**：区块间距用 `space.section`。8px 基础单位，间距档位 8 / 16 / 24 / 32 / 48 / 64。
-- **耳语级的结构**：先用留白分隔，其次 2px 奶盖分割线，最后才是卡片。
-- **不重叠的元素**：没有绝对定位压在图上的文字。`z-index` 只给导航、弹窗和遮罩用。
-- **全高区块**用 `min-height: 100dvh`（Hero 可以用 `calc(100dvh - 导航高)`），不用 `100vh`。
-- **圆角语言**：可交互的东西是胖药丸（999px），输入框 22px，卡片 32px，装饰板 40px 或团子形，头像正圆。没有尖角。
-
-## 6. 响应式
-
-硬性要求：每个屏幕都要在 375px、768px、1440px 三个宽度下成立。
-
-- **1024px 以下**：产品卡的三栏错落先塌成两栏，小卡居中压轴；**768px 以下**：全部塌成单栏，插画与文字上下叠放，错落的下坠归零。叠放的主按钮通栏。
-- **任何宽度都不出现横向滚动**：网格子项 `min-width: 0`；长英文与数字处 `overflow-wrap: anywhere`；SVG `max-width: 100%`。
-- **字号缩放**：display `clamp(2.5rem, 5vw, 3.25rem)`，H1 `clamp(1.9rem, 4vw, 2.125rem)`。正文不小于 14px，尽量 16px。
-- **触控目标**：最小 44px——`control.height-sm` 就是 44px，导航链接和页脚链接用内边距补足。
-- **导航**：链接收进带「菜单」文字的下拉按钮（文字加箭头图标），不要光秃秃的汉堡图标。
-- **插画板**：保留团子形圆角、降低高度，不要生硬裁切。
-
-## 7. 动效
-
-- **手感：捏下去，鼓回来。** 缓动 `cubic-bezier(0.34, 1.56, 0.64, 1)`，略过冲——先弹过一点点，再稳稳停住，像慢回弹海绵。时长 180–520ms。不用线性，不用剧烈的弹跳曲线；过冲幅度要小，肉眼觉得「软」，不要觉得「蹦」。
-- **常驻微循环，保持克制**：团子底部固定、缓慢地压缩回弹（7s 左右，`scale(1.045, 0.94)`，像在打瞌睡呼吸）；奶滴上下漂（8s）；星星轻轻眨（4s，透明度 1 到 0.45）；行动号召板后面一团奶油慢慢呼吸。幅度小到容易错过，周期长到让人安心。
-- **错落入场**：Hero 文案与产品卡在挂载时级联出现一次，间隔 80ms，向上 14px 淡入。不要每次滚动都重播。
-- **悬停**：卡片「胖一圈」`scale(1.02)`、阴影加深；按钮提亮；图片在画框内放大到 1.02。悬停不做位移抬升——奶油不是被抬起来，是被鼓起来。
-- **性能**：只动 `transform` 与 `opacity`。雾面颗粒放在 `pointer-events: none` 的伪元素上。尊重 `prefers-reduced-motion`：循环与错落入场由底座统一关掉。
-
-## 8. 插画与图像
-
-- **风格**：平面化的胖乎乎插画。一切形状都充了气：团子、奶滴、云朵、圆角星星、奶油裱花边。没有锐角，没有 3D 渲染，没有玻璃高光。轮廓要么不描（靠色块相接），要么用可可色 2–5px 的圆头软线。
-- **题材**：带腮红的奶团子（圆的、被捏扁的）、奶滴、云朵、星星、毛绒、一杯奶茶。不要画成婴儿用品：奶瓶、奶嘴、婴儿、幼儿园元素都不要。
-- **装框**：永远装在团子形画板（有机圆角）或 32–40px 圆角板里。不要方形硬边，不要出血到画布边缘。一个视图只放一张大插画作为情绪锚点，产品卡里的小团子不算。
-- **只画内联 SVG，不用外链图片**（不用 picsum、不用 Unsplash）。头像用草莓奶底的 SVG 首字或表情。
-- **图标**：2px 描边，圆头圆角，单色（可可棕或红豆沙），20–24px。只有当前激活或主操作的图标才用草莓酱。任何地方都不用 emoji。
-- **插画专用色板**：SVG 里允许写死的色值只有下面这些。标了 token 的与变量同值，没标的是插画专用色，仅出现在 SVG 里：
-
-| 色值 | 名字 | 用途 |
-| :-- | :-- | :-- |
-| `#FFF9F5` | 奶油白 | 高光、奶盖、云朵、奶滴 |
-| `#FFFBFA` | 纯奶白（同 `color.surface`） | 分层示意最外层的奶皮 |
-| `#FBD3DA` | 奶皮粉 | 草莓团子的主体 |
-| `#F6B7C3` | 奶团粉 | 团子暗面、地面、裱花 |
-| `#F29AAC` | 腮红粉 | 腮红、捏痕、深一点的面 |
-| `#FADDE1` | 草莓奶（同 `color.primary-soft`） | 分层示意的奶霜层 |
-| `#B23A55` | 草莓酱（同 `color.primary`） | 果酱心、重点色 |
-| `#FFF4F2` | 奶白（同 `color.on-primary`） | 果酱心上的表情 |
-| `#7E2437` | 烤莓（同 `color.on-primary-soft`） | 草莓系插画里的深色细节 |
-| `#FAECC9` | 蛋黄奶黄（同 `color.accent-soft`） | 布丁团、灯光 |
-| `#FFE9AE` | 奶黄（同 `color.butter`） | 星星填充 |
-| `#E96A92` | 莓果粉（同 `color.berry`） | 莓果、贴纸点缀 |
-| `#C4E7D2` | 薄荷奶绿（同 `color.mint`） | 抹茶口味的团子 |
-| `#8FBFA3` | 抹茶深 | 薄荷元素的暗面 |
-| `#4A2E2B` | 可可棕（同 `color.text`） | 轮廓线与表情 |
-
-SVG 内的渐变与 clipPath 的 id 以 `milky-soft-` 开头。
-
-## 9. 反模式
-
-- 不用 emoji，界面、文案、代码、alt 文本里都不用。
-- 不用衬线做标题（宋体、Times、Georgia 都不行）；不用 Inter、Roboto、system-ui 做身份字体。
-- 不用纯黑；不用纯白做表面；不用冷灰。
-- 不用黑硬边、锐角、锐利硬投影；不用玻璃高光、镜面反光、外发光、渐变文字。按钮顶部一线 inset 受光可以，那是奶皮；光晕不行。
-- 不沿用治愈暖调的柿子橙 `#B5532B` + 蜜色 `#F8E3B5` 组合；不引入第二种与草莓酱抢戏的交互色相。
-- 粉彩永远不做 primary：淡粉只能进 `primary-soft` / `accent-soft`，交互色必须是果酱深色。
-- 装饰色（薄荷奶绿、奶黄、莓果粉）不承载文字，不给它们配 `on-*`。
-- 不画成婴儿用品：奶瓶、奶嘴、婴儿、幼儿园元素都不要。
-- 不要三个等宽卡片并排；不要居中 Hero；不要便当盒式的仪表盘磁贴。
-- 不重叠元素；文字不压图。
-- 不要填充性的界面文字（「向下滚动探索」「上滑查看」）、滚动箭头、跳动的箭头。
-- 不用通用占位名（张三、Acme、Nexus）；不编造统计数据，没有真实数据就用 `[指标]` 占位；不要「关键数据」「用数字说话」这类板块；不要凑整的假数字。
-- 不用「标签 // 年份」这种格式。
-- 不用 AI 味的套话（「赋能」「无缝」「重塑」「引领未来」）；不堆感叹号；不制造紧迫感（「限时」「错过再等一年」）。
-- 标题不加粗（黄油体保持 400）；字重不超过 700。
-- 不用圆形转圈加载；不用光秃秃的汉堡图标；不用 `100vh`（用 `100dvh`）。
-- 回弹不要夸张：过冲只到「觉得软」的程度，不做蹦床；同一屏不要到处都在弹。
+- 严禁手写任何具象简笔画 SVG（团子、笑脸、云朵、奶滴、星芒）。
+- 严禁使用 `ZCOOL QingKe HuangYou`、`Baloo 2`、`Inter`、`Roboto` 或系统默认 UI 字体充当品牌识别字体。
+- 严禁使用纯黑 `#000000`、冷灰（slate/zinc）、纯白 `#FFFFFF` 硬边高光或霓虹外发光。
+- 严禁将低对比度粉彩（`strawberry` / `custard` / `matcha`）直接作为按钮或正文交互色。
+- 严禁套用固定 SaaS 营销模板、假头像证言卡片、虚假性能指标（如 `99.99%`）或 `LABEL // 2026` 格式标签。
+- 严禁在 `example.css` 中编写散落的硬编码 `#hex` 色值，所有颜色必须引用 `DESIGN.md` 生成的 CSS 变量。

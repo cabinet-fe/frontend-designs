@@ -1,13 +1,12 @@
 /*
- * 艺术油画 · 成品示例
- * 只写这个页面专属的版式与插画；按钮、卡片、输入框、菜单等基础组件在 src/ui 里。
- * 规则嵌套在 [data-style='oil-painting'] 下，与其它风格隔离；
- * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量，本地只派生 --gutter、--section、--frame-w。
+ * 艺术油画 · 国家美术馆策展画册美学（光与矿物颜料古典油画特展）
+ * 规则严格嵌套在 [data-style='oil-painting'] 下；
+ * 颜色、字体、间距、圆角、阴影、动效全部消费 DESIGN.md 派生的 CSS 变量，零硬编码色值。
  */
 [data-style='oil-painting'] {
   --gutter: clamp(20px, 4vw, 64px);
   --section: var(--space-section);
-  --frame-w: 12px;
+  --frame-w: 14px;
 
   & .eyebrow {
     color: var(--color-text-muted);
@@ -21,125 +20,81 @@
     margin-inline: auto;
   }
 
-  /* 短段落均衡换行，不留孤字（标题的已在底座里） */
   & :is(p, blockquote) {
     text-wrap: balance;
   }
 
-  & svg {
-    max-width: 100%;
-  }
-
-  /* 画框：深木外框 + 铅白卡纸 + 一圈金线。界面卡复用同一套框法 */
-  & .frame {
-    padding: var(--frame-w);
-    background: var(--color-frame);
-    border-radius: var(--radius-card);
-    box-shadow:
-      var(--shadow-card),
-      inset 0 1px 0 color-mix(in srgb, var(--color-gilt) 28%, transparent),
-      inset 0 -2px 0 color-mix(in srgb, var(--color-burnt) 50%, transparent);
-  }
-
-  & .mat {
+  /* 馆藏印章：纯 CSS 几何画框徽记 */
+  & .brand-seal {
     position: relative;
-    padding: clamp(14px, 2vw, 24px);
-    background: var(--color-surface);
-    box-shadow: inset 0 0 0 1px var(--color-gilt);
+    flex: none;
+    width: 26px;
+    height: 26px;
+    background: var(--color-umber);
+    border-radius: var(--radius-sm);
+    box-shadow:
+      inset 0 0 0 1px var(--color-frame-gold),
+      0 2px 6px color-mix(in srgb, var(--color-inverse) 22%, transparent);
   }
 
-  /* 画芯上的质感：织纹与上光油的反光，只上在画上，不上在界面卡上 */
-  & .frame .mat::before,
-  & .frame .mat::after {
+  & .brand-seal::after {
     content: '';
     position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
+    inset: 6px;
+    background: var(--color-primary);
+    border: var(--border-width) solid var(--color-surface);
   }
 
-  & .frame .mat::before {
-    opacity: var(--effect-weave);
-    background:
-      repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-burnt) 60%, transparent) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-burnt) 60%, transparent) 0 1px, transparent 1px 4px);
-  }
-
-  & .frame .mat::after {
-    background: var(--effect-varnish);
-  }
-
-  & .frame .mat > svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* 画框悬停：上浮、阴影加深、略倾 */
-  & .hero-art:hover .frame,
-  & .artwork:hover .frame {
-    transform: translateY(-4px) rotate(-0.5deg);
-    box-shadow:
-      var(--shadow-float),
-      inset 0 1px 0 color-mix(in srgb, var(--color-gilt) 28%, transparent),
-      inset 0 -2px 0 color-mix(in srgb, var(--color-burnt) 50%, transparent);
-  }
-
-  & .hero-art .frame,
-  & .artwork .frame {
-    transition:
-      transform var(--motion-base) var(--motion-ease),
-      box-shadow var(--motion-base) var(--motion-ease);
-  }
-
-  /* 展签：作品名、画家与年份、尺寸与材质，左缘一条金色色标线 */
-  & .plate {
-    display: grid;
-    gap: 4px;
-    margin-top: var(--space-md);
-    padding: var(--space-md) var(--space-lg);
-    background: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    border-left: 2px solid var(--color-gilt);
-    border-radius: var(--radius-sm);
-  }
-
-  & .plate strong {
-    font: var(--type-h3-weight) var(--type-h3-size) / 1.3 var(--type-h3-font);
-  }
-
-  & .plate span {
-    color: var(--color-text-muted);
-    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
-    overflow-wrap: anywhere;
-  }
-
-  /* 导航 */
+  /* 顶部馆藏目录条与导航 */
   & .nav-wrap {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: var(--color-bg);
+    z-index: 20;
+    background: color-mix(in srgb, var(--color-bg) 94%, var(--color-surface));
     border-bottom: var(--border-width) solid var(--color-border);
+    backdrop-filter: blur(6px);
+  }
+
+  & .nav-topline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-lg);
+    padding-block: 8px;
+    border-bottom: var(--border-width) solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / var(--type-label-caps-line) var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
   }
 
   & .nav {
     display: flex;
     align-items: center;
     gap: var(--space-xl);
-    height: 76px;
+    min-height: 70px;
   }
 
   & .brand {
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
-    font: var(--type-h3-weight) 21px / 1 var(--type-display-font);
+    min-height: 44px;
   }
 
-  & .brand svg {
-    width: 22px;
-    height: 22px;
+  & .brand-text {
+    display: grid;
+    gap: 2px;
+  }
+
+  & .brand-text strong {
+    font: var(--type-h3-weight) 19px / 1.1 var(--type-display-font);
+    letter-spacing: -0.01em;
+  }
+
+  & .brand-text em {
+    color: var(--color-text-muted);
+    font: 400 12px / 1 var(--font-body);
+    font-style: italic;
   }
 
   & .nav-links {
@@ -152,7 +107,10 @@
   }
 
   & .nav-links a {
-    padding-block: var(--space-md);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px;
     color: var(--color-text-muted);
     transition: color var(--motion-fast) var(--motion-ease);
   }
@@ -161,15 +119,16 @@
     color: var(--color-primary);
   }
 
-  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
   & .menu {
     display: none;
     margin-left: auto;
   }
 
   & .menu-link {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
-    padding-block: var(--space-sm);
+    padding-block: var(--space-xs);
     color: var(--color-text-muted);
   }
 
@@ -177,45 +136,47 @@
     margin-top: var(--space-xs);
   }
 
-  /* Hero：左文右画，文字永远落在干净的亚麻底上 */
+  /* Hero 非对称策展分栏 */
   & .hero {
     display: grid;
     grid-template-columns: 5fr 7fr;
     gap: var(--space-2xl);
-    align-items: center;
-    padding-block: var(--space-2xl) var(--section);
+    align-items: start;
+    padding-block: var(--space-xl) var(--section);
+    scroll-margin-top: 112px;
   }
 
   & .hero-copy {
     display: grid;
     gap: var(--space-lg);
-    justify-items: start;
+    justify-items: stretch;
+    min-width: 0;
   }
 
   & .hero-copy > * {
     animation: oil-painting-seep var(--motion-slow) var(--motion-ease) both;
   }
 
-  /* 依次晕开 */
   & .hero-copy > :nth-child(2) {
-    animation-delay: 90ms;
+    animation-delay: 80ms;
   }
 
   & .hero-copy > :nth-child(3) {
-    animation-delay: 180ms;
+    animation-delay: 160ms;
   }
 
   & .hero-copy > :nth-child(4) {
-    animation-delay: 270ms;
+    animation-delay: 240ms;
   }
 
   & .hero-copy > :nth-child(5) {
-    animation-delay: 360ms;
+    animation-delay: 320ms;
   }
 
-  & .hero h1 {
-    font-size: clamp(2.4rem, 5.4vw, 3.4rem);
-    line-height: 1.12;
+  & .hero-title {
+    font-size: clamp(2.5rem, 5vw, var(--type-display-size));
+    line-height: var(--type-display-line);
+    letter-spacing: var(--type-display-tracking);
   }
 
   & .hero .lede {
@@ -223,205 +184,595 @@
     font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
   }
 
-  & .hero-dates {
+  /* 矿物颜料与明暗研究切换器 */
+  & .study-switcher {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  & .switcher-caption {
+    color: var(--color-text-muted);
+  }
+
+  & .study-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  & .study-btn {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-md);
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 52px;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-control);
+    text-align: left;
+    transition:
+      background-color var(--motion-fast) var(--motion-ease),
+      border-color var(--motion-fast) var(--motion-ease),
+      transform var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-fast) var(--motion-ease);
+  }
+
+  & .study-btn:hover {
+    background: var(--color-surface-muted);
+    border-color: var(--color-text-muted);
+  }
+
+  & .study-btn.is-selected {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary-soft);
+    box-shadow: inset 2px 0 0 var(--color-primary);
+  }
+
+  & .study-swatch {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+    border: var(--border-width) solid color-mix(in srgb, var(--color-text) 28%, transparent);
+  }
+
+  & .study-swatch.is-lapis {
+    background: linear-gradient(145deg, var(--color-primary) 45%, var(--color-lapis-deep));
+  }
+
+  & .study-swatch.is-vermeer {
+    background: linear-gradient(145deg, var(--color-ochre) 50%, var(--color-primary));
+  }
+
+  & .study-swatch.is-titian {
+    background: linear-gradient(145deg, var(--color-sienna) 45%, var(--color-carmine-deep));
+  }
+
+  & .study-swatch.is-rembrandt {
+    background: linear-gradient(145deg, var(--color-ochre) 32%, var(--color-umber) 78%);
+  }
+
+  & .study-btn-meta {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  & .study-btn-name {
+    font: var(--type-caption-weight) 14px / 1.25 var(--type-display-font);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  & .study-btn.is-selected .study-btn-name {
+    color: var(--color-on-primary-soft);
+  }
+
+  & .study-btn-code {
+    font: var(--type-label-weight) 11px / 1.2 var(--type-label-font);
+    letter-spacing: 0.04em;
     color: var(--color-text-muted);
     font-variant-numeric: tabular-nums;
   }
 
-  & .hero-art {
-    display: grid;
-    gap: 0;
-    justify-items: stretch;
-    animation: oil-painting-seep var(--motion-slow) var(--motion-ease) 120ms both;
-  }
-
-  /* 画中的光缓慢漂移：全页唯一的常驻微循环，且在滤镜组外 */
-  & .hero-light {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: oil-painting-drift 12s ease-in-out infinite;
-  }
-
-  /* 画廊墙：两大一小，不等宽，错落挂 */
-  & .works {
-    display: grid;
-    gap: var(--space-2xl);
-    padding-block: var(--section);
-    border-top: var(--border-width) solid var(--color-border);
-  }
-
-  & .works-head {
-    display: grid;
-    gap: var(--space-md);
-    justify-items: start;
-    max-width: 560px;
-  }
-
-  & .works-head p:not(.eyebrow) {
-    color: var(--color-text-muted);
-  }
-
-  & .wall {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: var(--space-xl) var(--space-lg);
-  }
-
-  & .artwork {
-    min-width: 0;
-  }
-
-  & .work-1 {
-    grid-column: 1 / span 7;
-  }
-
-  & .work-2 {
-    grid-column: 8 / span 5;
-    margin-top: var(--space-2xl);
-  }
-
-  & .work-3 {
-    grid-column: 2 / span 5;
-  }
-
-  /* 引语卡与第三幅画顶边对齐，填掉右侧空块 */
-  & .wall-note {
-    grid-column: 8 / span 5;
-    grid-row: 2;
-    align-self: start;
-    display: grid;
-    gap: var(--space-sm);
-    padding: var(--space-2xl) var(--space-xl);
-    background: var(--color-accent-soft);
-    color: var(--color-on-accent-soft);
-    border-radius: var(--radius-card);
-    font: var(--type-h3-weight) var(--type-h3-size) / 1.6 var(--type-h3-font);
-  }
-
-  & .wall-note-small {
-    font: var(--type-caption-weight) var(--type-caption-size) / 1.6 var(--type-caption-font);
-  }
-
-  /* 导览与门票：4/8 分栏，界面卡装在画框里 */
-  & .tickets {
-    display: grid;
-    grid-template-columns: 4fr 8fr;
-    gap: var(--space-2xl);
-    align-items: start;
-    padding-block: var(--section);
-    border-top: var(--border-width) solid var(--color-border);
-    scroll-margin-top: 96px;
-  }
-
-  & .tickets-head {
-    display: grid;
-    gap: var(--space-md);
-    justify-items: start;
-  }
-
-  & .tickets-head p:not(.eyebrow) {
-    color: var(--color-text-muted);
-  }
-
-  & .hall-card.ui-card {
-    border: 0;
-  }
-
-  & .hall-mat {
-    display: grid;
-    gap: var(--space-lg);
-    padding: clamp(20px, 3vw, 36px);
-  }
-
-  & .hall-top {
+  & .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-md) var(--space-xl);
+    gap: var(--space-md) var(--space-lg);
   }
 
-  /* 标签页按钮垫到 44px 触控高度 */
-  & .hall-tabs button {
-    padding-block: var(--space-md);
-  }
-
-  & .hall-top .ui-alert {
-    flex: 1 1 260px;
-  }
-
-  & .hall-pane {
-    display: grid;
-    gap: var(--space-lg);
-  }
-
-  & .hall-rooms {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-  }
-
-  & .hall-progress {
-    display: grid;
-    gap: var(--space-sm);
-    max-width: 460px;
-  }
-
-  & .hall-progress p {
-    color: var(--color-text-muted);
-  }
-
-  & .hall-tours {
-    display: grid;
-    gap: var(--space-md);
-  }
-
-  & .hall-tours li {
+  & .hero-dates {
     display: grid;
     gap: 2px;
-    padding-left: var(--space-md);
-    border-left: 2px solid var(--color-ochre);
-  }
-
-  & .hall-tours strong {
-    font: var(--type-h3-weight) var(--type-h3-size) / 1.4 var(--type-h3-font);
-  }
-
-  & .hall-tours span {
     color: var(--color-text-muted);
-    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
-    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
   }
 
-  & .hall-fare {
+  /* 古典色域光影画框 */
+  & .hero-stage {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+    animation: oil-painting-seep var(--motion-slow) var(--motion-ease) 100ms both;
+  }
+
+  & .frame {
+    padding: var(--frame-w);
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--color-frame-gold) 18%, var(--color-umber)), var(--color-umber) 52%, color-mix(in srgb, var(--color-inverse) 40%, var(--color-umber)));
+    border-radius: var(--radius-card);
+    box-shadow:
+      var(--shadow-card),
+      inset 0 1px 0 color-mix(in srgb, var(--color-frame-gold) 45%, transparent),
+      inset 0 -2px 0 color-mix(in srgb, var(--color-inverse) 65%, transparent);
+    transition:
+      transform var(--motion-base) var(--motion-ease),
+      box-shadow var(--motion-base) var(--motion-ease);
+  }
+
+  & .hero-stage:hover .frame {
+    transform: translateY(-3px);
+    box-shadow:
+      var(--shadow-float),
+      inset 0 1px 0 color-mix(in srgb, var(--color-frame-gold) 50%, transparent),
+      inset 0 -2px 0 color-mix(in srgb, var(--color-inverse) 65%, transparent);
+  }
+
+  & .mat {
+    position: relative;
+    padding: clamp(14px, 2.2vw, 24px);
+    background: var(--color-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--color-frame-gold),
+      inset 0 0 0 5px var(--color-surface),
+      inset 0 0 0 6px color-mix(in srgb, var(--color-border) 80%, transparent);
+  }
+
+  /* 四组研究色域的物理罩染变量映射 */
+  & .hero-stage[data-study='lapis'] {
+    --glaze-base: var(--color-lapis-deep);
+    --glaze-upper: var(--color-primary);
+    --glaze-lower: var(--color-prussian-deep);
+    --glaze-impasto: var(--color-surface);
+    --glaze-glow: var(--color-primary-soft);
+    --glaze-beam-x: 28%;
+    --glaze-beam-y: 22%;
+  }
+
+  & .hero-stage[data-study='vermeer'] {
+    --glaze-base: var(--color-prussian-deep);
+    --glaze-upper: var(--color-ochre);
+    --glaze-lower: var(--color-primary);
+    --glaze-impasto: var(--color-surface);
+    --glaze-glow: var(--color-accent-soft);
+    --glaze-beam-x: 20%;
+    --glaze-beam-y: 28%;
+  }
+
+  & .hero-stage[data-study='titian'] {
+    --glaze-base: var(--color-carmine-deep);
+    --glaze-upper: var(--color-sienna);
+    --glaze-lower: var(--color-umber);
+    --glaze-impasto: var(--color-ochre);
+    --glaze-glow: var(--color-frame-gold);
+    --glaze-beam-x: 74%;
+    --glaze-beam-y: 24%;
+  }
+
+  & .hero-stage[data-study='rembrandt'] {
+    --glaze-base: var(--color-inverse);
+    --glaze-upper: var(--color-umber);
+    --glaze-lower: var(--color-verdigris);
+    --glaze-impasto: var(--color-ochre);
+    --glaze-glow: var(--color-accent-soft);
+    --glaze-beam-x: 46%;
+    --glaze-beam-y: 34%;
+  }
+
+  /* 画芯：五层纯 CSS 油画罩染 + 亚麻织纹 + 上光暗角 */
+  & .glaze-canvas {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: var(--glaze-base);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-umber) 70%, transparent);
+    transition: background-color var(--motion-slow) var(--motion-ease);
+  }
+
+  & .glaze-canvas > div {
+    position: absolute;
+    inset: 0;
+    transition:
+      opacity var(--motion-slow) var(--motion-ease),
+      background var(--motion-slow) var(--motion-ease),
+      transform var(--motion-slow) var(--motion-ease);
+  }
+
+  /* 第 1 层：塞浦路斯生赭/亚麻底漆 */
+  & .glaze-imprimatura {
+    background:
+      radial-gradient(ellipse 95% 80% at 50% 45%, color-mix(in srgb, var(--color-ochre) 28%, var(--glaze-base)) 0%, var(--glaze-base) 88%);
+  }
+
+  /* 第 2 层：上方宽幅 Rothko 式罩染色域（边缘柔化晕开） */
+  & .glaze-field-upper {
+    inset: 7% 8% 36% 8%;
+    border-radius: var(--radius-sm);
+    background:
+      radial-gradient(ellipse 88% 78% at 48% 52%, color-mix(in srgb, var(--glaze-upper) 92%, transparent) 0%, color-mix(in srgb, var(--glaze-upper) 58%, transparent) 62%, transparent 94%),
+      linear-gradient(172deg, color-mix(in srgb, var(--glaze-upper) 68%, transparent), color-mix(in srgb, var(--glaze-base) 22%, transparent));
+    filter: blur(8px);
+    opacity: 0.94;
+  }
+
+  /* 第 3 层：下方厚重矿物质感色块 */
+  & .glaze-field-lower {
+    inset: 52% 9% 8% 9%;
+    border-radius: var(--radius-sm);
+    background:
+      radial-gradient(ellipse 92% 84% at 52% 48%, color-mix(in srgb, var(--glaze-lower) 90%, transparent) 0%, color-mix(in srgb, var(--glaze-base) 76%, transparent) 72%, transparent 98%);
+    filter: blur(7px);
+    opacity: 0.92;
+  }
+
+  /* 第 4 层：明暗交界厚涂高光带（Impasto） */
+  & .glaze-impasto {
+    inset: 38% 12% 46% 12%;
+    background:
+      radial-gradient(ellipse 75% 65% at var(--glaze-beam-x) 55%, color-mix(in srgb, var(--glaze-impasto) 52%, transparent) 0%, color-mix(in srgb, var(--glaze-glow) 22%, transparent) 48%, transparent 82%);
+    filter: blur(10px);
+    mix-blend-mode: screen;
+    opacity: 0.82;
+  }
+
+  /* 第 5 层：唯一缓慢漂移的展厅斜射天光 */
+  & .glaze-light-beam {
+    background:
+      radial-gradient(circle at var(--glaze-beam-x) var(--glaze-beam-y), color-mix(in srgb, var(--glaze-glow) 40%, transparent) 0%, color-mix(in srgb, var(--glaze-glow) 12%, transparent) 38%, transparent 72%);
+    animation: oil-painting-drift 14s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* 亚麻织纹 + 上光油反光 + 内框暗角 */
+  & .glaze-surface-textures {
+    pointer-events: none;
+    background:
+      var(--effect-varnish),
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-surface) 8%, transparent) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-umber) 14%, transparent) 0 1px, transparent 1px 4px);
+    box-shadow: var(--effect-vignette);
+  }
+
+  & .glaze-stamp {
+    inset: auto var(--space-md) var(--space-sm) var(--space-md);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    color: color-mix(in srgb, var(--color-on-inverse) 72%, transparent);
+    font: var(--type-label-caps-weight) 10px / 1.2 var(--type-label-font);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  /* 黄铜质感展牌 */
+  & .brass-plaque {
+    position: relative;
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--color-surface) 35%, var(--color-brass-surface)), var(--color-brass-surface) 56%, color-mix(in srgb, var(--color-ochre) 24%, var(--color-brass-surface)));
+    border: var(--border-width) solid var(--color-brass-border);
+    border-radius: var(--radius-sm);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-surface) 65%, transparent),
+      inset 0 0 0 3px color-mix(in srgb, var(--color-brass-border) 18%, transparent),
+      0 8px 22px -14px color-mix(in srgb, var(--color-inverse) 32%, transparent);
+  }
+
+  & .plaque-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  & .plaque-kicker {
+    color: var(--color-on-accent-soft);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1.3 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .plaque-title {
+    margin-top: 4px;
+    font: var(--type-h2-weight) clamp(22px, 2.4vw, var(--type-h2-size)) / 1.25 var(--type-display-font);
+    color: var(--color-text);
+  }
+
+  & .plaque-title em {
+    margin-left: var(--space-sm);
+    color: var(--color-text-muted);
+    font: 400 16px / 1.2 var(--font-display);
+    font-style: italic;
+  }
+
+  & .plaque-note {
+    color: var(--color-text);
+  }
+
+  & .formula-panel {
+    display: grid;
+    gap: var(--space-sm);
     padding-top: var(--space-md);
-    border-top: var(--border-width) solid var(--color-border);
-    color: var(--color-text-muted);
-    overflow-wrap: anywhere;
+    border-top: var(--border-width) solid color-mix(in srgb, var(--color-brass-border) 55%, transparent);
   }
 
-  /* 到访：表头文案在左，场次表在右 */
-  & .visit {
+  & .formula-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-md);
+  }
+
+  & .formula-tech {
+    color: var(--color-on-accent-soft);
+  }
+
+  & .formula-list {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  & .formula-item {
+    display: grid;
+    gap: 5px;
+  }
+
+  & .formula-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-md);
+    font-size: 13px;
+  }
+
+  & .formula-name-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-sm);
+    min-width: 0;
+  }
+
+  & .formula-origin {
+    color: var(--color-text-muted);
+    font: 400 12px / 1.2 var(--font-body);
+    font-style: italic;
+  }
+
+  & .formula-ratio {
+    font: var(--type-label-weight) 12px / 1 var(--type-label-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+
+  & .pigment-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-sm);
+    border: var(--border-width) solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  }
+
+  & .formula-bar {
+    height: 6px;
+    background: color-mix(in srgb, var(--color-surface) 65%, var(--color-surface-strong));
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  & .formula-fill {
+    display: block;
+    height: 100%;
+    transition: width var(--motion-base) var(--motion-ease);
+  }
+
+  & .is-primary {
+    background: var(--color-primary);
+  }
+
+  & .is-umber {
+    background: var(--color-umber);
+  }
+
+  & .is-surface {
+    background: var(--color-surface);
+  }
+
+  & .is-ochre {
+    background: var(--color-ochre);
+  }
+
+  & .is-sienna {
+    background: var(--color-sienna);
+  }
+
+  & .is-carmine {
+    background: var(--color-carmine-deep);
+  }
+
+  & .is-gold {
+    background: var(--color-frame-gold);
+  }
+
+  & .is-verdigris {
+    background: var(--color-verdigris);
+  }
+
+  /* 罩染工艺策展解析 */
+  & .glazing {
     display: grid;
     grid-template-columns: 5fr 7fr;
     gap: var(--space-2xl);
     align-items: start;
     padding-block: var(--section);
     border-top: var(--border-width) solid var(--color-border);
-    scroll-margin-top: 96px;
+    scroll-margin-top: 112px;
   }
 
-  & .visit-head {
+  & .glazing-intro {
     display: grid;
     gap: var(--space-md);
     justify-items: start;
   }
 
-  & .visit-head p:not(.eyebrow) {
+  & .glazing-lede {
     color: var(--color-text-muted);
-    overflow-wrap: anywhere;
+  }
+
+  & .glazing-quote {
+    display: grid;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-accent-soft);
+    color: var(--color-on-accent-soft);
+    border-left: 2px solid var(--color-frame-gold);
+    border-radius: var(--radius-card);
+  }
+
+  & .glazing-quote blockquote {
+    font: 500 17px / 1.65 var(--font-body);
+  }
+
+  & .glazing-quote cite {
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.4 var(--font-body);
+    font-style: normal;
+  }
+
+  & .glazing-plates {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  & .glazing-plate {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .plate-index {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--color-surface-muted);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: var(--type-label-weight) 14px / 1 var(--type-label-font);
+    color: var(--color-text);
+  }
+
+  & .plate-body {
+    display: grid;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  & .plate-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  & .plate-body p {
+    color: var(--color-text-muted);
+  }
+
+  /* 展厅目录与光检档案 */
+  & .catalog {
+    display: grid;
+    gap: var(--space-xl);
+    padding-block: var(--section);
+    border-top: var(--border-width) solid var(--color-border);
+    scroll-margin-top: 112px;
+  }
+
+  & .catalog-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-lg) var(--space-2xl);
+  }
+
+  & .catalog-status {
+    min-width: min(100%, 340px);
+    flex: 0 1 360px;
+  }
+
+  & .status-meter {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  & .status-meter-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    align-items: baseline;
+  }
+
+  & .status-value {
+    font: var(--type-label-weight) 12px / 1 var(--type-label-font);
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .catalog-ledger {
+    display: grid;
+    gap: var(--space-lg);
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .ledger-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-xl);
+  }
+
+  & .ledger-tabs button {
+    min-height: 44px;
+    padding-block: var(--space-sm);
+  }
+
+  & .ledger-toolbar .ui-alert {
+    flex: 1 1 320px;
   }
 
   & .table-scroll {
@@ -430,100 +781,131 @@
   }
 
   & .table-scroll .ui-table {
-    min-width: 540px;
+    min-width: 660px;
   }
 
-  /* 艺评：斜体引言 */
-  & .review {
-    display: grid;
-    padding-block: var(--section);
-    border-top: var(--border-width) solid var(--color-border);
+  & .table-scroll .ui-table td {
+    font-variant-numeric: tabular-nums;
   }
 
-  & .review-card {
-    display: grid;
-    gap: var(--space-lg);
-    justify-items: center;
-    max-width: 780px;
-    margin-inline: auto;
-    padding: var(--space-xl) var(--space-lg);
-    text-align: center;
-  }
-
-  & .review-card::before {
-    content: '';
-    width: 48px;
-    height: 2px;
-    background: var(--color-gilt);
-  }
-
-  /* 引言：中文一律正体，层级靠字号、引号与颜色；斜体只给拉丁字母 */
-  & .review-card blockquote {
-    font: var(--type-lede-weight) clamp(19px, 2vw, 22px) / 1.7 var(--type-lede-font);
-  }
-
-  & .review-card figcaption {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    color: var(--color-text-muted);
-    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
-  }
-
-  /* 预约：一面深色的墙 */
-  & .cta {
+  /* 典藏预约墙 */
+  & .booking {
     padding-block: 0 var(--section);
-    scroll-margin-top: 96px;
+    scroll-margin-top: 112px;
   }
 
-  & .cta-wall {
+  & .booking-wall {
     display: grid;
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: 6fr 6fr;
     gap: var(--space-2xl);
-    align-items: center;
-    padding: clamp(2.5rem, 6vw, 4.5rem);
+    align-items: start;
+    padding: clamp(28px, 5vw, 56px);
     background: var(--color-inverse);
     color: var(--color-on-inverse);
     border-radius: var(--radius-card);
     box-shadow:
       var(--shadow-float),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-gilt) 35%, transparent);
+      inset 0 0 0 1px color-mix(in srgb, var(--color-frame-gold) 45%, transparent);
   }
 
-  & .cta-head {
+  & .booking-copy {
     display: grid;
     gap: var(--space-md);
-    justify-items: start;
   }
 
-  & .cta-wall :is(.eyebrow, p) {
-    color: color-mix(in srgb, var(--color-on-inverse) 76%, transparent);
+  & .booking-wall .eyebrow {
+    color: var(--color-frame-gold);
   }
 
-  & .cta-wall .ui-field :is(.ui-field-label, .ui-field-helper) {
-    color: color-mix(in srgb, var(--color-on-inverse) 76%, transparent);
+  & .booking-desc {
+    color: color-mix(in srgb, var(--color-on-inverse) 82%, transparent);
   }
 
-  & .cta-form {
+  & .booking-facts {
     display: grid;
     gap: var(--space-md);
+    margin-top: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: var(--border-width) solid color-mix(in srgb, var(--color-frame-gold) 35%, transparent);
+  }
+
+  & .booking-facts dt {
+    color: color-mix(in srgb, var(--color-on-inverse) 72%, transparent);
+    font: var(--type-label-weight) var(--type-label-size) / 1.3 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .booking-facts dd {
+    margin-top: 4px;
+    color: var(--color-on-inverse);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--font-body);
+  }
+
+  & .booking-form {
+    display: grid;
+    gap: var(--space-lg);
     padding-left: var(--space-2xl);
-    border-left: var(--border-width) solid color-mix(in srgb, var(--color-gilt) 35%, transparent);
+    border-left: var(--border-width) solid color-mix(in srgb, var(--color-frame-gold) 35%, transparent);
   }
 
-  & .cta-form .ui-btn {
-    justify-self: start;
+  & .booking-wall .ui-field-label,
+  & .booking-wall .ui-field-helper {
+    color: color-mix(in srgb, var(--color-on-inverse) 84%, transparent);
   }
 
-  & .cta-toast {
+  & .booking-wall .ui-field-error {
+    color: var(--color-danger-soft);
+  }
+
+  & .slot-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  & .slot-fieldset legend {
+    color: color-mix(in srgb, var(--color-on-inverse) 84%, transparent);
+  }
+
+  & .slot-options {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .booking-wall .ui-check {
+    min-height: 44px;
+    color: var(--color-on-inverse);
+  }
+
+  & .booking-submit .ui-btn {
+    background: var(--color-ochre);
+    color: var(--color-inverse);
+  }
+
+  & .booking-submit .ui-btn:hover {
+    background: var(--color-accent-soft);
+  }
+
+  & .booking-toast {
     position: fixed;
-    inset-block-end: 32px;
+    inset-block-end: 28px;
     inset-inline: 0;
-    z-index: 30;
+    z-index: 40;
     width: max-content;
     max-width: calc(100vw - 2 * var(--gutter));
     margin-inline: auto;
+    border: var(--border-width) solid var(--color-frame-gold);
     animation: oil-painting-toast-in var(--motion-base) var(--motion-ease);
+  }
+
+  & .toast-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-ochre);
   }
 
   /* 页脚 */
@@ -531,7 +913,7 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: var(--space-lg) var(--space-2xl);
-    padding-block: var(--space-2xl) 0;
+    padding-block: var(--space-2xl);
     border-top: var(--border-width) solid var(--color-border);
   }
 
@@ -548,7 +930,7 @@
   & .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--space-lg);
+    gap: var(--space-xs) var(--space-lg);
     font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
     letter-spacing: var(--type-label-tracking);
   }
@@ -565,41 +947,31 @@
     color: var(--color-primary);
   }
 
-  & .footer-note {
+  & .footer-colophon {
     grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-lg);
     padding-top: var(--space-md);
     border-top: var(--border-width) solid var(--color-border);
     color: var(--color-text-muted);
     overflow-wrap: anywhere;
   }
 
-  & .colophon {
-    padding-block: var(--space-lg) var(--space-2xl);
-    color: var(--color-text-muted);
-    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
-  }
-
-  @media (min-width: 960px) {
-    & .hero {
-      min-height: min(88dvh, 860px);
-    }
-  }
-
   @media (max-width: 960px) {
-    & .tickets,
-    & .visit {
+    & .hero,
+    & .glazing,
+    & .booking-wall {
       grid-template-columns: 1fr;
       gap: var(--space-xl);
     }
 
-    & .cta-wall {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-    }
-
-    & .cta-form {
+    & .booking-form {
       padding-left: 0;
+      padding-top: var(--space-xl);
       border-left: 0;
+      border-top: var(--border-width) solid color-mix(in srgb, var(--color-frame-gold) 35%, transparent);
     }
   }
 
@@ -612,42 +984,26 @@
     & .menu {
       display: block;
     }
-
-    & .hero {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-      padding-block: var(--space-xl) var(--section);
-    }
-
-    & .wall {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-    }
-
-    & .work-1,
-    & .work-2,
-    & .work-3,
-    & .wall-note {
-      grid-column: 1 / -1;
-      grid-row: auto;
-      margin-top: 0;
-    }
   }
 
   @media (max-width: 600px) {
     & {
-      --section: clamp(3.5rem, 10vw, 5rem);
+      --section: clamp(3.5rem, 10vw, 4.75rem);
       --frame-w: 9px;
     }
 
-    & .hero .ui-btn,
-    & .hall-pane .ui-btn,
-    & .cta-form .ui-btn {
+    & .study-grid {
+      grid-template-columns: 1fr;
+    }
+
+    & .hero-actions .ui-btn,
+    & .booking-submit .ui-btn {
       width: 100%;
     }
 
-    & .hall-mat {
-      padding: var(--space-lg);
+    & .glazing-plate {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
     }
 
     & .footer {
@@ -665,13 +1021,13 @@
 
 @keyframes oil-painting-drift {
   50% {
-    transform: translate(14px, -10px) scale(1.05);
+    transform: translate(10px, -8px) scale(1.04);
   }
 }
 
 @keyframes oil-painting-toast-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
 }

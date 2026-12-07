@@ -1,53 +1,57 @@
 ---
 name: 青橙电影感
 en: Teal & Orange
-summary: 阴影是青的，光是橙的。像一帧刚下映的电影。
+summary: 阴影是石油青，光束是钠灯琥珀。像一帧 2.39:1 变形宽银幕电影与调色台。
 order: 12
 dial:
   density: 5
   variance: 6
   motion: 6
 color:
-  bg: '#0A1418'
-  void: '#060D11'
-  surface: '#101F25'
-  surface-muted: '#16292F'
-  surface-strong: '#203840'
-  text: '#E9F2F2'
-  text-muted: '#96ADB2'
-  text-faint: '#5F7A80'
-  border: '#1D333A'
-  border-glow: '#35555E'
-  teal: '#45CFC9'
-  primary: '#EC8F3F'
-  on-primary: '#0D2129'
-  primary-hover: '#F7A85C'
-  primary-soft: '#3A2517'
-  on-primary-soft: '#F5A45D'
-  accent-soft: '#123037'
-  on-accent-soft: '#55D6CF'
-  success: '#4FAE8F'
-  danger: '#E5605C'
-  danger-soft: '#3A1D1E'
-  on-danger-soft: '#F29892'
-  inverse: '#E9F2F2'
-  on-inverse: '#0D2129'
+  bg: '#071014'
+  letterbox: '#04080A'
+  surface: '#0D1B22'
+  surface-muted: '#122630'
+  surface-strong: '#193542'
+  border: '#234654'
+  border-glow: '#356476'
+  text: '#EBF3F4'
+  text-muted: '#93B2BA'
+  text-faint: '#5B7A84'
+  primary: '#F08B33'
+  on-primary: '#140B04'
+  primary-hover: '#FFA24D'
+  primary-soft: '#311D0C'
+  on-primary-soft: '#FFC48C'
+  teal: '#35C4BD'
+  teal-bright: '#7EE0DA'
+  accent-soft: '#0F2E36'
+  on-accent-soft: '#7EE0DA'
+  amber-beam: 'rgb(240 139 51 / 0.24)'
+  amber-hot: 'rgb(255 162 77 / 0.42)'
+  teal-flare: 'rgb(53 196 189 / 0.36)'
+  teal-mist: 'rgb(126 224 218 / 0.16)'
+  success: '#48C996'
+  danger: '#EB6A5B'
+  danger-soft: '#361614'
+  on-danger-soft: '#FFB8AF'
+  inverse: '#EBF3F4'
+  on-inverse: '#071014'
 font:
-  display: Bebas Neue, Noto Sans SC Variable, PingFang SC, Microsoft YaHei, sans-serif
-  body: Barlow, PingFang SC, Noto Sans SC Variable, Noto Sans SC, Microsoft YaHei, sans-serif
-  label: Barlow Condensed, PingFang SC, Noto Sans SC Variable, Microsoft YaHei, sans-serif
+  display: "'Bebas Neue', 'Oswald Variable', 'Noto Sans SC Variable', sans-serif"
+  body: "'Barlow', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
+  label: "'Barlow Condensed', 'IBM Plex Mono', 'Noto Sans SC Variable', sans-serif"
 type:
-  display: { font: display, size: 68px, weight: 900, line: 72px, tracking: 0.02em }
-  poster: { font: display, size: 88px, weight: 900, line: 92px, tracking: 0.08em }
-  h1: { font: display, size: 44px, weight: 900, line: 50px, tracking: 0.02em }
-  h2: { font: display, size: 30px, weight: 900, line: 36px, tracking: 0.03em }
-  h3: { font: display, size: 20px, weight: 900, line: 26px, tracking: 0.02em }
-  lede: { font: body, size: 18px, weight: 400, line: 30px }
-  body: { font: body, size: 16px, weight: 400, line: 28px }
-  caption: { font: body, size: 14px, weight: 400, line: 22px }
-  label: { font: label, size: 14px, weight: 600, line: 20px, tracking: 0.12em }
-  label-caps: { font: label, size: 12px, weight: 600, line: 16px, tracking: 0.2em }
-  billing: { font: label, size: 13px, weight: 500, line: 18px, tracking: 0.08em }
+  display: { font: display, size: 80px, weight: 700, line: 0.96, tracking: 0.04em }
+  h1: { font: display, size: 48px, weight: 700, line: 1.06, tracking: 0.02em }
+  h2: { font: display, size: 30px, weight: 700, line: 1.18, tracking: 0.02em }
+  h3: { font: display, size: 20px, weight: 700, line: 1.3 }
+  lede: { font: body, size: 18px, weight: 400, line: 1.62 }
+  body: { font: body, size: 16px, weight: 400, line: 1.68 }
+  caption: { font: body, size: 14px, weight: 400, line: 1.55 }
+  label: { font: label, size: 13px, weight: 600, line: 1.2, tracking: 0.08em }
+  label-caps: { font: label, size: 11px, weight: 600, line: 1.2, tracking: 0.18em }
+  billing: { font: label, size: 12px, weight: 500, line: 1.45, tracking: 0.1em }
 space:
   xs: 4px
   sm: 8px
@@ -55,19 +59,20 @@ space:
   lg: 24px
   xl: 32px
   2xl: 48px
-  section: clamp(4rem, 10vw, 7rem)
+  section: clamp(4rem, 9vw, 6.5rem)
 radius:
   sm: 2px
   md: 3px
   lg: 4px
+  xl: 6px
   field: 3px
   control: 3px
-  card: 4px
+  card: 3px
 border:
   width: 1px
 shadow:
-  card: '0 16px 40px -20px rgba(2, 8, 11, 0.8)'
-  float: '0 24px 64px -24px rgba(2, 8, 11, 0.9)'
+  card: '0 18px 44px -22px rgba(4, 8, 10, 0.85)'
+  float: '0 26px 68px -26px rgba(4, 8, 10, 0.92)'
 control:
   height: 48px
   height-sm: 40px
@@ -77,8 +82,8 @@ control:
   focus-offset: 3px
   label-transform: uppercase
 effect:
-  grain: 0.08
-  vignette: 0.55
+  grain: '0.08'
+  vignette: '0.58'
 motion:
   fast: 180ms
   base: 320ms
@@ -88,201 +93,123 @@ motion:
 
 # 青橙电影感 · Teal & Orange
 
-> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
+> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明这套电影调色与宽银幕界面的建立方式。
 
 ## 1. 氛围与气质
 
-一间午夜场的放映厅。银幕上是一部讲江边小城的悬疑片：阴影调成了青，路灯和高光是钠灯的橙，画面上下压着黑边，字幕是压缩体的大写字母。这套风格要做的就是那帧画面：暗部沉得住，光落得准，像好莱坞商业片的调色，而不是一张扁平的深色主题皮肤。
+深夜的 DI 调色间与 IMAX 巨幕放映厅。银幕上下压着深沉的 `letterbox` 黑遮幅，暗部沉进石油深青里，高光与路灯光束是高压钠灯的琥珀橙，变形镜头拉出水平切穿银幕的冷青光学炫光。界面不追求轻盈的卡片，而是像精密的胶片监视器与放映片门，用明度级差、1px 结构线和克制的光学层建立秩序。
 
-关键词：宽银幕、调色、钠灯、霓虹、雨夜、克制、大片感。
+关键词：2.39:1 变形宽银幕、青橙分光、钠灯琥珀、光学炫光、胶片颗粒、硬朗压缩字。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
-| 密度 | 5 / 10 | 信息有骨架，留白有分寸。一屏一个主角色（一段梗概、一张剧照、一张票根），周围是暗场 |
-| 变化 | 6 / 10 | 剪辑感。分栏 7/5 交错、剧照大小不一、字幕条压在画面下三分之一，拒绝均匀的卡片阵列 |
-| 动效 | 6 / 10 | 镜头语言：标题缓慢推近（Ken Burns）、光晕横扫、字幕条上移。600ms 级的 ease-out，从不弹跳 |
+| 密度 | 5 / 10 | 画面克制、留出暗场呼吸；调色控制台与购票台参数紧凑有序 |
+| 变化 | 6 / 10 | 2.39:1 宽幅银幕、7/5 非对称调色台与双栏排版、底部密排演职员表 |
+| 动效 | 6 / 10 | 镜头推近（Ken Burns）、水平变形眩光横扫、调色预设平稳过渡，绝不弹跳 |
 
-**深色，但不是灰暗。** 底色是深青而不是黑灰，明暗之间永远带着一点海的冷。橙色的光只落在该落的地方：一个主按钮、一盏路灯、一个选中态。画面里的亮部靠对比说话，界面里的层级靠「提亮一档」说话——surface 比 bg 亮一级，surface-muted 再亮一级，像洗印时的层次。
+**深青底色，而非死黑。** 画布底色 `#071014` 带着石油深青的冷意，遮幅黑边 `#04080A` 用作画幅边界。所有 UI 表面按洗印密度逐档提亮：`surface` (`#0D1B22`) → `surface-muted` (`#122630`) → `surface-strong` (`#193542`)，以此拉开空间层次。
 
-**材质隐喻：胶片。** 颗粒（`effect.grain`）铺满全页，暗角（`effect.vignette`）把视线推向画面中央。没有玻璃拟态，没有高光渐变按钮，没有彩色投影。发光只属于画面里的光源（霓虹灯、路灯、银幕），不属于 UI。
-
-**语气。** 冷峻、克制、有画面感。短句，名词多形容词少，像分场大纲而不像广告词。不用感叹号，不催促，不煽情。片名和数字用压缩体大写，正文安静地铺在暗部里。
+**材质隐喻：35mm 胶片与变形镜头。** 细腻的胶片颗粒（`effect.grain: 0.08`）与暗角（`effect.vignette: 0.58`）压在全页基底上；光学高光（钠灯斜光束与青色水平 flare）只用于银幕视窗和调色监视器内部，不滥用于普通操作按钮。
 
 ## 2. 色彩
 
-整套色板只有一个戏剛建构：青做暗部与环境，橙做光与动作。其余颜色都是这两个色相的深浅变化，外加一支为剧情准备的红。
+青负责空间、阴影与监视器读数；橙负责行动、高亮与物理交互。两极之外只保留必要的状态色。
 
-**画布与层次（深青的中性色）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.bg` | 深夜青 | `#0A1418` | 页面画布。全系统第二深的颜色，一切暗部从这里开始 |
-| `color.void` | 幕布黑 | `#060D11` | 比 bg 更深的「黑边」：宽银幕 letterbox、暗角、剪影。只做环境，不放文字、不做交互 |
-| `color.surface` | 青黑 | `#101F25` | 卡片、输入框、浮起的表面。比 bg 亮一档，用它区分「画面」和「界面」 |
-| `color.surface-muted` | 湿石青 | `#16292F` | 悬停态、表头、安静的凹槽 |
-| `color.surface-strong` | 雾堤青 | `#203840` | 填充型输入、默认标签、骨架屏、进度轨道。深色主题里最亮的表面 |
-| `color.border` | 青线 | `#1D333A` | 1px 结构线：边框、分割线、画面框 |
-| `color.border-glow` | 辉线 | `#35555E` | 亮一档的青线，给需要被「点亮」的边框：悬停的画面框、眉标下的细线 |
-| `color.text-faint` | 暗青灰 | `#5F7A80` | 占位符、禁用、纯装饰的文字。对 bg 只有 4.1:1，低于 4.5 是有意的：凡是需要读的内容都不要用它 |
-| `color.text-muted` | 青灰 | `#96ADB2` | 次级文字、说明、演职员表的角色名 |
-| `color.text` | 冷白 | `#E9F2F2` | 主文字。冷白偏青，不是纯白，像银幕高光 |
-
-**动作：钠灯橙（唯一的交互色）**
+**画布与银幕中性色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 钠灯橙 | `#EC8F3F` | 主按钮、链接、选中态、焦点环、进度填充。路灯同款的高压钠灯色，对 bg 7.6:1 |
-| `color.on-primary` | 深海青 | `#0D2129` | 钠灯橙上的文字与图标。用最深的青而不用黑，和底色同一血脉 |
-| `color.primary-hover` | 亮钠橙 | `#F7A85C` | 主按钮悬停提亮，像灯芯烧得更旺，没有光晕 |
-| `color.primary-soft` | 烬橙底 | `#3A2517` | 深一档的橙底容器：柔和按钮、选中行、info 提示条 |
-| `color.on-primary-soft` | 琥珀亮橙 | `#F5A45D` | 烬橙底上的亮字。深底配亮字，是这个深色主题里 soft 容器的通用语法 |
+| `color.bg` | 石油深青黑 | `#071014` | 主画布底色 |
+| `color.letterbox` | 遮幅黑 | `#04080A` | 宽银幕上下遮幅与片门深暗衬底 |
+| `color.surface` | 深海青黑 | `#0D1B22` | 卡片、控制台面板、输入框底色 |
+| `color.surface-muted` | 潮汐暗青 | `#122630` | 表头、悬停容器、监视器控制台内槽 |
+| `color.surface-strong` | 深潜青 | `#193542` | 轨道、默认标签、激活外框衬底 |
+| `color.border` | 钢青线 | `#234654` | 1px 结构边线与片门框线 |
+| `color.border-glow` | 辉青线 | `#356476` | 监视器高亮框线、安全框辅助线 |
+| `color.text` | 银屏冷白 | `#EBF3F4` | 主标题、核心正文、银幕亮字 |
+| `color.text-muted` | 雾青灰 | `#93B2BA` | 次级文案、时间码说明、演职员名字 |
+| `color.text-faint` | 暗礁灰 | `#5B7A84` | 占位符、演职员职务小字、纯辅助刻线 |
 
-**环境：霓虹青（只做画面与点缀，不做交互）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.teal` | 霓虹青 | `#45CFC9` | 亮青，画面里的霓虹招牌、监控屏、eyebrow 小标、时间戳。做文字时对 bg 9.8:1，可以直接读；但它是装饰声部，永远不做按钮和链接 |
-| `color.accent-soft` | 深潭青 | `#123037` | 深一档的青底容器：高亮标签、进度示例、青色面板 |
-| `color.on-accent-soft` | 潭光青 | `#55D6CF` | 深潭青上的亮青文字 |
-
-**状态：航标绿与信号红**
+**交互主色：钠灯琥珀橙**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.success` | 航标绿 | `#4FAE8F` | 成功。青绿同族，像夜航时右侧的航标 |
-| `color.danger` | 信号红 | `#E5605C` | 错误与危险操作的文字。比钠灯橙更红、更短促，两者不许混用 |
-| `color.danger-soft` | 暗红底 | `#3A1D1E` | 错误容器：深红底配亮字 |
-| `color.on-danger-soft` | 浅珊瑚 | `#F29892` | 暗红底上的文字 |
+| `color.primary` | 钠灯琥珀橙 | `#F08B33` | 主按钮、选中开关、焦点环、进度主填充（对 bg 7.73:1） |
+| `color.on-primary` | 焦褐黑 | `#140B04` | 主按钮内的高对比文字（对 primary 7.82:1） |
+| `color.primary-hover` | 亮钠橙 | `#FFA24D` | 主按钮悬停态 |
+| `color.primary-soft` | 暗烬橙 | `#311D0C` | 柔和按钮、选中标签、提示底色 |
+| `color.on-primary-soft` | 暖琥珀 | `#FFC48C` | 暗烬橙容器上的高可读文字（10.31:1） |
 
-**反色**
+**环境与光学色：变形镜青与光束层**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.inverse` | 冷白 | `#E9F2F2` | 深色页面里的亮面 toast、字幕牌。像黑场里亮起的一块银幕 |
-| `color.on-inverse` | 深海青 | `#0D2129` | 冷白上的文字 |
+| `color.teal` | 监控青 | `#35C4BD` | 时间码、焦段标尺、眉标指示 |
+| `color.teal-bright` | 炫光亮青 | `#7EE0DA` | 水平变形眩光核心、英文副标题 |
+| `color.accent-soft` | 深潭青 | `#0F2E36` | 青色信息胶囊底色 |
+| `color.on-accent-soft` | 炫光亮青 | `#7EE0DA` | 深潭青上的文字（9.26:1） |
+| `color.amber-beam` | 钠灯光束 | `rgb(240 139 51 / 0.24)` | 纯 CSS 大气光锥叠加 |
+| `color.teal-flare` | 青色镜晕 | `rgb(53 196 189 / 0.36)` | 纯 CSS 水平变形镜头炫光 |
 
-**阴影**几乎不可见——暗部里阴影没有台词。卡片靠 1px 青线和「提亮一档」的底色区分层级，`shadow.card` / `shadow.float` 只做极轻的托底。
+**状态与反色**
 
-**禁用的颜色**：纯黑 `#000000`（最深的颜色是幕布黑 `#060D11`）；纯白 `#FFFFFF`（最亮的是冷白）；紫、蓝紫、粉紫的一切渐变（「AI 风」）；橙青之外的任何第三种高饱和色相；荧光绿、亮黄；大面积的粉彩。
+| token | 名字 | 色值 | 用途 |
+| :-- | :-- | :-- | :-- |
+| `color.success` | 航标绿 | `#48C996` | 锁座成功与同步状态圆点 |
+| `color.danger` | 信号红 | `#EB6A5B` | 校验错误、警告边线 |
+| `color.danger-soft` | 暗赤底 | `#361614` | 错误提示条背景 |
+| `color.on-danger-soft` | 浅珊瑚 | `#FFB8AF` | 错误提示条文字（9.93:1） |
+| `color.inverse` | 银屏冷白 | `#EBF3F4` | 亮面 Toast 与反色提示卡 |
+| `color.on-inverse` | 石油深青黑 | `#071014` | 反色容器文字（17.07:1） |
 
-## 3. 字体排印
+**禁用色**：纯黑 `#000000`、纯白 `#FFFFFF`、蓝紫/洋红赛博渐变、荧光绿、高饱和糖果色。
 
-三种声线：海报的、台词的、字幕的。
+## 3. 排版与字阶
 
-- **标题与片名：`font.display`**。Bebas Neue 只管拉丁字母——压缩体、全大写，是海报上片名的声音；中文落到思源黑体的最粗档（900），像片头字幕的中文特粗黑。字阶里 `type.poster` 专供 Hero 片名（88px、0.08em 字距），`display` 以下逐级收紧。注意：Bebas Neue 只有 400 一档字重，样式根上要放 `font-synthesis-weight: none`，让它保持刀削般的单笔画的干净，900 的请求只由中文的可变字体兑现。全大写只对拉丁字母成立，中文标题不额外加字距拉伸。
-- **正文：`font.body`**。Barlow 是不抢戏的工业无衬线，中文用苹方、思源黑体。400 为常规，强调用 600（Barlow 600 需另引入字重文件）。行高 1.75，正文段落一行 55–70 个字符。次级文字用青灰，说明和注脚用暗青灰，但要记住暗青灰读不清。
-- **标签与字幕：`font.label`**。Barlow Condensed 500/600、全大写、0.12em 字距——字幕条、场次、按钮标签都是这条声线。`type.label-caps`（12px / 0.2em）给眉标和出处行，`type.billing`（13px / 500 / 0.08em）给演职员表的密排。中文没有大写，中文标签靠字距（0.12em）和字重与正文区分。
-- **数字**：界面里的时间、场次、票号用 label 声线并开启 `font-variant-numeric: tabular-nums`，像放映时刻表。
-- 只有真正的代码用等宽字体；散文里不出现等宽。
+三套字体分工明确，构建宽银幕电影宣发与专业调色台的混合声部：
 
-**禁用**：Inter、Roboto、system-ui 做身份字体；圆润可爱的字体（Baloo、Fredoka、M PLUS Rounded）；通用衬线做标题；Bebas Neue 用于长句正文（它只配片名与数字）；中文标题用细字重；文字描边、文字渐变（文字可以有 `text-shadow` 级别的极轻辉光，只给片名和霓虹字）。
+- **`font.display`**：`'Bebas Neue', 'Oswald Variable', 'Noto Sans SC Variable', sans-serif`。拉丁字母呈刀削般的紧缩竖体，中文标题由思源黑体高字重支撑。配合 `font-synthesis-weight: none` 保持笔画利落。`type.display` 为 `80px / 0.96 / 0.04em`，`type.h1` 为 `48px / 1.06 / 0.02em`，`type.h2` 为 `30px / 1.18 / 0.02em`。
+- **`font.body`**：`'Barlow', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`。16px 正文搭配 1.68 行高，18px 导语搭配 1.62 行高，冷静理智，在深青暗部中清晰易读。
+- **`font.label`**：`'Barlow Condensed', 'IBM Plex Mono', 'Noto Sans SC Variable', sans-serif`。承担界面标签、按钮、放映制式、时间码（`tabular-nums`）和演职员 Billing Block。`type.label` 为 `13px / 1.2 / 0.08em`，`type.label-caps` 为 `11px / 1.2 / 0.18em`。
 
-## 4. 组件规范
+## 4. 布局与空间
 
-- **按钮**：直角（3px），高 48px（小号 40px），左右内边距 24px，标签用 label 声线、全大写（`control.label-transform`）。一个视图只有一个主按钮。
-  - 主按钮：钠灯橙底、深海青字，悬停提亮到亮钠橙。按下 `scale(0.98)`，焦点环 2px 钠灯橙、外扩 3px。
-  - 次按钮：青黑底加 1px 青线，冷白字；悬停底色提亮到湿石青。
-  - 柔和按钮：烬橙底、琥珀亮橙字。
-  - 文字按钮：青灰字，悬停提亮为冷白。
-- **卡片**：青黑底、4px 直角、1px 青线、极轻阴影，内边距 24–32px。卡片是「界面里的物体」，一个区块最多一两组；列表和密集信息用 1px 青线分割，不用盒子套盒子。
-- **画面框**：剧照、Hero 画幅一律直角 + 1px 青线，悬停时边框提亮为辉线。画面框不是卡片，不加阴影。
-- **输入框**：青黑底、1px 青线、3px 直角、高 48px。标签在上方（青灰），辅助说明在下方（青灰），错误说明在下方（信号红）。错误态边框换信号红。不用浮动标签。
-- **标签（Chip）**：直角。默认雾堤青底配冷白字；选中用烬橙底配琥珀亮橙字；高亮用深潭青底配潭光青字。选座区、身份、场次都可用。
-- **导航**：深夜青底 + 1px 青线下缘，可以吸顶。左边是片名字标（display 声线），中间四五个文字链接（label 声线、青灰、悬停冷白），右边一个小号主按钮。宽屏出文字链接，窄屏收进带「菜单」文字的折叠菜单，不要光秃秃的汉堡图标。
-- **Tabs**：下划线式，1px 青线轨道，激活项 2px 钠灯橙下边 + 冷白字。用来切场次、切人物，不用来当导航。
-- **加载**：骨架屏，雾堤青底，冷白到深潭青的微光扫过（2.4s）。不用圆形转圈。
-- **空状态**：1px 青线虚线框，一句冷峻的话（「这场已散场。」）加一个柔和按钮。不要只写「暂无数据」。
-- **错误状态**：就地提示，句子语气，暗红底容器配浅珊瑚字，并给出明确的恢复操作（「手机号好像少了一位，再看一眼。」）。不只靠颜色区分，一定配文字。
-- **Toast**：冷白底、深海青字（`color.inverse` / `color.on-inverse`），3px 直角，像黑暗放映厅里亮起的一块小银幕。用于「已锁座」这类短确认。
-- **Alert**：info 用烬橙底配琥珀亮橙，success 用航标绿圆点加青黑底，danger 用暗红底配浅珊瑚。前面一律有 8px 圆点。
-- **表格**：表头湿石青底、青灰小字；行间 1px 青线；数字右对齐并开 tabular-nums。
-- **进度条**：6px 雾堤青轨道，钠灯橙填充，直角。用来表现余量、进度这类「还在流动」的东西。
-- **分割线**：1px 青线。能用留白就不用分割线，能用暗一档的底色就不用分割线。
+- **宽银幕片门与遮幅**：Hero 采用全幅 `letterbox` 上下黑边包裹 2.39:1 变形宽银幕画幅（窄屏退化为 `min-height` 保构图），四周带 1px `border-glow` 框线和片门角标。
+- **调色控制台 7/5 非对称结构**：核心交互区左侧（7 栏）为实时调色监视器画框，右侧（5 栏）为场景选择、LUT 预设、变形眩光开关与 RGB 分光占比仪。
+- **紧凑方正圆角**：全系统采用硬朗工业直角，`sm: 2px`、`md: 3px`、`lg: 4px`、`xl: 6px`，`card`/`control`/`field` 统一 `3px`，没有任何胶囊圆角或松散卡片。
+- **响应式断点**：`<= 960px` 折叠导航为文字按钮「菜单」、双栏塌陷为单栏；`<= 640px` 收紧区块纵向间距并让主按钮通栏，全程保持 `min-width: 0` 与 `>= 44px` 触控热区，任意视口无横向滚动。
 
-## 5. Hero 与版式
+## 5. 组件规范
 
-Hero 是一张电影海报的第一屏，不是一段产品介绍。
+- **按钮 (`Button`)**：高 48px（小号 40px），3px 直角，全大写 `font.label`。一个视图内仅一个 `primary` 钠灯橙按钮，其余用 `secondary` 钢青框或 `ghost`。
+- **卡片 (`Card`)**：`surface` 底色 + 1px `border` + 3px 圆角。避免多层卡片套娃，内部以 1px 分割线组织字段。
+- **标签页 (`Tabs`) & 标签 (`Chip`)**：`Tabs` 采用 2px 钠灯橙下划线激活态，用于切换场次、LUT 调色预设与人物档案；`Chip` 为 3px 直角，选中态使用 `primary-soft` 配 `on-primary-soft`。
+- **开关 (`Switch`) & 复选 (`Check`)**：开关轨道保持 3px 直角，避免圆润药丸造型，用于控制「变形眩光叠层」与「开场前提醒」。
+- **进度条 (`Progress`) & 提示 (`Toast` / `Alert`)**：6px 直角轨道用于显示阴影青/高光橙的色彩直方占比；`Toast` 采用 `inverse` 反色银屏冷白底配深青文字。
 
-- **宽银幕画幅**：Hero 主体是一个 `aspect-ratio: 2.39 / 1` 的画面框，上下留出幕布黑的 letterbox 空白，框体 1px 青线。框内是一幅只用本色板画的夜景插画（雨夜天际线、江面、路灯与霓虹倒影、剪影）。窄屏下放弃固定画幅、用最小高度（约 480–640px）保住构图，插画用 `preserveAspectRatio: slice` 居中裁切。
-- **片名落在干净的天空上**：插画上部约 68% 的天空必须是近乎均匀的深青，标题与操作整体压在那里，按钮底边不得越过地平线。需要压在画面细节上时，给文字一块实色底板（青黑或幕布黑、不透明），绝不把字直接叠在路灯、霓虹和水面上。
-- **海报式标题块**：眉标（label-caps，霓虹青）→ 巨大压缩体片名（`type.poster`，中文名 + 拉丁名两行）→ 一句梗概式 tagline → 定档日期（数字用 display 声线）→ 一个橙色主按钮。居左，像海报左侧的文字栏。
-- **剧照网格大小不一**：12 栏 Grid 上 7/5、5/7 交错，宽幅用 2.39:1、窄幅用 16:10。每张剧照底部压一条实色字幕条：地点居左、时间居右（label 声线），悬停时字幕条上移、画面推近 1.03。
-- **演职员 billing block**：`type.billing` 密排、居中，角色名用暗青灰、人名用青灰、出品方提为冷白。像海报底部那块小字，是这套风格的仪式感所在。
-- **不要三个等宽卡片**。功能与信息用交错的 7/5 分栏、大小不一的画面框、上下咬合的文字块来组织。
-- **版心**最大 1280px 居中，全宽画幅可以出血。左右内边距：手机 20px、平板 32px、桌面 72px。
-- **纵向节奏**：区块间距用 `space.section`，区块之间用 1px 青线或纯暗部切换。8px 基础单位，档位 8 / 16 / 24 / 32 / 48 / 64。
-- **不重叠**：文字有文字的位置，画面有画面的位置；唯一的例外是字幕条压剧照，它有实色底板。`z-index` 只给吸顶导航、弹层和 toast 用。
-- **全高区块**用 `min-height: 100dvh`，不用 `100vh`。
-- **圆角语言**：全系统直角，最多 4px。圆只属于头像和状态圆点。没有药丸形。
+## 6. 动效
 
-## 6. 响应式
+- **片名与文本入场**：`Ken Burns` 缓慢推近（`scale(1.04) → 1`，640ms `cubic-bezier(0.16, 1, 0.3, 1)`）配合字幕级联上移 12px，仅播一次，不弹跳。
+- **光学炫光横扫**：水平变形镜头 flare 在 Hero 银幕与监视器上缓慢呼吸或切镜时轻扫，严格只动 `transform` 与 `opacity`。
+- **调色 LUT 过渡**：切换不同场景帧与青橙 LUT 预设时，画面色彩滤镜、光束浓度与直方图长度按 `motion.base` (320ms) 平滑插值。
+- **降级处理**：遵循全局 `prefers-reduced-motion: reduce`，动态切换即时完成。
 
-硬性要求：每个屏幕都要在 375px、768px、1440px 三个宽度下成立，任何宽度不出横向滚动。
+## 7. 插画与材质
 
-- **900px 以下**：导航链接与导航按钮收进「菜单」折叠菜单；Hero 画幅放弃 2.39:1，改用 `min-height` 保高度（约 480–640px），插画居中裁切，片名块整体落在上部均匀的天空区；梗概与购票的分栏塌成单栏。
-- **700px 以下**：剧照网格改单栏、画幅统一 16:10；字幕条保持可见，不藏进悬停。
-- **600px 以下**：区块节奏收紧，主操作按钮通栏，人物卡信息上下排。
-- **字号缩放**：片名 `clamp(3.5rem, 11vw, 5.5rem)`，display 级标题 `clamp(2rem, 5vw, 2.75rem)`。正文不小于 14px，尽量 16px。
-- **触控目标**：可点的行、链接、标签最小 44px；主按钮 48px 本身达标。
-- **网格安全**：所有 Grid 子项 `min-width: 0`；长拉丁串（片名、票号）容器 `overflow-wrap: anywhere`；SVG 与画面框 `max-width: 100%`。
-- **动效降级**：`prefers-reduced-motion` 由底座统一把动画压到近零，页面不额外写 JS 动画。
+- **零简笔画原则**：严禁手写 SVG 绘制具象楼房、船只、人物剪影、伞、灯塔、云浪等场景简笔画。
+- **纯 CSS 多层光影建筑与光学合成**：Hero 银幕与调色监视器全部使用多层 CSS 渐变（`radial-gradient` 钠灯球光、`conic-gradient` 大气光束、`linear-gradient` 水平变形镜 flare 细线、地平线倒影层）与 `mix-blend-mode` / `filter` 构筑真实电影感镜头光影。
+- **精密几何矢量限定**：SVG 仅用于 16px 导航下拉箭头和票根的精密条形码，以及 CSS 标尺刻线，绝不承载插画叙事。
 
-## 7. 动效
+## 8. 文案语气
 
-- **手感**：镜头感，不是弹性感。时长 180–640ms，缓出曲线 `cubic-bezier(0.16, 1, 0.3, 1)`。不用线性（除了循环里的匀速漂移），不用 spring，不弹跳，不过冲。
-- **片名推近（Ken Burns）**：Hero 标题挂载时从 `scale(1.04)` 缓推到 `1` 并淡入，历时 `motion.slow`，只播一次。其余 Hero 元素向上 12px 级联淡入，间隔 80ms。
-- **光晕横扫**：画面框上一道细长的青色 flare 从左向右扫过一次（2.5s 级，透明起收），像变形镜头扫过光源。它属于画面框，不给按钮和标题加。
-- **剧照悬停**：画面在框内推近到 1.03（`motion.slow`），字幕条上移 6px，边框提亮为辉线。移开时原速退回。
-- **常驻微循环，保持克制**：霓虹灯的慢闪（7–9s，透明度 1→0.85→1）、江面渡轮的轻微起伏（9s，位移 2px）。幅度小到容易错过，永远只有一两个循环在跑。
-- **性能**：只动 `transform` 与 `opacity`。颗粒与暗角放在 `pointer-events: none` 的伪元素上。不滚动重播，不做视差堆叠。
+冷峻、克制、工业感强，像场记单、分镜编号与影院放映排期表。
 
-## 8. 插画与图像
+- 使用真实剧组制式术语：`SEQ 04`、`ANAMORPHIC 40MM T2.0`、`KODAK 2383`、`REC.709`、`2.39:1 SCOPE`。
+- 禁止感叹号、禁止推销式修辞、禁止「赋能 / 重塑 / 极致体验」等空话、禁止 `LABEL // 2025` 格式。
 
-- **风格**：平面化的电影分镜感。剪影、色块、光的渐变（只用于灯的辉光、天空、水面），不用描边线稿，不做 3D。画面永远有明确的明暗结构：青的暗部占大头，橙的光落在少数几处，点缀一支霓虹青。
-- **题材**：雨夜的城市与江：天际线、轮渡、码头、仓库巷、调度室、防波堤。有人物时一律剪影，不给五官。
-- **装框**：插画永远装在画面框里（直角 + 1px 青线），Hero 画幅 2.39:1，剧照 2.39:1 或 16:10。不出血到页面边缘，不散落在文字中间。
-- **大幅插画**：全页至少一幅认真画的内联 SVG（`viewBox` + `role="img"` + 中文 `aria-label`），渐变与 `clipPath` 的 id 以 `teal-orange-` 开头。所有色值写死时必须取自下面这张画面色表：
+## 9. 禁用模式
 
-| 名字 | 色值 | 用途 |
-| :-- | :-- | :-- |
-| 幕布黑 | `#060D11` | 最深剪影：人物、伞、灯杆、吊机、船身 |
-| 深夜青 | `#0A1418` | 水面最深处、堤岸墙体 |
-| 夜空 | `#0D1B22` | 天空上部（压标题的干净区域） |
-| 楼影 | `#0F2129` | 远景楼群剪影 |
-| 青黑 | `#101F25` | 中景墙面、暗部过渡 |
-| 暮线 | `#142931` | 天空近地平线、受光楼面、水面反光上部 |
-| 波光 | `#16333D` | 水面波纹线、倒影中层 |
-| 湿石青 | `#16292F` | 近景立面 |
-| 深潭青 | `#123037` | 青色光晕的浓处 |
-| 雾堤青 | `#203840` | 最亮的受光面 |
-| 暖窗 | `#C97F42` | 窗户里的暗橙光 |
-| 钠灯橙 | `#EC8F3F` | 路灯、渡轮窗、钠光倒影 |
-| 亮钠橙 | `#F7A85C` | 灯芯最亮处、黎明地平线、剪影边缘光 |
-| 霓虹青 | `#45CFC9` | 霓虹招牌、监控屏、青色倒影 |
-| 青雾 | `#7FD9D3` | 光晕的淡处、变形镜头 flare、天光 |
-| 冷白 | `#E9F2F2` | 个别最亮的窗、月亮 |
-| 雨丝 | `#A7C9CF` | 雨的细线（透明度 0.2 以下） |
-
-同一色允许以透明度变体复用（发光、倒影），不引入表外色。
-- **占位图**：不用外链图片（不用 picsum / unsplash）。需要照片位时用画面框 + 本色板的 SVG 场景垫底。
-- **图标**：1.5px 描边、方角线帽、单色（青灰或冷白），20–24px；当前激活或主操作的图标才用钠灯橙。任何地方不用 emoji。
-- **头像**：基础组件固定正圆，烬橙底配琥珀亮橙字，像剧组的圆形胸牌。
-
-## 9. 反模式
-
-- 不用 emoji，界面、文案、代码、alt 文本里都不用。
-- 不用紫蓝渐变、紫罗兰高光、霓虹描边字的「AI 风」；发光只属于画面里的光源。
-- 不用橙青以外的第三种高饱和色相；荧光绿、亮黄、粉紫一律不进色板。
-- 不用纯黑做表面、纯白做文字；最深是幕布黑，最亮是冷白。
-- 不要三个等宽卡片并排；不要便当盒磁贴；不要均匀重复的特性行。
-- 不要圆润可爱：不出现大圆角、药丸按钮、圆形开关轨道（本风格开关是直角）。
-- 文字不压在画面细节上；必须压时给实色底板。字幕条必须实色。
-- Bebas Neue 不写长句正文；中文标题不用细字重；不靠假粗体（保持 `font-synthesis-weight: none`）。
-- 不用玻璃拟态、彩色投影、按钮光晕、渐变文字。
-- 不用光秃秃的汉堡图标；不用圆形转圈加载；不用 `h-screen`（用 `min-height: 100dvh`）。
-- 不用填充性界面文字（「向下滚动探索」）、滚动箭头、跳动箭头。
-- 不用通用占位名（张三、Acme、Nexus）；不编造统计数字与凑整数据，没有真实数据就用 `[指标]` 占位；票根、场次、倒计时这类界面示例内容不算编造。
-- 不用「标签 // 年份」格式；不用感叹号；不用「赋能 / 无缝 / 重塑 / 引领未来」套话；不制造紧迫感。
-- 信号红与钠灯橙不混用：红只说错误，橙只说动作。
-- 霓虹青不做交互色：不进按钮、链接、焦点环。
-- 不与废土（锈沙模板字）、史诗（神话金黑）混淆：这套是现代商业片的青橙调色与宽银幕，没有沙尘，没有神话纹样。
+- 禁止 emoji、外链图床、`#000000`、`#FFFFFF`、`Inter` 字体。
+- 禁止任何具象物体或场景简笔画 SVG。
+- 禁止胶囊按钮、大圆角卡片、霓虹外发光按钮、三列等宽营销卡片墙。
+- 禁止伪造 SaaS 性能指标（如 `99.99%`、`124ms`）或通用占位名（张三、Acme、Nexus）。

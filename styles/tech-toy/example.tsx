@@ -1,61 +1,41 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './example.css'
 import {
   Alert,
-  Avatar,
   Button,
   Card,
-  Check,
   Chip,
-  Field,
   Menu,
   Progress,
-  Skeleton,
   Switch,
   Table,
   Tabs,
-  Toast,
 } from '../../src/ui'
 
-const LINKS = [
-  { href: '#parts', label: '零件与可动' },
-  { href: '#controller', label: '控制器' },
-  { href: '#versions', label: '版本对比' },
+type EngineId = 'sub' | 'fm' | 'noise'
+
+interface EngineConfig {
+  id: EngineId
+  label: string
+  code: string
+  param: string
+  freq: number
+  wave: 'sine' | 'square' | 'sawtooth'
+}
+
+const ENGINES: EngineConfig[] = [
+  { id: 'sub', label: 'SUB-BASS', code: 'ENG-01', param: 'LPF 420Hz', freq: 92, wave: 'sine' },
+  { id: 'fm', label: 'FM-BELL', code: 'ENG-02', param: 'IDX 3.40', freq: 330, wave: 'square' },
+  { id: 'noise', label: 'TAPE-NOISE', code: 'ENG-03', param: 'SAT -6dB', freq: 185, wave: 'sawtooth' },
 ]
 
-export default function Example() {
-  return (
-    <article data-surface data-style="tech-toy">
-      <SiteNav />
-      <main>
-        <Hero />
-        <Parts />
-        <Controller />
-        <Versions />
-        <Quote />
-        <Cta />
-      </main>
-      <Footer />
-    </article>
-  )
-}
+const LINKS = [
+  { href: '#hardware', label: '硬件机身' },
+  { href: '#specs', label: '工程规格' },
+  { href: '#editions', label: '版本矩阵' },
+]
 
-/* 图标与装饰 */
-
-function Chevron() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M4 6l4 4 4-4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+const INITIAL_STEPS = [true, false, true, false, true, true, false, true]
 
 const BARS: [number, number][] = [
   [0, 3], [5, 1], [8, 2], [12, 1], [15, 3], [20, 1], [23, 2], [27, 1],
@@ -65,7 +45,72 @@ const BARS: [number, number][] = [
   [117, 3], [122, 1], [125, 2], [129, 3],
 ]
 
-/** 条形码：页脚的丝印装饰，跟随文字色 */
+/** 轻量 Web Audio 触发器，仅在用户操作时发声 */
+function triggerSynthTick(
+  ctxRef: React.MutableRefObject<AudioContext | null>,
+  engine: EngineConfig,
+  stepIndex: number,
+) {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioCtx) return
+    if (!ctxRef.current) ctxRef.current = new AudioCtx()
+    const ctx = ctxRef.current
+    if (ctx.state === 'suspended') void ctx.resume()
+
+    const now = ctx.currentTime
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    const ratio = [1, 1.125, 1.25, 1, 1.5, 1.25, 1.33, 1.125][stepIndex] ?? 1
+    osc.type = engine.wave
+    osc.frequency.setValueAtTime(engine.freq * ratio, now)
+    if (engine.id === 'sub') {
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.14)
+    }
+
+    gain.gain.setValueAtTime(0.08, now)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16)
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start(now)
+    osc.stop(now + 0.17)
+  } catch {
+    // 静默回退，无音频上下文时不阻断交互
+  }
+}
+
+export default function Example() {
+  return (
+    <article data-surface data-style="tech-toy">
+      <SiteNav />
+      <main>
+        <Hero />
+        <SpecsBento />
+        <Editions />
+      </main>
+      <Footer />
+    </article>
+  )
+}
+
+/* 精密几何矢量：极简 UI 图标、OLED 数学波形与条形码 */
+
+function Chevron() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M4 6l4 4 4-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  )
+}
+
 function Barcode() {
   return (
     <svg className="barcode" viewBox="0 0 132 36" aria-hidden="true">
@@ -78,127 +123,70 @@ function Barcode() {
   )
 }
 
-/* 机甲立绘：白装甲 + 合金关节 + 玩具色细节，规格引线是这套风格的签名 */
+function OledWaveform({
+  engine,
+  playing,
+  playhead,
+}: {
+  engine: EngineId
+  playing: boolean
+  playhead: number
+}) {
+  const phase = playing ? (playhead % 4) * 14 : 0
+  let path = ''
 
-function MechaScene() {
+  if (engine === 'sub') {
+    const pts: string[] = []
+    for (let x = 0; x <= 280; x += 7) {
+      const y = 34 + Math.sin(((x + phase * 3) / 280) * Math.PI * 4) * 20
+      pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`)
+    }
+    path = pts.join(' ')
+  } else if (engine === 'fm') {
+    const pts: string[] = []
+    for (let x = 0; x <= 280; x += 20) {
+      const high = ((x / 20 + Math.floor(phase / 14)) % 2 === 0) ? 14 : 54
+      const prev = ((x / 20 + Math.floor(phase / 14)) % 2 === 0) ? 54 : 14
+      if (x === 0) pts.push(`M0 ${high}`)
+      else pts.push(`L${x} ${prev} L${x} ${high}`)
+    }
+    pts.push('L280 34')
+    path = pts.join(' ')
+  } else {
+    const pts: string[] = []
+    for (let x = 0; x <= 280; x += 14) {
+      const mod = ((x / 14 + playhead) % 5)
+      const amp = mod === 0 ? 22 : mod === 2 ? 16 : 9
+      const dir = (x / 14) % 2 === 0 ? -1 : 1
+      const y = 34 + dir * amp
+      pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y}`)
+    }
+    path = pts.join(' ')
+  }
+
   return (
-    <svg
-      viewBox="0 0 680 620"
-      role="img"
-      aria-label="UNIT-07 机甲正面立绘：白装甲、合金关节、安全橙核心与电光青目镜，右侧引线标注头部单元、合金骨架与 26 处可动关节，左侧标注全高 17 厘米"
-    >
-      <defs>
-        <linearGradient id="tech-toy-metal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#EDEFF2" />
-          <stop offset=".34" stopColor="#C6CBCF" />
-          <stop offset=".52" stopColor="#F6F7F8" />
-          <stop offset=".78" stopColor="#9FA6AC" />
-          <stop offset="1" stopColor="#D8DBDE" />
-        </linearGradient>
-      </defs>
-
-      {/* 地面阴影 */}
-      <ellipse cx="330" cy="576" rx="190" ry="16" fill="#181B1E" opacity=".1" />
-
-      {/* 下肢 */}
-      <g stroke="#181B1E" strokeWidth="3">
-        <rect x="282" y="398" width="116" height="46" rx="10" fill="#181B1E" stroke="none" />
-        <rect x="258" y="434" width="60" height="76" rx="12" fill="#FFFFFF" />
-        <rect x="362" y="434" width="60" height="76" rx="12" fill="#FFFFFF" />
-        <circle cx="288" cy="514" r="15" fill="#181B1E" stroke="none" />
-        <circle cx="392" cy="514" r="15" fill="#181B1E" stroke="none" />
-        <rect x="262" y="518" width="52" height="40" rx="8" fill="#E9EBEE" />
-        <rect x="366" y="518" width="52" height="40" rx="8" fill="#E9EBEE" />
-        <rect x="246" y="548" width="84" height="26" rx="9" fill="url(#tech-toy-metal)" />
-        <rect x="350" y="548" width="84" height="26" rx="9" fill="url(#tech-toy-metal)" />
-      </g>
-
-      {/* 手臂 */}
-      <g stroke="#181B1E" strokeWidth="3">
-        <rect x="200" y="318" width="44" height="84" rx="12" fill="#FFFFFF" />
-        <rect x="416" y="318" width="44" height="84" rx="12" fill="#FFFFFF" />
-        <circle cx="222" cy="408" r="11" fill="#181B1E" stroke="none" />
-        <circle cx="438" cy="408" r="11" fill="#181B1E" stroke="none" />
-        <rect x="202" y="414" width="40" height="44" rx="9" fill="#E9EBEE" />
-        <rect x="418" y="414" width="40" height="44" rx="9" fill="#E9EBEE" />
-        <rect x="200" y="458" width="44" height="34" rx="9" fill="url(#tech-toy-metal)" />
-        <rect x="416" y="458" width="44" height="34" rx="9" fill="url(#tech-toy-metal)" />
-      </g>
-
-      {/* 躯干 */}
-      <rect x="250" y="246" width="160" height="164" rx="18" fill="#FFFFFF" stroke="#181B1E" strokeWidth="3" />
-      <rect x="266" y="262" width="128" height="86" rx="10" fill="url(#tech-toy-metal)" stroke="#181B1E" strokeWidth="2" />
-      <g fill="#181B1E" opacity=".55">
-        <circle cx="280" cy="276" r="2.5" />
-        <circle cx="380" cy="276" r="2.5" />
-        <circle cx="280" cy="334" r="2.5" />
-        <circle cx="380" cy="334" r="2.5" />
-      </g>
-      <rect x="300" y="352" width="60" height="46" rx="10" fill="#E85D0F" stroke="#181B1E" strokeWidth="3" />
-      <rect x="307" y="359" width="18" height="8" rx="4" fill="#FFFFFF" className="mech-core-shine" />
-
-      {/* 肩甲 */}
-      <g stroke="#181B1E" strokeWidth="3">
-        <rect x="188" y="250" width="66" height="66" rx="16" fill="url(#tech-toy-metal)" />
-        <rect x="406" y="250" width="66" height="66" rx="16" fill="url(#tech-toy-metal)" />
-      </g>
-      <text x="439" y="296" textAnchor="middle" fontSize="24" className="decal">
-        07
-      </text>
-
-      {/* 头部 */}
-      <rect x="326" y="126" width="8" height="24" rx="3" fill="#181B1E" />
-      <circle cx="330" cy="122" r="7" fill="#E85D0F" stroke="#181B1E" strokeWidth="2" className="mech-tip" />
-      <rect x="314" y="228" width="32" height="22" fill="#181B1E" />
-      <rect x="280" y="150" width="100" height="82" rx="18" fill="#FFFFFF" stroke="#181B1E" strokeWidth="3" />
-      <g stroke="#181B1E" strokeWidth="2">
-        <rect x="268" y="180" width="12" height="26" rx="5" fill="#FFD21E" />
-        <rect x="380" y="180" width="12" height="26" rx="5" fill="#FFD21E" />
-        <rect x="294" y="176" width="72" height="28" rx="9" fill="#00B7CD" />
-      </g>
-      <rect x="308" y="185" width="12" height="10" rx="2" fill="#181B1E" className="mech-eye" />
-      <rect x="340" y="185" width="12" height="10" rx="2" fill="#181B1E" className="mech-eye" />
-      <rect x="312" y="214" width="36" height="6" rx="3" fill="#DCE0E4" />
-
-      {/* 规格引线：入场时从零件端展开 */}
-      <g className="cal cal-1">
-        <line className="cal-line" x1="380" y1="164" x2="492" y2="122" />
-        <circle cx="380" cy="164" r="4.5" fill="#E85D0F" stroke="#181B1E" strokeWidth="2" />
-        <text className="cal-zh" x="500" y="118">头部单元</text>
-        <text className="cal-en" x="500" y="134">HEAD UNIT</text>
-      </g>
-      <g className="cal cal-2">
-        <line className="cal-line" x1="394" y1="286" x2="492" y2="258" />
-        <circle cx="394" cy="286" r="4.5" fill="#00B7CD" stroke="#181B1E" strokeWidth="2" />
-        <text className="cal-zh" x="500" y="252">合金骨架</text>
-        <text className="cal-en" x="500" y="268">ALLOY FRAME</text>
-      </g>
-      <g className="cal cal-3">
-        <line className="cal-line" x1="444" y1="418" x2="492" y2="446" />
-        <circle cx="444" cy="418" r="4.5" fill="#D7263D" stroke="#181B1E" strokeWidth="2" />
-        <text className="cal-zh" x="500" y="440">可动关节 ×26</text>
-        <text className="cal-en" x="500" y="456">26 JOINTS</text>
-      </g>
-      <g className="cal cal-4">
-        <line className="cal-line-y" x1="120" y1="150" x2="120" y2="574" />
-        <line className="cal-tick" x1="112" y1="150" x2="128" y2="150" />
-        <line className="cal-tick" x1="112" y1="574" x2="128" y2="574" />
-        <text className="cal-zh" x="112" y="346" textAnchor="end">全高 17 CM</text>
-        <text className="cal-en" x="112" y="362" textAnchor="end">HEIGHT 17 CM</text>
-      </g>
+    <svg className="oled-scope" viewBox="0 0 280 68" aria-hidden="true">
+      <line x1="0" y1="34" x2="280" y2="34" className="oled-axis" />
+      <line x1="70" y1="0" x2="70" y2="68" className="oled-grid" />
+      <line x1="140" y1="0" x2="140" y2="68" className="oled-grid" />
+      <line x1="210" y1="0" x2="210" y2="68" className="oled-grid" />
+      <path d={path} className="oled-wave" />
     </svg>
   )
 }
 
-/* 页面区块 */
+/* 顶栏 */
 
 function SiteNav() {
   return (
     <header className="nav-wrap">
       <nav className="nav wrap" aria-label="主导航">
-        <a className="brand" href="#">
-          <span className="brand-mark" aria-hidden="true">07</span>
-          七号机
+        <a className="brand" href="#hardware">
+          <span className="brand-plate">
+            <span className="brand-dot" aria-hidden="true" />
+            MOD-07
+          </span>
+          <span className="brand-sub">FIELD SYNTH</span>
         </a>
         <ul className="nav-links">
           {LINKS.map(({ href, label }) => (
@@ -207,8 +195,8 @@ function SiteNav() {
             </li>
           ))}
         </ul>
-        <Button href="#reserve" small className="nav-cta">
-          立即预约
+        <Button href="#editions" small className="nav-cta">
+          选购机体
         </Button>
         <Menu className="menu" label="菜单" icon={<Chevron />}>
           {LINKS.map(({ href, label }) => (
@@ -216,8 +204,8 @@ function SiteNav() {
               {label}
             </a>
           ))}
-          <Button href="#reserve" className="menu-cta">
-            立即预约
+          <Button href="#editions" small className="menu-cta">
+            选购机体
           </Button>
         </Menu>
       </nav>
@@ -225,279 +213,428 @@ function SiteNav() {
   )
 }
 
+/* Hero：左侧硬核工业排版 + 右侧真实可交互 MOD-07 合成器机身 */
+
 function Hero() {
+  const [engineId, setEngineId] = useState<EngineId>('sub')
+  const [steps, setSteps] = useState<boolean[]>(INITIAL_STEPS)
+  const [playing, setPlaying] = useState(false)
+  const [playhead, setPlayhead] = useState(0)
+  const [bpm, setBpm] = useState(124)
+
+  const audioCtxRef = useRef<AudioContext | null>(null)
+  const engine = ENGINES.find((e) => e.id === engineId) ?? ENGINES[0]
+  const activeCount = steps.filter(Boolean).length
+
+  useEffect(() => {
+    if (!playing) return
+    const intervalMs = Math.round(60000 / bpm / 2)
+    const timer = setInterval(() => {
+      setPlayhead((prev) => {
+        const next = (prev + 1) % 8
+        if (steps[next]) {
+          triggerSynthTick(audioCtxRef, engine, next)
+        }
+        return next
+      })
+    }, intervalMs)
+    return () => clearInterval(timer)
+  }, [playing, bpm, steps, engine])
+
+  const handleToggleStep = (idx: number) => {
+    setSteps((prev) => {
+      const next = prev.map((on, i) => (i === idx ? !on : on))
+      if (next[idx]) triggerSynthTick(audioCtxRef, engine, idx)
+      return next
+    })
+  }
+
+  const handleTogglePlay = () => {
+    setPlaying((prev) => {
+      const next = !prev
+      if (next && steps[playhead]) {
+        triggerSynthTick(audioCtxRef, engine, playhead)
+      }
+      return next
+    })
+  }
+
   return (
-    <section className="hero wrap">
+    <section className="hero wrap" id="hardware">
       <div className="hero-copy">
-        <p className="eyebrow">首批预约开放中 PRE-ORDER OPEN</p>
+        <p className="eyebrow">CNC ANODIZED CHASSIS · 6061-T6 航空铝</p>
         <h1>
-          组装你的
-          <br />
-          第一台机甲。
+          MOD-07
+          <span className="hero-subhead">掌上模块化声音仪器。</span>
         </h1>
-        <p className="lede">1/12 合金可动骨架，出厂 26 处可动关节。动作在手机上写，按一下发送，它就照做。</p>
-        <div className="hero-chips">
-          <Chip variant="highlight">1/12 SCALE</Chip>
-          <Chip>全高 17 CM</Chip>
-          <Chip>锌合金骨架</Chip>
+        <p className="lede">
+          整块阳极氧化铝 CNC 铣削成形，整机仅重 340 克。双引擎合成器、8 步进实时音序与 24-bit 音频链路，全部收进随身尺寸。
+        </p>
+        <div className="hero-specs">
+          <Chip variant="highlight">340G 整机重</Chip>
+          <Chip>48KHZ / 24-BIT</Chip>
+          <Chip>18H 续航</Chip>
+          <Chip>USB-C AUDIO</Chip>
         </div>
         <div className="hero-actions">
-          <Button href="#reserve">立即预约</Button>
-          <Button href="#parts" className="btn-pop">
-            看零件清单
+          <Button onClick={handleTogglePlay}>
+            {playing ? '停止试听序列' : '启动机身试听'}
+          </Button>
+          <Button variant="secondary" href="#editions">
+            版本与接口矩阵
           </Button>
         </div>
       </div>
-      <figure className="hero-art">
-        <span className="sticker sticker-a">NEW</span>
-        <span className="sticker sticker-b">NO.007</span>
-        <MechaScene />
-      </figure>
-    </section>
-  )
-}
 
-const PARTS = [
-  {
-    code: 'PRT-01 · FRAME',
-    name: '骨架',
-    copy: '锌合金压铸的可动骨架，POM 衬套关节，出厂阻尼已调好，摆什么姿势都撑得住。',
-    tags: ['锌合金', 'POM 关节', '26 处可动'],
-    difficulty: 30,
-    price: '¥189',
-  },
-  {
-    code: 'PRT-02 · ARMOR',
-    name: '装甲',
-    copy: '三套涂装预分色，卡扣对位，不用胶水不用补漆，扣上就完事。',
-    tags: ['ABS 预分色', '电镀件'],
-    difficulty: 55,
-    price: '¥239',
-  },
-  {
-    code: 'PRT-03 · CORE',
-    name: '控制器',
-    copy: '装进胸腔的主控板：舵机驱动、动作存储、蓝牙直连，写完动作当场演。',
-    tags: ['蓝牙直连', '陀螺仪', '舵机驱动'],
-    difficulty: 75,
-    price: '¥279',
-  },
-]
+      {/* 右侧：纯 CSS + 精密几何构建的 MOD-07 合成器机身 */}
+      <div className="synth-chassis" role="region" aria-label="MOD-07 掌上合成器交互面板">
+        <span className="screw screw-tl" aria-hidden="true" />
+        <span className="screw screw-tr" aria-hidden="true" />
+        <span className="screw screw-bl" aria-hidden="true" />
+        <span className="screw screw-br" aria-hidden="true" />
 
-function PartCard({ code, name, copy, tags, difficulty, price }: {
-  code: string
-  name: string
-  copy: string
-  tags: string[]
-  difficulty: number
-  price: string
-}) {
-  return (
-    <Card hover className="part">
-      <div className="part-top">
-        <span className="mono">{code}</span>
-        <span className="part-price">{price}</span>
-      </div>
-      <h3>{name}</h3>
-      <p>{copy}</p>
-      <div className="part-tags">
-        {tags.map((tag) => (
-          <Chip key={tag}>{tag}</Chip>
-        ))}
-      </div>
-      <div className="part-progress">
-        <div className="mono part-diff">
-          <span>组装难度</span>
-          <span>{difficulty}%</span>
-        </div>
-        <Progress value={difficulty} />
-      </div>
-    </Card>
-  )
-}
-
-function Parts() {
-  return (
-    <section className="sec wrap" id="parts">
-      <div className="sec-head">
-        <p className="eyebrow">PARTS &amp; JOINTS · 零件与可动</p>
-        <h2>拆开就拼，拼完就能动。</h2>
-        <p className="lede">三种套件各管各的：骨架管动，装甲管帅，控制器管脑子。单买也行，整盒拿走也行。</p>
-      </div>
-      <div className="parts-grid">
-        {PARTS.map((part) => (
-          <PartCard key={part.code} {...part} />
-        ))}
-        <aside className="parts-note">
-          <p className="mono note-title">整盒清单 IN THE BOX</p>
-          <ul>
-            <li>骨架套件 ×1</li>
-            <li>装甲套件 ×1</li>
-            <li>控制器 ×1</li>
-            <li>备用关节销 ×4</li>
-            <li>六角扳手 ×1</li>
-            <li>说明手册 ×1</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-  )
-}
-
-const ACTIONS = [
-  { index: '01', name: '挥手', code: 'HELLO' },
-  { index: '02', name: '踏步', code: 'STEP' },
-  { index: '03', name: '起立', code: 'STAND' },
-]
-
-function Controller() {
-  const [tab, setTab] = useState(0)
-  const [toast, setToast] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!toast) return
-    const timer = setTimeout(() => setToast(null), 2600)
-    return () => clearTimeout(timer)
-  }, [toast])
-
-  return (
-    <section className="sec wrap" id="controller">
-      <div className="ctrl">
-        <div className="ctrl-copy">
-          <p className="eyebrow">CONTROLLER APP · 控制器</p>
-          <h2>动作，写在手机上。</h2>
-          <p className="lede">连上蓝牙，拖两下滑块就是一个新动作。固件更新走 App，不用拆甲。</p>
-          <div className="ctrl-chips">
-            <Chip>蓝牙直连</Chip>
-            <Chip>动作库</Chip>
-            <Chip>固件更新</Chip>
+        {/* 丝印刻度标尺头 */}
+        <div className="chassis-ruler">
+          <span className="mono">MOD-07 // REV.B</span>
+          <div className="ruler-ticks" aria-hidden="true">
+            <span>00</span>
+            <span>10</span>
+            <span>20</span>
+            <span>30</span>
+            <span>40</span>
           </div>
         </div>
-        <Card className="device-card">
-          <div className="device-top">
-            <span className="mono">UNIT-07 OS</span>
-            <span className="battery">
-              <span className="mono">电量</span>
-              <Progress value={78} />
-              <span className="mono">78%</span>
-            </span>
-          </div>
-          <Alert tone="info">固件 v1.2.6 已发布，连上控制器即可更新。</Alert>
-          <Tabs items={['动作', '编程']} value={tab} onChange={setTab} />
-          {tab === 0 ? (
-            <div className="tab-body">
-              <ul className="act-list">
-                {ACTIONS.map((action) => (
-                  <li key={action.code} className="act-row">
-                    <span className="mono act-idx">{action.index}</span>
-                    <span className="act-name">
-                      {action.name}
-                      <i className="mono act-code">{action.code}</i>
-                    </span>
-                    <Button variant="secondary" small onClick={() => setToast(`已发送「${action.name}」`)}>
-                      发送
-                    </Button>
-                  </li>
+
+        {/* 嵌入式深黑 OLED 显示屏 */}
+        <div className="oled-bezel">
+          <div className="oled-screen">
+            <div className="oled-top">
+              <span className="oled-tag">{engine.code} · {engine.label}</span>
+              <span className={`oled-state ${playing ? 'is-running' : ''}`}>
+                <i className="oled-dot" aria-hidden="true" />
+                {playing ? 'RUN' : 'HOLD'}
+              </span>
+            </div>
+
+            <OledWaveform engine={engineId} playing={playing} playhead={playhead} />
+
+            <div className="oled-bottom">
+              <span className="oled-param">{engine.param}</span>
+              <div className="oled-mini-seq" aria-hidden="true">
+                {steps.map((on, i) => (
+                  <span
+                    key={i}
+                    className={`mini-bar ${on ? 'is-on' : ''} ${playing && playhead === i ? 'is-head' : ''}`}
+                  />
                 ))}
-              </ul>
-              <div className="switch-row">
-                <span>舵机助力</span>
-                <Switch defaultChecked aria-label="舵机助力" />
               </div>
-              <div className="switch-row">
-                <span>动作完成提示音</span>
-                <Switch aria-label="动作完成提示音" />
-              </div>
+              <span className="oled-readout">
+                ACT {activeCount}/8 · {bpm} BPM
+              </span>
             </div>
-          ) : (
-            <div className="tab-body">
-              <p className="mono list-title">出厂脚本 FACTORY SCRIPTS</p>
-              <div className="prog-checks">
-                <Check type="checkbox" defaultChecked>开机自检</Check>
-                <Check type="checkbox" defaultChecked>低电量报警</Check>
-                <Check type="checkbox">跌倒保护</Check>
-              </div>
-              <div className="load-note">
-                <p className="mono">正在读取自定义动作…</p>
-                <Skeleton width="82%" />
-                <Skeleton width="58%" />
-              </div>
+          </div>
+        </div>
+
+        {/* 中部控制排：3 枚音色模式机械键 + PLAY/STOP + BPM 步进 */}
+        <div className="synth-controls">
+          <div className="mode-bank" role="group" aria-label="音色引擎切换">
+            {ENGINES.map((item) => {
+              const selected = item.id === engineId
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`hw-key ${selected ? 'is-selected' : ''}`}
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setEngineId(item.id)
+                    triggerSynthTick(audioCtxRef, item, playhead)
+                  }}
+                >
+                  <span className="hw-led" aria-hidden="true" />
+                  <span className="hw-key-label">{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="transport-bank">
+            <button
+              type="button"
+              className={`hw-play ${playing ? 'is-playing' : ''}`}
+              aria-pressed={playing}
+              onClick={handleTogglePlay}
+            >
+              <span className="hw-play-dot" aria-hidden="true" />
+              <span>{playing ? 'STOP' : 'PLAY'}</span>
+            </button>
+
+            <div className="bpm-stepper" role="group" aria-label="BPM 速度调节">
+              <button
+                type="button"
+                className="bpm-btn"
+                aria-label="降低 BPM"
+                onClick={() => setBpm((v) => Math.max(70, v - 4))}
+              >
+                -
+              </button>
+              <span className="bpm-val">{bpm}</span>
+              <button
+                type="button"
+                className="bpm-btn"
+                aria-label="提高 BPM"
+                onClick={() => setBpm((v) => Math.min(160, v + 4))}
+              >
+                +
+              </button>
             </div>
-          )}
-          {toast && <Toast className="app-toast">{toast}</Toast>}
+          </div>
+        </div>
+
+        {/* 下部：左下角点阵扬声器孔阵 + 8 步进音序器鼓垫矩阵 */}
+        <div className="synth-deck">
+          <div className="speaker-bay" aria-hidden="true">
+            <div className="speaker-grille" />
+            <div className="speaker-meta">
+              <span className="mono">SPK 1.5W</span>
+              <span className="mono">8Ω MONO</span>
+            </div>
+          </div>
+
+          <div className="step-matrix" role="group" aria-label="8 步进音序器鼓垫">
+            {steps.map((on, i) => {
+              const isHead = playing && playhead === i
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className={`step-pad ${on ? 'is-active' : ''} ${isHead ? 'is-head' : ''}`}
+                  aria-pressed={on}
+                  aria-label={`步进 0${i + 1} ${on ? '已开启' : '已关闭'}`}
+                  onClick={() => handleToggleStep(i)}
+                >
+                  <span className="step-led" aria-hidden="true" />
+                  <span className="step-num">0{i + 1}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* 第二部分：工程规格非对称 Bento 矩阵 */
+
+function SpecsBento() {
+  const [quantize, setQuantize] = useState(true)
+  const [clockOut, setClockOut] = useState(false)
+
+  return (
+    <section className="sec wrap" id="specs">
+      <div className="sec-head">
+        <p className="eyebrow">ARCHITECTURE · 硬件架构</p>
+        <h2>为随身编曲校准每一克重量。</h2>
+        <p className="lede">
+          取消易损旋钮与外露排线，全部操作集中在低行程机械微动与抗刮 OLED 玻璃盖板内。
+        </p>
+      </div>
+
+      <div className="bento-grid">
+        {/* 7 栏：壳体与按键工程 */}
+        <Card hover className="bento-card bento-chassis">
+          <div className="bento-head">
+            <span className="mono">01 / CHASSIS &amp; KEYBED</span>
+            <Chip>±0.05MM CNC</Chip>
+          </div>
+          <h3>6061-T6 航空铝一体铣削壳体</h3>
+          <p className="bento-desc">
+            整块铝锭经五轴 CNC 掏空后做微珠喷砂阳极氧化，键床采用低行程 POM 轴心微动，提供干脆明确的段落回弹，避免口袋误触。
+          </p>
+          <div className="bento-metrics">
+            <div className="metric-row">
+              <div className="metric-label mono">
+                <span>铝合金结构件质量配比</span>
+                <span>64%</span>
+              </div>
+              <Progress value={64} tone="primary" />
+            </div>
+            <div className="metric-row">
+              <div className="metric-label mono">
+                <span>高密度电芯与声学腔占比</span>
+                <span>36%</span>
+              </div>
+              <Progress value={36} tone="neutral" />
+            </div>
+          </div>
+        </Card>
+
+        {/* 5 栏：反色深舱信号链路 */}
+        <Card className="bento-card bento-signal">
+          <div className="bento-head">
+            <span className="mono signal-code">02 / SIGNAL PATH</span>
+            <span className="signal-badge mono">24-BIT</span>
+          </div>
+          <h3>无损数字音频链路</h3>
+          <dl className="spec-list">
+            <div>
+              <dt>采样规格</dt>
+              <dd>48 kHz / 24-bit</dd>
+            </div>
+            <div>
+              <dt>动态范围</dt>
+              <dd>112 dB (A-Weighted)</dd>
+            </div>
+            <div>
+              <dt>耳机推力</dt>
+              <dd>32 Ω / 85 mW</dd>
+            </div>
+            <div>
+              <dt>内置存储</dt>
+              <dd>128 MB 闪存采样库</dd>
+            </div>
+          </dl>
+        </Card>
+
+        {/* 5 栏：实时步进与同步开关 */}
+        <Card hover className="bento-card bento-sync">
+          <div className="bento-head">
+            <span className="mono">03 / CLOCK &amp; SYNC</span>
+          </div>
+          <h3>步进量化与硬件时钟</h3>
+          <div className="switch-stack">
+            <div className="switch-item">
+              <div>
+                <span className="switch-title">1/16 实时步进量化</span>
+                <span className="switch-sub mono">QUANTIZE GRID LOCK</span>
+              </div>
+              <Switch
+                checked={quantize}
+                onChange={(e) => setQuantize(e.target.checked)}
+                aria-label="1/16 实时步进量化"
+              />
+            </div>
+            <div className="switch-item">
+              <div>
+                <span className="switch-title">TRS 脉冲时钟输出</span>
+                <span className="switch-sub mono">2 PPQN SYNC OUT</span>
+              </div>
+              <Switch
+                checked={clockOut}
+                onChange={(e) => setClockOut(e.target.checked)}
+                aria-label="TRS 脉冲时钟输出"
+              />
+            </div>
+          </div>
+          <Alert tone={clockOut ? 'success' : 'info'}>
+            {quantize ? '步进吸附已开启，' : '自由录制模式（未量化），'}
+            {clockOut ? 'TRS 同步端口正在输出主时钟脉冲。' : '同步端口处于高阻监听待命。'}
+          </Alert>
+        </Card>
+
+        {/* 7 栏：示警黄工程铭牌卡 */}
+        <Card className="bento-card bento-power">
+          <div className="bento-head">
+            <span className="mono">04 / FIELD POWER &amp; I/O</span>
+            <span className="power-tag mono">18H BATTERY</span>
+          </div>
+          <h3>全天候离线续航与物理接口</h3>
+          <p className="bento-desc">
+            内置 2100mAh 锂聚合物电芯，支持 USB-C 一线直连供电、固件刷写与双向数字音频传输，摆脱外置声卡束缚。
+          </p>
+          <div className="power-bars">
+            <div className="metric-row">
+              <div className="metric-label mono">
+                <span>连续离电演奏续航</span>
+                <span>18 HRS</span>
+              </div>
+              <Progress value={88} tone="accent" />
+            </div>
+            <div className="metric-row">
+              <div className="metric-label mono">
+                <span>USB-C PD 30 分钟快充</span>
+                <span>75%</span>
+              </div>
+              <Progress value={75} tone="primary" />
+            </div>
+          </div>
+          <div className="io-chips">
+            <Chip>3.5MM LINE OUT</Chip>
+            <Chip>SYNC IN / OUT</Chip>
+            <Chip>MIDI TRS-A</Chip>
+            <Chip>USB-C AUDIO</Chip>
+          </div>
         </Card>
       </div>
     </section>
   )
 }
 
-function Versions() {
-  return (
-    <section className="sec wrap" id="versions">
-      <div className="sec-head">
-        <p className="eyebrow">VERSIONS · 三个版本</p>
-        <h2>选一盒，带回家。</h2>
-        <p className="lede">三个版本共用同一套骨架与控制器，差别在装甲、配件和动作存储。</p>
-      </div>
-      <div className="table-scroll">
-        <Table
-          head={['规格', '标准版', '豪华版', '典藏版']}
-          body={[
-            ['零件数', '138 件', '217 件', '286 件'],
-            ['可动关节', '26 处', '26 处', '31 处'],
-            ['骨架', '锌合金压铸', '锌合金压铸', '锌合金压铸'],
-            ['装甲', 'ABS 预分色', 'ABS + 电镀件', 'ABS + 电镀 + 金属色贴'],
-            ['动作存储', '20 组', '60 组', '120 组'],
-            ['价格', '¥499', '¥699', '¥1099'],
-          ]}
-        />
-      </div>
-    </section>
-  )
-}
+/* 第三部分：Tabs 联动版本与附件对比表 */
 
-function Quote() {
-  return (
-    <section className="sec wrap">
-      <figure className="quote">
-        <blockquote>「关节的阻尼感调得真妙，摆个起手式，真站得住。」</blockquote>
-        <figcaption>
-          <Avatar>铁</Avatar>
-          阿铁 · 首批拼完的玩家
-        </figcaption>
-      </figure>
-    </section>
-  )
-}
+const VERSION_HEAD = ['工程指标', 'MOD-07 CORE', 'MOD-07 FIELD', 'MOD-07 STUDIO']
+const VERSION_BODY = [
+  ['壳体工艺', '微珠阳极铝灰', '原色拉丝航空铝', '阳极铝灰 + 碳黑双机'],
+  ['合成引擎', '双引擎 + 8 步进', '双引擎 + 16 步进', '双机同步 32 步进'],
+  ['内置采样容量', '64 MB', '128 MB', '128 MB × 2'],
+  ['出厂预置库', '4 组原厂音色包', '8 组定制工业采样', '12 组全套母带音色'],
+  ['机身尺寸 / 重量', '142 × 98 × 14 mm / 340 g', '142 × 98 × 14 mm / 340 g', '双机联控含硬壳收纳'],
+  ['建议零售价', '¥1,499', '¥1,899', '¥3,299'],
+]
 
-function Cta() {
+const ACCESSORY_HEAD = ['接口 / 附件', '规格定义', 'CORE 标配', 'FIELD / STUDIO']
+const ACCESSORY_BODY = [
+  ['USB-C 编织线', '480Mbps 音频直传 / PD 供电', '标配 ×1', '标配 ×2（含弯头）'],
+  ['TRS 3.5mm 音频线', '镀金三段式立体声屏蔽线', '选配', '标配 ×1'],
+  ['SYNC 同步分线器', '1 分 2 脉冲时钟分配线', '选配', 'STUDIO 标配'],
+  ['EVA 压模保护壳', '防震防水拉链便携箱', '选配', 'FIELD / STUDIO 标配'],
+  ['出厂校准卡', '序列号独立声学频响实测单', '标配 ×1', '标配 ×1'],
+]
+
+function Editions() {
+  const [tab, setTab] = useState(0)
+
   return (
-    <section className="sec wrap" id="reserve">
-      <div className="cta-card">
-        <h2>把第一台机甲开回家。</h2>
-        <p className="lede">留个邮箱，开放预约和出货那天，第一个通知你。</p>
-        <div className="cta-form">
-          <Field label="邮箱" type="email" placeholder="name@mail.com" helper="只用来发预约与出货通知" />
-          <Check type="checkbox" defaultChecked>同意接收 UNIT-07 的出货与固件通知</Check>
-          <Button>提交预约</Button>
+    <section className="sec wrap" id="editions">
+      <div className="editions-header">
+        <div className="sec-head">
+          <p className="eyebrow">SPECIFICATIONS · 版本矩阵</p>
+          <h2>按编制选择你的桌面或随身单元。</h2>
         </div>
+        <Tabs items={['机型版本对比', '物理接口与附件清单']} value={tab} onChange={setTab} />
+      </div>
+
+      <div className="table-scroll">
+        {tab === 0 ? (
+          <Table head={VERSION_HEAD} body={VERSION_BODY} />
+        ) : (
+          <Table head={ACCESSORY_HEAD} body={ACCESSORY_BODY} />
+        )}
       </div>
     </section>
   )
 }
+
+/* 页脚：精密条形码与出厂批号 */
 
 function Footer() {
   return (
     <footer className="footer wrap">
       <div className="foot-brand">
-        <a className="brand" href="#">
-          <span className="brand-mark" aria-hidden="true">07</span>
-          七号机
-        </a>
+        <div className="foot-mark-row">
+          <span className="brand-plate">
+            <span className="brand-dot" aria-hidden="true" />
+            MOD-07
+          </span>
+          <span className="mono foot-sn">SN: MOD07-2026-B04</span>
+        </div>
         <Barcode />
-        <p className="mono foot-code">UNIT-07 · 1/12 SCALE PROGRAMMABLE MECHA KIT</p>
-        <p className="foot-warn">本模型为收藏展示用途，不适合十四岁以下儿童。</p>
+        <p className="mono foot-spec">
+          DESIGNED IN LAB-07 · 6061-T6 ALUMINUM · CE / FCC / ROHS COMPLIANT
+        </p>
       </div>
+
       <div className="foot-side">
         <ul className="foot-links">
           {LINKS.map(({ href, label }) => (
@@ -505,11 +642,8 @@ function Footer() {
               <a href={href}>{label}</a>
             </li>
           ))}
-          <li>
-            <a href="#reserve">预约</a>
-          </li>
         </ul>
-        <p className="foot-copy">© 2026 七号机工坊 · 慢慢拼，别丢件。</p>
+        <p className="foot-copy">© 2026 LAB-07 音频仪器实验室 · 物理旋钮之外的另一种精度。</p>
       </div>
     </footer>
   )

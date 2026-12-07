@@ -8,41 +8,47 @@ dial:
   variance: 5
   motion: 4
 color:
-  bg: '#FBF6EE'
-  surface: '#FFFDF8'
-  surface-muted: '#F5EEE2'
-  surface-strong: '#EDE3D2'
-  text: '#3D2E26'
-  text-muted: '#726254'
-  text-faint: '#9C8B7D'
-  border: '#E5D9C3'
-  primary: '#B5532B'
-  on-primary: '#FFFDF8'
-  primary-hover: '#C4623A'
-  primary-soft: '#F9E0D0'
-  on-primary-soft: '#6B2F14'
-  accent-soft: '#F8E3B5'
-  on-accent-soft: '#87560F'
-  success: '#55744E'
-  danger: '#B0453A'
-  danger-soft: '#F8DDD6'
-  on-danger-soft: '#6E2419'
-  inverse: '#33261E'
+  bg: '#FAF7F2'
+  surface: '#FFFDF9'
+  surface-muted: '#F3EDE3'
+  surface-strong: '#E9E0D1'
+  border: '#E2D7C5'
+  text: '#2C231D'
+  text-muted: '#66584D'
+  text-faint: '#948477'
+  primary: '#B84A27'
+  on-primary: '#FFFDF9'
+  primary-hover: '#C95A36'
+  primary-soft: '#F8E1D6'
+  on-primary-soft: '#6A240E'
+  accent-soft: '#F5E6CC'
+  on-accent-soft: '#6E4715'
+  success: '#4F6E48'
+  danger: '#AC3E34'
+  danger-soft: '#F7DDD7'
+  on-danger-soft: '#691E18'
+  inverse: '#2C231D'
   on-inverse: '#F5EEE2'
+  sun-beam: '#FCEFD4'
+  sun-shade: '#E6D3B3'
+  rain-beam: '#EFEBE2'
+  rain-shade: '#DED7C8'
+  dusk-beam: '#F8D9C6'
+  dusk-shade: '#E0BA9F'
 font:
-  display: Newsreader Variable, Noto Serif SC Variable, Songti SC, serif
-  body: Nunito Sans Variable, PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif
-  label: Quicksand Variable, PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif
+  display: "'Instrument Serif', 'Newsreader Variable', 'Noto Serif SC Variable', serif"
+  body: "'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
+  label: "'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
 type:
-  display: { font: display, size: 48px, weight: 500, line: 56px }
-  h1: { font: display, size: 32px, weight: 500, line: 40px }
-  h2: { font: display, size: 24px, weight: 500, line: 32px }
-  h3: { font: display, size: 18px, weight: 500, line: 26px }
-  lede: { font: body, size: 18px, weight: 400, line: 30px }
-  body: { font: body, size: 16px, weight: 400, line: 26px }
-  caption: { font: body, size: 14px, weight: 400, line: 22px }
-  label: { font: label, size: 14px, weight: 600, line: 20px, tracking: 0.02em }
-  label-caps: { font: label, size: 12px, weight: 600, line: 16px, tracking: 0.12em }
+  display: { font: display, size: 64px, weight: 400, line: 1.08, tracking: -0.02em }
+  h1: { font: display, size: 40px, weight: 400, line: 1.18, tracking: -0.015em }
+  h2: { font: display, size: 28px, weight: 400, line: 1.25 }
+  h3: { font: display, size: 20px, weight: 400, line: 1.35 }
+  lede: { font: body, size: 18px, weight: 400, line: 1.65 }
+  body: { font: body, size: 16px, weight: 400, line: 1.7 }
+  caption: { font: body, size: 14px, weight: 400, line: 1.55 }
+  label: { font: label, size: 13px, weight: 500, line: 1.2, tracking: 0.04em }
+  label-caps: { font: label, size: 11px, weight: 600, line: 1.2, tracking: 0.14em }
 space:
   xs: 4px
   sm: 8px
@@ -50,20 +56,20 @@ space:
   lg: 24px
   xl: 32px
   2xl: 48px
-  section: clamp(4rem, 10vw, 7rem)
+  section: clamp(4rem, 9vw, 6.5rem)
 radius:
-  sm: 12px
+  sm: 10px
   md: 16px
-  lg: 24px
-  xl: 32px
-  field: 16px
+  lg: 22px
+  xl: 28px
+  field: 14px
   control: 999px
-  card: 24px
+  card: 22px
 border:
   width: 1px
 shadow:
-  card: '0 8px 24px -12px rgba(61, 46, 38, 0.10), 0 1px 2px rgba(61, 46, 38, 0.04)'
-  float: '0 24px 48px -16px rgba(61, 46, 38, 0.16)'
+  card: '0 10px 28px -14px rgba(44, 35, 29, 0.10), 0 1px 2px rgba(44, 35, 29, 0.04)'
+  float: '0 24px 48px -18px rgba(44, 35, 29, 0.16)'
 control:
   height: 48px
   height-sm: 40px
@@ -72,7 +78,7 @@ control:
   focus-width: 2px
   focus-offset: 3px
 effect:
-  grain: 0.04
+  grain: 0.045
 motion:
   fast: 160ms
   base: 280ms
@@ -86,171 +92,120 @@ motion:
 
 ## 1. 氛围与气质
 
-冬日午后的室内。阳光斜斜地铺在奶油色的墙上，桌上的茶已经不烫了，屋子里没有什么在催你。这套风格要做的就是那种房间：温和、有阳光、不急，更像一张保存得很好的纸或一幅日系生活插画，而不是一个科技产品。
+冬日午后，木百叶窗半掩的房间。斜照的光束缓慢横越奶油色棉纸墙面，桌上的纸笺留着墨痕，没有任何界面在催促行动。这套风格追求独立生活杂志（如 Kinfolk 与 Cereal）的编辑部质地：克制、宽阔、纸感真实，用大字阶衬线与柔和光影取代任何具象装饰。
 
-关键词：温暖、阳光、柔软、纸感、手作、安静、不急。
+关键词：暖棉纸、斜光、慢节拍、杂志编年、触感、克制、安静。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
-| 密度 | 3 / 10 | 画廊般的疏朗。每个视图只放很少的元素，留大片安静的区域，一屏只讲一件事 |
-| 变化 | 5 / 10 | 柔和的非对称。5/7 分栏、插画偏置、留白不在正中。不僵硬，也不凌乱 |
-| 动效 | 4 / 10 | 缓慢，像呼吸。不弹跳，不做戏 |
+| 密度 | 3 / 10 | 画廊级的留白。每屏只聚焦一件事，靠大面积纸底呼吸，不塞满信息盒 |
+| 变化 | 5 / 10 | 温和的非对称。5/7 与 7/5 编辑部双栏、偏置光影画布，既不呆板也不凌乱 |
+| 动效 | 4 / 10 | 像日光移动一样缓慢。仅作用于透明度、位移与光影角度，不做弹跳 |
 
-**柔软，但有纪律。** 外框（边框、阴影、分割线）圆而暖、对比很低，正文的对比度保持舒服。暖意来自色板和书卷气的衬线标题，不来自装饰。每个屏幕只留一个情绪锚点，通常是一张插画，其余元素都退后让它呼吸。
+**柔软，但有出版物纪律。** 边框与阴影圆润、低对比，靠 `64px` 展示字阶与 `16px` 正文拉开清晰的阅读秩序。情绪锚点永远来自「排版构图 + 纯 CSS 光学材质 + 可交互的纸面器物」，绝不使用简笔画插图充数。
 
-**材质隐喻：哑光纸。** 不是玻璃、塑料或金属。没有高光渐变，没有玻璃拟态，没有反光。唯一允许的纹理是一层几乎看不见的纸纹（`effect.grain`）。
+**材质隐喻：暖棉纸与百叶窗斜光。** 表面为哑光棉纸（`effect.grain: 0.045`），没有高光玻璃拟态，没有冷灰金属，阴影带有深烘焙褐底色。唯一的光感来自纯 CSS 多层斜向渐变模拟的窗棂日影。
 
-**语气。** 温和、具体、亲切。短句，日常用词，不制造紧迫感，不用感叹号。标题一口气读完。
+**语气。** 平实、具体、有分寸。像朋友在书桌旁留下的短笺，不用感叹号，不制造焦虑与紧迫感。
 
 ## 2. 色彩
 
-整套色板全是暖色。中性色从奶油到可可，没有任何冷灰；交互色只有一个。
+整套色板以暖棉纸、燕麦、深烘焙褐构成中性轴，没有任何冷灰或纯黑；交互焦点只保留明净焦柿红一种色相。
 
-**纸与可可（中性色）**
+**棉纸与烘焙褐（中性色）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.bg` | 暖米白 | `#FBF6EE` | 页面画布、默认底色，像晒过太阳的灰泥墙 |
-| `color.surface` | 纸白 | `#FFFDF8` | 卡片、输入框、浮起的表面。全系统最亮的颜色，用它代替纯白 |
-| `color.surface-muted` | 奶泡 | `#F5EEE2` | 悬停态、安静的凹槽、表头 |
-| `color.surface-strong` | 燕麦 | `#EDE3D2` | 填充型输入、色调标签、骨架屏 |
-| `color.border` | 暖沙 | `#E5D9C3` | 发丝线：边框与分割线 |
-| `color.text-faint` | 麦茶 | `#9C8B7D` | 占位符、禁用文字、装饰性文字。对暖米白只有 3.0:1，凡是需要阅读的内容都不要用它 |
-| `color.text-muted` | 拿铁棕 | `#726254` | 次级文字、说明、标签 |
-| `color.text` | 可可棕 | `#3D2E26` | 主文字、深色表面。全系统最深的颜色，不用纯黑 |
+| `color.bg` | 暖棉纸白 | `#FAF7F2` | 页面画布、默认底色，柔和温润的印刷纸感 |
+| `color.surface` | 象牙纸白 | `#FFFDF9` | 卡片、输入框、浮起手记纸面，全系统最亮的表面 |
+| `color.surface-muted` | 浅奶泡 | `#F3EDE3` | 次级托盘、安静凹槽、悬停衬底 |
+| `color.surface-strong` | 燕麦纸 | `#E9E0D1` | 色调标签底、进度条轨道、骨架屏 |
+| `color.border` | 暖沙线 | `#E2D7C5` | 1px 发丝线：栏位分割与卡片描边 |
+| `color.text-faint` | 麦茶灰 | `#948477` | 占位符、辅助序号。禁止用于需要仔细阅读的正文 |
+| `color.text-muted` | 浅焙褐 | `#66584D` | 眉标、日期说明、次级段落 |
+| `color.text` | 深烘焙褐 | `#2C231D` | 主标题、正文、深色表面。全系统最深的颜色，绝不用纯黑 |
 
 **唯一的交互色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 柿子橙 | `#B5532B` | 主按钮、链接、选中态、焦点环。晒干的、带土感的橙，安静而不刺眼 |
-| `color.on-primary` | 纸白 | `#FFFDF8` | 柿子橙上的文字与图标 |
-| `color.primary-hover` | | `#C4623A` | 主按钮悬停时略提亮 |
-| `color.primary-soft` | 柿皮 | `#F9E0D0` | 浅色容器：选中行、柔和按钮、标签 |
-| `color.on-primary-soft` | 烤柿 | `#6B2F14` | 柿皮上的文字与图标 |
+| `color.primary` | 焦柿红 | `#B84A27` | 主按钮、激活态、焦点环、当前日期标记。明净而有泥土质感 |
+| `color.on-primary` | 象牙纸白 | `#FFFDF9` | 焦柿红按钮上的文字与图标 |
+| `color.primary-hover` | 暖柿橙 | `#C95A36` | 主按钮悬停微亮 |
+| `color.primary-soft` | 柿皮粉 | `#F8E1D6` | 选中标签、柔和按钮、轻提示底色 |
+| `color.on-primary-soft` | 烤柿棕 | `#6A240E` | 柿皮粉上的深色文字 |
 
-柿子橙上的文字只用纸白；柿子橙做的文字只放在暖米白或纸白上，放在有色底上时改用烤柿。
-
-**环境光：只做背景，不参与交互**
+**环境光与百叶窗色阶（只做画布气氛，不作交互色）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.accent-soft` | 蜜色 | `#F8E3B5` | 阳光底色：Hero 背景、高亮卡片、进度条轨道。不做按钮、链接、图标 |
-| `color.on-accent-soft` | 深蜜 | `#87560F` | 蜜色上的文字与图标 |
+| `color.accent-soft` | 暖蜜底 | `#F5E6CC` | 日光纸板底色、高亮标签底、引文衬底 |
+| `color.on-accent-soft` | 深蜜褐 | `#6E4715` | 暖蜜底上的文字 |
+| `color.sun-beam` / `sun-shade` | 午后光与影 | `#FCEFD4` / `#E6D3B3` | 14:20 晴日百叶窗光栅梯度 |
+| `color.rain-beam` / `rain-shade` | 雨后散射光影 | `#EFEBE2` / `#DED7C8` | 16:05 雨后书页的柔和漫射光栅 |
+| `color.dusk-beam` / `dusk-shade` | 暮色斜光影 | `#F8D9C6` / `#E0BA9F` | 17:40 日落归途的暖橘光栅 |
 
-**状态：只用在文字和小图标上，不做大面积填充**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.success` | 鼠尾草 | `#55744E` | 成功 |
-| `color.danger` | 陶红 | `#B0453A` | 错误与危险操作的文字 |
-| `color.danger-soft` | 腮粉 | `#F8DDD6` | 错误容器 |
-| `color.on-danger-soft` | 陶土 | `#6E2419` | 腮粉上的文字 |
-
-**反色**
+**状态与反色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.inverse` | 深可可 | `#33261E` | 深色 toast、tooltip |
-| `color.on-inverse` | 奶泡 | `#F5EEE2` | 深可可上的文字 |
+| `color.success` | 鼠尾草 | `#4F6E48` | 完成与安静确认状态 |
+| `color.danger` | 陶土红 | `#AC3E34` | 错误与不可逆操作文字 |
+| `color.danger-soft` | 浅陶粉 | `#F7DDD7` | 错误提示容器 |
+| `color.on-danger-soft` | 深陶褐 | `#691E18` | 错误容器上的文字 |
+| `color.inverse` | 深烘焙褐 | `#2C231D` | 深色提示条与 Toast 底色 |
+| `color.on-inverse` | 浅奶泡 | `#F5EEE2` | 反色表面文字 |
 
-**阴影**永远带可可色，不用黑。卡片用 `shadow.card`，浮层用 `shadow.float`。
+**禁用的颜色**：纯黑 `#000000`；纯白 `#FFFFFF`；冷灰（slate/zinc/cool-gray）；紫罗兰与高饱和霓虹色；与焦柿红竞争的第二种交互色相。
 
-**禁用的颜色**：纯黑 `#000000`；纯白 `#FFFFFF` 做表面；冷灰（slate、zinc、蓝灰）；紫色与紫罗兰；霓虹色；饱和度高于 80% 的强调色；任何第二种交互色相。
+## 3. 排版与字阶
 
-## 3. 字体排印
+以出版物级衬线撑起情绪高度，用干净人文无衬线承接长文与界面交互。
 
-三种声线，同一种脾气。
+- **展示与标题（`font.display`）**：`'Instrument Serif', 'Newsreader Variable', 'Noto Serif SC Variable', serif`。`Instrument Serif` 的修长笔势与斜体（400 italic）负责西文刊头与时刻数字，中文自然落入思源宋体（400 字重，绝不加粗）。
+- **正文（`font.body`）**：`'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`。16px 字号搭配 `1.7` 宽裕行高，单行中文控制在 28–36 字以内。
+- **界面与标签（`font.label`）**：同族无衬线，13px / 500 / `0.04em` 字距用于操作按钮与标签；眉标用 `type.label-caps`（11px / 600 / `0.14em`）。
+- **数字排版**：计时器、日期与时刻编号统一开启 `font-variant-numeric: tabular-nums`，确保秒数跳动时不发生左右位移。
 
-- **标题：`font.display`**。Newsreader 负责拉丁字母与数字，中文落到思源宋体，是全系统的「明朝体」声线。只用 400–500 字重，不用粗体。靠字号和字重拉开层级：display 48px、H1 32px、H2 24px、H3 18px。标题负责情绪，一口气读完。
-- **正文：`font.body`**。Nunito Sans 是友好的人文无衬线，中文用苹方、思源黑体。正文 400，强调用 600。行高放松到 1.6–1.65，一行最多 65 个字符，次级文字用拿铁棕。字号：导语 18px、正文 16px、说明 14px。
-- **标签与界面：`font.label`**。Quicksand 是圆几何无衬线。按钮、标签、导航用 14px / 600 / 0.02em 字距；标题上方的小眉标用 `type.label-caps`（12px / 600 / 0.12em 字距）。
-- **数据密集的视图**（表格、设置页）：行标题改回 Nunito Sans，只有页面标题保留衬线。
-- 只有真正的代码用等宽字体。散文里的数字用正文字体，开启等宽数字（`font-variant-numeric: tabular-nums`）。
+**字阶张力**：`display` 64px（1.08 行高，-0.02em 字距）→ `h1` 40px → `h2` 28px → `h3` 20px → `lede` 18px → `body` 16px → `caption` 14px → `label` 13px。靠清晰的尺度差建立秩序，不用粗体衬线硬撑层级。
 
-**禁用**：Inter、Roboto、system-ui 作为身份字体；通用衬线（Times New Roman、Georgia、Garamond、Palatino）；字重超过 600；渐变、描边或发光的文字。
+## 4. 布局与空间
 
-## 4. 组件规范
+- **版心与边距**：最大宽度 `1200px` 居中，左右留白 `clamp(20px, 4vw, 64px)`。
+- **编辑部非对称分栏**：优先使用 `5fr 7fr` 或 `7fr 5fr` CSS Grid，让文字与光影画布各安其位，不把文字叠压在装饰图上。
+- **结构层次**：先用 `space.section`（`clamp(4rem, 9vw, 6.5rem)`）留白隔开主题，再用 `1px` 暖沙发丝线做微弱分界，最后才在可交互的纸质器物上使用 `Card` 装框。
+- **圆角家族**：小型标签与按钮用 `control: 999px` 药丸；输入框用 `field: 14px`；日常卡片与手记纸张用 `card: 22px`；外层光影画布用 `xl: 28px`。圆润统一，无生硬尖角。
 
-- **按钮**：药丸形，高 48px（小号 40px），左右内边距 22px，Quicksand 600 标签。
-  - 主按钮：柿子橙底、纸白文字。悬停略提亮到 `color.primary-hover`，没有光晕。
-  - 次按钮：纸白底加 1px 暖沙描边，或燕麦底加可可棕文字。
-  - 柔和按钮：柿皮底、烤柿文字。
-  - 文字按钮：拿铁棕文字，悬停加深到可可棕。
-  - 按下 `scale(0.97)`，像轻轻按进坐垫。焦点是 2px 柿子橙描边、向外 offset 3px。一个视图里只有一个主按钮。
-- **卡片**：纸白底，24px 圆角，1px 暖沙描边，耳语级的阴影，内边距 24–32px。Hero 画板用 32px 圆角。卡片只用来归组相关内容；列表和密集数据用发丝线与留白，不用盒子。
-- **输入框**：纸白底，1px 麦茶描边，16px 圆角，高 48px。标签在上方（`type.label`，拿铁棕），辅助说明在下方（`type.caption`，拿铁棕），错误说明在下方（陶红）。不用浮动标签。
-- **标签**：药丸形。默认燕麦底加可可棕文字；选中用柿皮底加烤柿文字；高亮用蜜色底加深蜜文字。
-- **导航**：安静。左边是衬线字标，中间四五个文字链接，右边一个小药丸主按钮。在暖米白上只留一条 1px 暖沙底线。
-- **加载**：骨架屏，形状与布局完全一致，燕麦底加缓慢（2.4s）的蜜色微光扫过。不用圆形转圈。
-- **空状态**：一张小插画，一句温和的话，一个操作。不要只写「暂无数据」。
-- **错误状态**：就地提示，句子语气，带着安抚（「嗯，这次还没存上。」）。腮粉容器加陶土文字，并给出明确的恢复操作。不只用颜色区分，一定配上文字或图标。
-- **Toast**：深可可底、奶泡文字（`color.inverse` / `color.on-inverse`），16px 圆角，柔和阴影，前面带一个柿子橙或鼠尾草色的小图标。
-- **分割线**：1px 暖沙。能用留白就不用分割线。
-- **进度与滑块**：6px 燕麦轨道，柿子橙填充，16px 纸白滑块加麦茶描边。
+## 5. 组件规范
 
-## 5. Hero 与版式
+- **按钮（`Button`）**：全圆角药丸，高 `48px`（小号 `40px`），水平内边距 `22px`。主按钮为焦柿红底配象牙纸白字；次按钮象牙纸白底配 1px 暖沙描边；柔和按钮使用柿皮粉底配烤柿棕字。按下微缩 `scale(0.97)`，焦点环为 `2px` 焦柿红加 `3px` 外偏。
+- **纸质手记卡（`Card`）**：`22px` 圆角，象牙纸白底，1px 暖沙描边，可可色调柔和阴影 `shadow.card`。仅在容纳独立互动单元（如午后手记卡、一周晴雨索引卡）时使用。
+- **心境标签（`Chip`）**：药丸形，默认燕麦纸底，选中切换为柿皮粉配烤柿棕文字，高亮态用暖蜜底。作可点击筛选或心境标记时，触控容器热区不小于 `44px`。
+- **进度条（`Progress`）**：`6px` 高燕麦纸圆角轨道，焦柿红填充，用于静息计时器等缓变状态，不用喧闹的环形仪表盘。
+- **导航与折叠菜单（`Nav` / `Menu`）**：顶栏以 `1px` 暖沙底线收束，左为衬线字标与极简几何印记，中为 3 个克制锚点，右为单一小号主按钮；窄屏下收进带文字标签的 `Menu` 按钮。
 
-Hero 是一个安静、有阳光的瞬间，不是一段推销词。
+## 6. 动效规范
 
-- **非对称分栏**：左对齐的文字列（5/12）挨着插画板（7/12），或反过来 7/5。禁用居中 Hero。
-- **插画板**：32px 圆角的画框，装一幅只用本色板画的平面插画：窗光、茶、植物、猫、叠好的毯子。背景是蜜色或柿皮的底色，让它读起来像一滩阳光。
-- **标题**：display 字体，最多两行，具体而温暖（「慢一点，下午还很长。」）。不要口号，不要感叹号。
-- **行内插画**（inline image typography）是标志性的小心思：在标题的词与词之间嵌一枚与字同高、20px 圆角的小插画。
-- **克制行动号召**：只放一个主药丸按钮。不放次级链接，按钮下面不放小字。
-- **不要填充文字**：不要「向下滚动探索」、滚动箭头、跳动的箭头。
-- **不重叠**：文字不压在插画上，各占各的区域。
+- **阻尼节奏**：`fast: 160ms`、`base: 280ms`、`slow: 480ms`，统一采用 `cubic-bezier(0.22, 1, 0.36, 1)` 平滑减速，禁止弹性回弹（bounce）与夸张旋转。
+- **状态联动**：切换不同午后时刻时，百叶窗斜光条纹角度、色温梯度与纸面微移同步在 `slow` 时长内过渡，给人太阳西斜的真实感。
+- **性能与可访问性**：仅对 `transform`、`opacity`、`background` 与自定义角度变量做轻过渡；纸纹 `::before` 层设为 `pointer-events: none`；在 `prefers-reduced-motion: reduce` 下自动关闭入场与缓动循环。
 
-版式规则：
+## 7. 材质与光线（零简笔画铁律）
 
-- **网格优先，柔和地非对称。** 12 栏 CSS Grid，用 5/7、7/5 或 4/8 分栏，只在确实需要安静对称时才 50/50。特性区左右交错排布。不用 flexbox 的百分比算术（禁用 `calc(33% - 1rem)` 这类写法）。
-- **版心**最大 1200px 居中，比常见的窄一些，是舒服的阅读宽度。左右内边距：手机 20px、平板 32px、桌面 64px。
-- **纵向节奏**：区块间距用 `space.section`。8px 基础单位，间距档位 8 / 16 / 24 / 32 / 48 / 64。
-- **耳语级的结构**：先用留白分隔内容，其次发丝线，最后才是卡片。
-- **不重叠的元素**：没有绝对定位压在图上的文字，每个元素各占其位。`z-index` 只给导航、弹窗和遮罩用。
-- **全高区块**用 `min-height: 100dvh`，不用 `100vh`。
-- **圆角语言**：可交互的东西用药丸，输入框与缩略图 16px，卡片 24px，Hero 画框 32px，头像是正圆。没有尖角。
+- **纯 CSS 光影画布**：Hero 主视觉由多层 CSS 渐变构造——基底为随时间变化的暖光渐变，中层为 `repeating-linear-gradient` 斜向百叶窗栅格光影，表层叠加柔和椭圆日光漫射晕染与全局棉纸颗粒（`effect.grain: 0.045`）。
+- **几何符号克制**：除 `20px` 以下极简 UI 图标（如折叠菜单箭头）与纯几何圆点/细线（如晴雨索引的几何标记）外，**严禁手绘任何具象物体或场景简笔画**（禁止猫、茶杯、云朵、房子、人物、植物等 SVG）。
+- **引文装帧**：杂志编年里的引文不使用社交软件式圆形头像证言卡，而采用左侧 `2px` 焦柿红竖线装帧与出版物式地点/日期落款。
 
-## 6. 响应式
+## 8. 文案语气
 
-硬性要求：每个屏幕都要在 375px、768px、1440px 三个宽度下成立。
+- **真实生活切面**：描述具体的光影、气温、茶温或街道细节（「三点半的阳光移到书脊上」「雨停后巷口飘来一点桂花味」），而非空洞的口号。
+- **不催促的留白感**：功能提示语保持温和与可选性（「随时可以停下，也可以随时继续」），绝不出现连续打卡天数、完成率排名或焦躁的倒计时红字。
+- **书志式落款**：页脚像书籍版权页一样简明交代字族、纸色与刊号，干净收尾。
 
-- **768px 以下**：所有多栏布局塌成单栏，插画与文字上下叠放，绝不并排。叠放的按钮通栏。区块间距缩到 `clamp(3rem, 10vw, 4rem)`。
-- **任何宽度都不出现横向滚动。**
-- **字号缩放**：display `clamp(2.25rem, 6vw, 3rem)`，H1 `clamp(1.75rem, 4vw, 2rem)`。正文不小于 14px，尽量 16px。
-- **触控目标**：最小 44px。
-- **导航**：链接收进带文字的菜单按钮（文字加图标），不要光秃秃的汉堡图标。
-- **插画板**：保留圆角、降低高度，不要生硬裁切。
+## 9. 禁用模式
 
-## 7. 动效
-
-- **手感**：缓慢呼吸，不弹跳。弹簧参数 `stiffness: 100, damping: 20`（临界阻尼，不过冲），时长 160–480ms，缓出 `cubic-bezier(0.22, 1, 0.36, 1)`。不用线性缓动，不用弹性或弹跳曲线。
-- **常驻微循环，保持克制**：茶杯上升起的蒸汽（8s 循环）、Hero 插画缓慢浮动（上下 4px，6–10s）、睡着的小猫轻轻起伏、阳光画板后一团慢慢呼吸的暖光。幅度小到容易错过，周期长到让人安心。
-- **错落入场**：列表和卡片在挂载时级联出现一次，间隔 60–80ms，向上 12px 淡入。不要每次滚动都重播。
-- **悬停**：卡片抬起 2px，阴影略加深；按钮提亮；图片在画框内放大到 1.02，历时 400ms。
-- **性能**：只动 `transform` 与 `opacity`。纸纹和光晕放在 `pointer-events: none` 的固定伪元素上。尊重 `prefers-reduced-motion`：关掉循环与错落入场。
-
-## 8. 插画与图像
-
-- **风格**：平面化的日系生活插画。简单形状，可见的铅笔或颗粒质感，边缘柔和，描边不超过 2px。颜色只从本系统里取（暖米白、蜜色、柿子橙、柿皮、鼠尾草、可可棕）。不要 3D 渲染，不要光亮的企业风矢量图。
-- **题材**：安静的日常瞬间：窗光、茶、植物、被褥、书、猫、天气。不要握手、办公室、仪表盘这类图库照片。
-- **装框**：永远装在圆角画框（20–32px）或圆形里。不要方形，不要出血到画布边缘。一个视图只放一张插画作为情绪锚点。
-- **占位图**：`https://picsum.photos/seed/{seed}/{w}/{h}`，下面垫蜜色或燕麦色块；头像用柿皮底的 SVG 首字母。不要外链 Unsplash。
-- **图标**：1.5px 描边，圆头圆角，单色（可可棕或拿铁棕），20–24px。只有当前激活或主操作的图标才用柿子橙。任何地方都不用 emoji。
-
-## 9. 反模式
-
-- 不用 emoji，界面、文案、代码、alt 文本里都不用。
-- 不用 Inter、Roboto 做身份字体；不用通用衬线。
-- 不用纯黑；不用纯白做表面；不用冷灰。
-- 不用霓虹、外发光、玻璃拟态、高光渐变、渐变文字、厚重投影。画板后面一团柔和的阳光可以，按钮周围的光晕不行。
-- 不引入第二种与柿子橙抢戏的交互色相，蜜色只做背景光。
-- 不要三个等宽卡片并排；不要居中 Hero；不要便当盒式的仪表盘磁贴。
-- 不重叠元素；文字不压图。
-- 不要填充性的界面文字（「向下滚动探索」「上滑查看」）、滚动箭头、跳动的箭头。
-- 不用通用占位名（张三、Acme、Nexus）；不编造统计数据，没有真实数据就用 `[指标]` 占位；不要「关键数据」「用数字说话」这类板块；不要凑整的假数字。
-- 不用「标签 // 年份」这种格式。
-- 不用 AI 味的套话（「赋能」「无缝」「重塑」「引领未来」）；不用感叹号；不制造紧迫感（「限时」「错过再等一年」）。
-- 衬线不加粗；字重不超过 600。
-- 不用圆形转圈加载；不用光秃秃的汉堡图标；不用 `h-screen`（用 `min-height: 100dvh`）。
-- 没有尖角；描边不超过 1px；同一屏幕不混用深色模式的表面。
+- 严禁手写 SVG 具象简笔画（猫、茶杯、太阳云朵、花草等）与外链图库图片。
+- 严禁使用 emoji、纯黑 `#000000`、纯白 `#FFFFFF`、冷灰色系、霓虹外发光与玻璃拟态模糊。
+- 严禁使用 `Inter`、`Roboto`、`system-ui` 作为风格字体，严禁衬线加粗（weight > 500）。
+- 严禁套用「居中大字 + 三列等宽特征卡片 + 假头像证言 + 邮箱订阅框」的千篇一律 SaaS 模板。
+- 严禁使用 `LABEL // 2025` 格式、AI 套话（「赋能」「无缝」「重塑」「极致体验」）以及虚假的占位人名与统计数字。

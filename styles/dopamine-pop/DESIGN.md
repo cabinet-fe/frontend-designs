@@ -1,58 +1,54 @@
 ---
 name: 热烈多巴胺
 en: Dopamine Pop
-summary: 把快乐穿在身上。高饱和、大色块、笑出声。
+summary: 高饱和撞色、锐利墨线描边与实体偏移影，像一张会互动的当代平面海报。
 order: 5
 dial:
   density: 7
   variance: 8
   motion: 7
 color:
-  bg: '#FFF2E8'
+  bg: '#FAF9F4'
   surface: '#FFFFFF'
-  surface-muted: '#FFE9D9'
-  surface-strong: '#FFD9BF'
-  text: '#341331'
-  text-muted: '#7C4060'
-  text-faint: '#B98CA6'
-  border: '#F5AE92'
-  primary: '#D01871'
+  surface-muted: '#F2EFE6'
+  surface-strong: '#E6E1D3'
+  text: '#18141E'
+  text-muted: '#544D60'
+  text-faint: '#847D92'
+  border: '#18141E'
+  primary: '#D6155F'
   on-primary: '#FFFFFF'
-  primary-hover: '#E22C84'
-  primary-soft: '#FFCFE1'
-  on-primary-soft: '#8F0A4E'
-  accent-soft: '#FFEA7D'
-  on-accent-soft: '#5D4300'
-  success: '#2E9E49'
-  danger: '#D23715'
-  danger-soft: '#FFD8CB'
-  on-danger-soft: '#7F1D06'
-  inverse: '#2E1233'
-  on-inverse: '#FFF2E8'
-  sticker: '#FFFFFF'
-  lime: '#B7F04C'
-  on-lime: '#31490A'
-  tangerine: '#FF8A3B'
-  on-tangerine: '#5E2500'
-  sky: '#5CC2FF'
-  on-sky: '#0B4065'
-  sun: '#FFD23F'
-  on-sun: '#62490B'
-  grape: '#9C5BE8'
+  primary-hover: '#EE2571'
+  primary-soft: '#FFE0EC'
+  on-primary-soft: '#780A34'
+  accent-soft: '#F7EB52'
+  on-accent-soft: '#2A2400'
+  success: '#1D8A4E'
+  danger: '#C92E1C'
+  danger-soft: '#FFE0DA'
+  on-danger-soft: '#6E1409'
+  inverse: '#18141E'
+  on-inverse: '#FAF9F4'
+  cobalt: '#1E4BFF'
+  on-cobalt: '#FFFFFF'
+  lime: '#B8F53D'
+  on-lime: '#1B2C00'
+  tangerine: '#FF6B2B'
+  on-tangerine: '#FFFFFF'
 font:
-  display: Lilita One, ZCOOL KuaiLe, PingFang SC, Noto Sans SC Variable, Microsoft YaHei, sans-serif
-  body: Fredoka Variable, PingFang SC, Noto Sans SC Variable, Microsoft YaHei, sans-serif
-  label: Fredoka Variable, PingFang SC, Noto Sans SC Variable, Microsoft YaHei, sans-serif
+  display: "'Syne Variable', 'Bricolage Grotesque Variable', 'Noto Sans SC Variable', sans-serif"
+  body: "'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
+  label: "'IBM Plex Mono', 'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', monospace"
 type:
-  display: { font: display, size: 56px, weight: 400, line: 64px }
-  h1: { font: display, size: 36px, weight: 400, line: 46px }
-  h2: { font: display, size: 26px, weight: 400, line: 34px }
-  h3: { font: display, size: 20px, weight: 400, line: 28px }
-  lede: { font: body, size: 18px, weight: 500, line: 30px }
-  body: { font: body, size: 16px, weight: 400, line: 26px }
-  caption: { font: body, size: 14px, weight: 500, line: 22px }
-  label: { font: label, size: 14px, weight: 700, line: 20px, tracking: 0.04em }
-  label-caps: { font: label, size: 12px, weight: 700, line: 16px, tracking: 0.14em }
+  display: { font: display, size: 70px, weight: 800, line: 0.98, tracking: '-0.03em' }
+  h1: { font: display, size: 42px, weight: 800, line: 1.12, tracking: '-0.025em' }
+  h2: { font: display, size: 28px, weight: 700, line: 1.2, tracking: '-0.02em' }
+  h3: { font: display, size: 20px, weight: 700, line: 1.3 }
+  lede: { font: body, size: 18px, weight: 500, line: 1.6 }
+  body: { font: body, size: 16px, weight: 400, line: 1.65 }
+  caption: { font: body, size: 14px, weight: 500, line: 1.5 }
+  label: { font: label, size: 13px, weight: 700, line: 1.2, tracking: 0.04em }
+  label-caps: { font: label, size: 11px, weight: 700, line: 1.2, tracking: 0.14em }
 space:
   xs: 4px
   sm: 8px
@@ -60,33 +56,30 @@ space:
   lg: 24px
   xl: 32px
   2xl: 48px
-  section: clamp(3.5rem, 9vw, 6rem)
+  section: clamp(3.5rem, 8vw, 5.5rem)
 radius:
-  sm: 12px
-  md: 16px
+  sm: 10px
+  md: 14px
   lg: 20px
-  xl: 28px
-  field: 16px
+  xl: 24px
+  field: 12px
   control: 999px
-  card: 24px
+  card: 20px
 border:
   width: 2px
 shadow:
-  card: '6px 6px 0 #2E1233'
-  float: '10px 10px 0 #2E1233'
-  control: '4px 4px 0 #2E1233'
-  control-hover: '6px 6px 0 #2E1233'
+  card: '5px 5px 0 #18141E'
+  float: '8px 8px 0 #18141E'
+  control: '3px 3px 0 #18141E'
+  control-hover: '5px 5px 0 #18141E'
   control-active: 'none'
 control:
   height: 52px
   height-sm: 44px
   padding-x: 24px
-  press: scale(0.94)
+  press: translate(2px, 2px)
   focus-width: 3px
   focus-offset: 3px
-effect:
-  dot: 16%
-  checker: 20%
 motion:
   fast: 140ms
   base: 220ms
@@ -96,195 +89,125 @@ motion:
 
 # 热烈多巴胺 · Dopamine Pop
 
-> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
+> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明这套当代平面波普系统为什么成立、该怎么落地。
 
 ## 1. 氛围与气质
 
-周末早晨的游乐园门口。有人把整包贴纸倒在桌上，亮粉、荧光绿、橘子橙、汽水蓝摊成一片，挑哪张都开心。这套风格就是那一桌子贴纸：高饱和的撞色、圆润饱满的形状、带白边的贴纸和笑出声的大标题。它是甜的、热闹的、没有攻击性的——快乐来得直接，不需要解读。
+当代平面设计双年展与城市声音艺术节的视觉现场——Studio Dumbar 的张力排版遇上 Figma Config 的高饱和色块纪律。干净的画廊奶白画布托起电光洋红、钴蓝、酸柠绿与柠檬波普黄，每一张卡片、每一枚药丸按钮都由 2px 锐利暗墨描边与硬朗实体偏移影锁定边界。它热闹但不幼稚，高饱和但不糊成一团。
 
-关键词：高饱和、撞色、圆润、贴纸感、热闹、直接、甜而不腻。
+关键词：当代波普、画廊奶白、电光撞色、锐利墨线、实色硬影、高张力排印。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
-| 密度 | 7 / 10 | 排得满、节奏快，但每一格都有自己的角色。热闹不等于塞满，一格一个主角 |
-| 变化 | 8 / 10 | 故意不齐：卡片大小、颜色、旋转角度各不相同，像贴纸随手贴上去的 |
-| 动效 | 7 / 10 | 弹跳、摇摆、跑马灯。动作幅度明显、节奏快，但永远有弹性、不生硬 |
+| 密度 | 7 / 10 | 节奏紧实、信息模块各占明确版位；用网格切分和高反差色块建立秩序，不靠堆砌填满 |
+| 变化 | 8 / 10 | 非对称海报分栏、大小错落的 Bento 排期卡、打孔票根与斜切跑马灯打破三等分平均律 |
+| 动效 | 7 / 10 | 过冲回弹的弹性曲线配合按压位移，组件像实体丝网印卡片与物理按键一样干脆落位 |
 
-**甜，但不是软糖。** 圆润和热闹是它的骨架，纪律在两处：页面底色永远是低饱和的奶油色，高饱和色只出现在色块、贴纸和插画上；同一块区域里同台的撞色不超过三种（玫红之外），再多就开始晃眼。它与粗野主义不同——描边是白粗边（贴纸感）或珊瑚糖果色的细边，阴影是实色偏移，从不带怒气。
+**热烈，但极度利落。** 告别甜腻卡通和浑浊奶油底色：页面底色收束为冷静微暖的画廊奶白 `#FAF9F4`，用接近黑色的深紫墨 `#18141E`（非纯黑）勾出 2px 结构框线，让高饱和专色在清晰的结构栅格内彼此冲撞。
 
-**材质隐喻：贴纸和糖纸。** 彩色形状剪出来，边缘加一圈 3–5px 的白边，稍微歪着贴。没有玻璃、没有柔光、没有渐变光泽。装饰母题只有五种：笑脸、波浪、棋盘格、波点、放射线。
-
-**语气。** 活泼、直接、口语。像朋友发来的消息：「这周末别宅着，出门就有事干。」短句为主，可以有一点点得意，但不堆感叹号、不用网络烂梗。emoji 一律不用，要用表情就用 SVG 笑脸。
+**材质隐喻：丝网印刷海报与打孔入场票根。** 色彩只平涂、不混浊渐变；阴影只有实色偏移，没有毛玻璃或模糊投影；票根接缝处采用半圆缺口与 2px 虚线撕口，装饰元素严格限定为精密几何棋盘格、条形码、等宽编码与同心圆印章。
 
 ## 2. 色彩
 
-底色是掺了奶油的苏打水，交互色是一颗野莓，撞色是一把糖。高饱和色互相碰撞，但页面底子永远冷静。
+画廊奶白做冷静纸底，深紫墨做结构骨架，电光洋红担纲主交互，钴蓝、酸柠绿、柠檬黄与亮橘在海报与票根中分庭抗礼。
 
-**底与中性色（全部偏暖偏粉，没有一粒冷灰）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.bg` | 苏打奶油 | `#FFF2E8` | 页面画布、默认底色。低饱和的暖白，承得住任何撞色 |
-| `color.surface` | 白 | `#FFFFFF` | 卡片、输入框、导航、浮起表面。纯白在这里是允许的，它是贴纸的底 |
-| `color.surface-muted` | 奶油桃 | `#FFE9D9` | 悬停态、安静的凹槽、表头 |
-| `color.surface-strong` | 蜜桃 | `#FFD9BF` | 填充型输入、默认标签、开关轨道、骨架屏 |
-| `color.border` | 珊瑚糖 | `#F5AE92` | 2px 糖果色描边：卡片、输入框、导航、分割线 |
-| `color.text-faint` | 草莓牛奶 | `#B98CA6` | 占位符、禁用文字、划掉的清单项。对苏打奶油只有 2.6:1，只能装饰，不能读 |
-| `color.text-muted` | 梅子酱 | `#7C4060` | 次级文字、说明、地点时间这类信息 |
-| `color.text` | 乌梅 | `#341331` | 主文字、贴纸上的表情线条。全系统最深的颜色，不用纯黑 |
-| `color.sticker` | 贴纸白 | `#FFFFFF` | 专用：贴纸与彩色色块的 3–5px 粗白边。不做别的用途 |
-
-**交互色：一颗野莓**
+**画布与墨色结构**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 野莓 | `#D01871` | 主按钮、链接、选中态、焦点环、价格数字。够深的玫红，对苏打奶油 4.7:1 |
-| `color.on-primary` | 白 | `#FFFFFF` | 野莓上的文字与图标 |
-| `color.primary-hover` | 泡泡糖 | `#E22C84` | 主按钮悬停时略提亮，同时配合放大 |
-| `color.primary-soft` | 樱花粉 | `#FFCFE1` | 浅色容器：柔和按钮、选中标签、证言底 |
-| `color.on-primary-soft` | 野莓酱 | `#8F0A4E` | 樱花粉上的文字与图标 |
+| `color.bg` | 画廊奶白 | `#FAF9F4` | 页面主画布，低饱和微暖纸底，让电光色块边缘极度干净 |
+| `color.surface` | 纯白 | `#FFFFFF` | 卡片、输入框、导航药丸与票根内页 |
+| `color.surface-muted` | 浅亚麻 | `#F2EFE6` | 悬停底、表头、次级功能区槽位 |
+| `color.surface-strong` | 暖纸灰 | `#E6E1D3` | 默认标签底、开关轨道、进度条空槽 |
+| `color.border` | 暗墨 | `#18141E` | 全系统 2px 结构描边，赋予卡片与按钮印刷级锐度 |
+| `color.text` | 暗墨 | `#18141E` | 主标题、正文与界面主文字，对比度 17.2:1，严禁使用 `#000000` |
+| `color.text-muted` | 烟紫灰 | `#544D60` | 次级说明、时间地点与辅助文案，对画布 7.6:1 |
+| `color.text-faint` | 浅灰紫 | `#847D92` | 占位符与禁用文字 |
 
-**环境光：柠檬糖底，只做背景不做交互**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.accent-soft` | 柠檬糖 | `#FFEA7D` | 拼贴画板底、高亮标签、进度条微光。不做按钮、链接 |
-| `color.on-accent-soft` | 焦糖 | `#5D4300` | 柠檬糖上的文字与图标 |
-
-**状态色**
+**主交互与高亮**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.success` | 草地绿 | `#2E9E49` | 成功提示的点与短文字 |
-| `color.danger` | 番茄 | `#D23715` | 错误文字。和野莓的玫红拉开了色相，别混用 |
-| `color.danger-soft` | 番茄奶昔 | `#FFD8CB` | 错误容器 |
-| `color.on-danger-soft` | 烤番茄 | `#7F1D06` | 番茄奶昔上的文字 |
+| `color.primary` | 电光洋红 | `#D6155F` | 主按钮、选中边框、核心数字与焦点环，对奶白画布 4.8:1 |
+| `color.on-primary` | 纯白 | `#FFFFFF` | 洋红按钮上的文字与图标，对比度 5.08:1 |
+| `color.primary-hover` | 霓光玫红 | `#EE2571` | 主按钮悬停态提亮 |
+| `color.primary-soft` | 浅樱粉 | `#FFE0EC` | 柔和按钮、选中标签、提示底框 |
+| `color.on-primary-soft` | 深莓红 | `#780A34` | 浅樱粉上的高可读文字，对比度 9.05:1 |
+| `color.accent-soft` | 柠檬波普黄 | `#F7EB52` | 海报高亮带、跑马灯点缀、Highlight 标签与进度条 |
+| `color.on-accent-soft` | 深橄榄墨 | `#2A2400` | 柠檬波普黄上的文字，对比度 12.56:1 |
 
-**反色**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.inverse` | 梅子夜 | `#2E1233` | 深色 toast、跑马灯带、页脚、实色阴影的墨色 |
-| `color.on-inverse` | 苏打奶油 | `#FFF2E8` | 梅子夜上的文字 |
-
-**撞色糖罐（这套风格的签名，克制地撒）**
+**状态与反色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.lime` | 青柠汽水 | `#B7F04C` | 色块、贴纸、气球。上面的文字用 `color.on-lime` |
-| `color.on-lime` | 青柠皮 | `#31490A` | 青柠汽水上的文字 |
-| `color.tangerine` | 橘子汽水 | `#FF8A3B` | 票根头、贴纸、波浪。文字用 `color.on-tangerine` |
-| `color.on-tangerine` | 烤橘皮 | `#5E2500` | 橘子汽水上的文字 |
-| `color.sky` | 汽水蓝 | `#5CC2FF` | 票根头、棋盘格、波浪。文字用 `color.on-sky` |
-| `color.on-sky` | 深海蓝 | `#0B4065` | 汽水蓝上的文字 |
-| `color.sun` | 菠萝黄 | `#FFD23F` | 太阳、星星、字标圆点。文字用 `color.on-sun` |
-| `color.on-sun` | 焦糖皮 | `#62490B` | 菠萝黄上的文字 |
-| `color.grape` | 葡萄汽水 | `#9C5BE8` | 只做色块与插画里的点缀（气球、星星），上面不放文字。紫只许点缀，严禁紫蓝渐变按钮 |
+| `color.success` | 信号绿 | `#1D8A4E` | 正常入场与成功提示圆点 |
+| `color.danger` | 朱红 | `#C92E1C` | 表单错误提示与校验警告 |
+| `color.danger-soft` | 浅朱红 | `#FFE0DA` | 错误提示容器底 |
+| `color.on-danger-soft` | 深砖红 | `#6E1409` | 错误容器上的高可读文字，对比度 9.58:1 |
+| `color.inverse` | 暗墨夜 | `#18141E` | 倾斜跑马灯带、Toast 通知与页脚底色 |
+| `color.on-inverse` | 画廊奶白 | `#FAF9F4` | 暗墨夜上的文字，对比度 17.2:1 |
 
-撞色的纪律：一个区块里，野莓之外同台的撞色最多三种；`on-*` 的文字只放在对应色块的短标签和标题上，长正文永远落在白底乌梅字上。
+**撞色专色组（海报与舞台分区专用）**
 
-**阴影**永远是实色偏移（`shadow.card`、`shadow.float`、`shadow.control`），墨色用梅子夜。不许出现模糊的灰色柔影——柔和阴影是这套风格的死穴。
+| token | 名字 | 色值 | 用途 |
+| :-- | :-- | :-- | :-- |
+| `color.cobalt` | 钴蓝 | `#1E4BFF` | 舞台票根、Bento 头图块与棋盘格撞色，文字配 `color.on-cobalt`（5.99:1） |
+| `color.on-cobalt` | 纯白 | `#FFFFFF` | 钴蓝底上的反白文字与等宽编码 |
+| `color.lime` | 酸柠绿 | `#B8F53D` | 露天市集舞台、波形进度与棋盘格点缀，文字配 `color.on-lime`（11.49:1） |
+| `color.on-lime` | 深林墨 | `#1B2C00` | 酸柠绿上的文字 |
+| `color.tangerine` | 亮橘 | `#FF6B2B` | 仅作撞色线条、几何切块或配暗墨文字（`color.text` 对亮橘达 6.38:1）；`color.on-tangerine` 为纯白作图标/大号色块备用 |
 
-**禁用的颜色**：纯黑 `#000000`；冷灰（slate、zinc、蓝灰）；低饱和的莫兰迪色；大面积高饱和色做页面底色；紫蓝渐变（尤其是按钮）；带透明度的柔和阴影。
+**色彩纪律**：同一屏内的主舞台色最多与两种撞色专色同台；长正文只落在纯白或画廊奶白底上。阴影全部为实色偏移（`5px 5px 0 #18141E` / `8px 8px 0 #18141E`），严禁模糊阴影与半透明外发光。
 
-## 3. 字体排印
+## 3. 排版与字阶
 
-胖胖的字当主角，圆圆的字管说话。
+建筑感极强的宽展几何显示字体配工业等宽标签，撑起平面海报的现代感。
 
-- **标题：`font.display`**。拉丁字母和数字落在 Lilita One 上——胖、圆、自带笑意；中文落到站酷快乐体，一笔一画都在蹦。两款都只有 400 字重，**永远不要加粗**（会变成假的粗体，立刻廉价）。层级全靠字号：display 56px、H1 36px、H2 26px、H3 20px。标题要短、要有动作感（「别宅着。」），一口气读完。
-- **正文：`font.body`**。Fredoka Variable 是圆润的几何无衬线，正文 400、导语与说明 500，中文落到苹方或思源黑体。行高 1.6 左右，一行最多 55 个字符——多巴胺的读者在扫，不在读长文。次级信息用梅子酱。
-- **标签与界面：`font.label`**。同样 Fredoka，但 700 字重加 0.04em 字距，按钮、标签、导航都是它，圆滚滚一颗颗像糖豆。眉标用 `type.label-caps`（12px / 700 / 0.14em），通常染野莓色。
-- **数字的两种命**：大数字（价格、日期、步骤编号）用 `font.display` 胖体；表格和行内的数字用正文字体，开 `font-variant-numeric: tabular-nums`。
-- 只有真正的代码用等宽字体，这套风格里很少出现。
+- **标题：`font.display`**：拉丁字符与大数字使用 `Syne Variable`（辅以 `Bricolage Grotesque Variable`），中文落在 `Noto Sans SC Variable`。`display` 达到 `70px / 800 / line-height: 0.98 / tracking: -0.03em`，大标题紧致有力，中英双语混排时像海报丝网标题一样成块压下。
+- **正文：`font.body`**：`Plus Jakarta Sans Variable` 配 `Noto Sans SC Variable`，正文 `16px / 1.65`，导语 `18px / 1.6`，兼顾几何利落感与长阅读清晰度。
+- **标签与编码：`font.label`**：`IBM Plex Mono`（500 / 700）负责全部按钮、日期码、票号、声压指数与舞台编号；配合 `font-variant-numeric: tabular-nums` 让时间与编码严丝合缝对齐。`label-caps` 采用 `11px / 700 / tracking: 0.14em` 全大写等宽呈现。
 
-**禁用**：衬线字体（整套风格没有衬线的位置）；Inter、Roboto、system-ui 做身份字体；快乐体加粗；渐变、描边、发光的文字；全大写的长标题（拉丁短标签可以）。
+**禁用字体**：`Lilita One`、`ZCOOL KuaiLe`、`Fredoka`、`Inter`、`Roboto` 与廉价圆体；不用字体阴影或外发光。
 
-## 4. 组件规范
+## 4. 布局与空间
 
-- **按钮**：药丸形，高 52px（小号 44px，正好是触控下限），左右内边距 24px，Fredoka 700 标签。
-  - 主按钮：野莓底、白字、`shadow.control` 实色偏移影。悬停提亮到泡泡糖、放大 1.05 并转 -2°；按下 `scale(0.94)`、阴影收掉，像把贴纸按平。
-  - 次按钮：白底加 2px 珊瑚糖描边。
-  - 柔和按钮：樱花粉底、野莓酱文字。
-  - 文字按钮：梅子酱文字，悬停变乌梅。
-  - 焦点是 3px 野莓描边、向外偏移 3px。一个区块内主按钮只有一个，但整页允许多个区块各带主按钮——多巴胺欢迎每一站都有行动点。
-- **卡片**：白底，24px 圆角，2px 珊瑚糖描边，`shadow.card` 偏移影，内边距 24–32px。两种特殊形态：**票根形**（头部一条撞色带，接缝处虚线加两侧半圆缺口）和**贴纸形**（整卡微旋转 ±1–2°）。列表里并排的卡片必须大小、颜色、角度不同，禁止三张等宽同色卡。
-- **输入框**：白底，2px 珊瑚糖描边，16px 圆角，高 52px。标签在上方（`type.label`），辅助说明在下方（梅子酱），错误说明用番茄红。聚焦时描边变野莓。
-- **标签**：药丸形。默认蜜桃底乌梅字；选中用樱花粉加野莓酱；高亮用柠檬糖加焦糖。贴纸场景里可以让标签各自歪 ±2°。
-- **导航**：一条白色胖药丸，2px 珊瑚糖边加偏移影，吸顶悬浮。左边快乐体字标（配一枚菠萝黄笑脸），中间文字链接，右边一个小药丸主按钮。窄屏收进带文字的菜单按钮。
-- **加载**：骨架屏，蜜桃与柠檬糖之间的微光扫过（底座自带）。不用圆形转圈。
-- **空状态**：一张贴纸插画 + 一句话 + 一个按钮。语气要像在邀约：「这周还没安排，先领一张票根？」
-- **错误状态**：番茄奶昔底、烤番茄字，句子口语但给得出路：「这个邮箱好像没写对，再看一眼。」
-- **Toast**：梅子夜底、苏打奶油字，偏移阴影，弹出来的时候带一点过冲。
-- **分割线**：能用留白就用留白；需要时用 2px 虚线（珊瑚糖或梅子夜），票根接缝处必须虚线。
-- **进度条**：蜜桃轨道、野莓填充，可以再胖一点（8–10px）。
+- **版心与栅格**：最大宽度 `1200px` 居中，左右内边距 `clamp(20px, 4.5vw, 64px)`。使用 12 栏 CSS Grid 构建非对称版面（如 Hero `1.05fr 0.95fr`，Bento 排期 `7fr 5fr` / `5fr 7fr` 错落排布）。
+- **纵向节奏**：区块间隔采用 `space.section`（`clamp(3.5rem, 8vw, 5.5rem)`），以 8px 为基础步进单位。
+- **票根与 Bento 语法**：信息卡片不再三等分并排；核心交互区（Hero 实体票根生成器）占据首屏视觉重心，下部排期采用不等宽 Bento 栅格，并搭配一条 `-1.2deg` 倾斜跑马灯带切断视线惯性。
+- **响应式断点**：`900px` 以下双栏与 Bento 网格收束为单栏，导航切换为带明确文字标签的 `Menu` 按钮；`600px` 以下按钮通栏，表单与页脚塌成单列。全宽度范围 `min-width: 0` 防溢出，触控目标不小于 `44px`。
 
-## 5. Hero 与版式
+## 5. 组件规范
 
-Hero 是一桌子摊开的贴纸，第一眼就要笑出来。
+- **按钮（`Button`）**：全圆角胶囊（`999px`），`2px solid #18141E` 描边，常态带 `3px 3px 0 #18141E` 硬影，悬停上浮并加深阴影至 `5px 5px 0 #18141E`，按下沿对角线位移 `translate(2px, 2px)` 且阴影归零，呈现按实物理按键的手感。最小高度 `52px`（小号 `44px`）。
+- **实体票根容器（`Ticket Stub`）**：上方舞台色头块 + 下方白底校验区，接缝处用 `2px dashed` 撕线与两侧半圆挖空缺口（缺口底色严格跟随 `--color-bg`）。
+- **输入框与表单（`Field` / `Check` / `Switch`）**：`12px` 圆角、`2px` 暗墨描边；聚焦环采用 `3px` 电光洋红向外偏移 `3px`。错误反馈使用 `Alert`（`danger` 浅朱红底配深砖红文字）。
+- **导航（`Nav` / `Menu`）**：吸顶纯白大胶囊，带 `2px` 暗墨描边与 `5px 5px 0` 偏移影；窄屏折叠进 `Menu` 面板，保持 `44px` 以上触控高度。
+- **标签与选项卡（`Chip` / `Tabs`）**：舞台筛选按钮与日期选项卡均确保 `≥ 44px` 点击区；选中态直接反转为实色撞色底或电光洋红底线。
 
-- **左文右画**：文字列（约 6/12）挨着拼贴画板（约 6/12），窄屏上下叠。文字左对齐，画板可以整体歪 1° 以内。
-- **拼贴画板**：柠檬糖底加一层低透明度波点（`effect.dot`），装一幅只用本色板的贴纸拼贴 SVG：笑脸太阳、气球、票根、波浪、星星、棋盘格。每个贴纸带 3–5px 白边、歪 ±3–10°。
-- **标题**：`font.display`，两行，两行不同颜色——第一行乌梅，第二行野莓（或别的撞色）。字号在桌面可以顶到 clamp 的上限，快乐体天生大嗓门。
-- **日期贴纸**：Hero 里放一到两枚日期 Chip，各自歪一点，像刚撕下来贴上去的。
-- **跑马灯带**：Hero 和主体之间可以横一条梅子夜底的慢速跑马灯，整体歪 -1° 左右，写品牌口号，不许放假数据。
-- **票根卡阵列**：活动区用大小、颜色、角度都不同的票根卡，接缝虚线加半圆缺口，绝对不排成三条等宽同色的队列。
-- **行动号召**：订阅区放在一块棋盘格底（`effect.checker`）的面板里，白色内卡装表单。
+## 6. 动效
 
-版式规则：
+- **核心曲线**：`cubic-bezier(0.34, 1.56, 0.64, 1)`，带干脆的过冲回弹；快交互 `140ms`，卡片与面板 `220ms`，入场错落 `380ms`。
+- **交互反馈**：舞台切换时票根发生轻量弹性重印（`scale` + 位移微弹），并即时联动条形码脉冲宽度、声压进度条与印章编号；跑马灯带匀速线性无限滚动（`28s`），保持平静而持续的节奏感。
+- **无障碍与性能**：动效仅作用于 `transform` 与 `opacity`；入场动画统一使用 `animation-fill-mode: backwards`，防止锁定 hover 状态；在 `prefers-reduced-motion` 下由底座自动停用。
 
-- **网格优先**：12 栏 CSS Grid，多栏布局用 `1.05fr 0.95fr`、`1.25fr 1fr 0.9fr` 这类不等宽分配；禁用 `calc(33% - 1rem)` 的 flexbox 算术。
-- **版心**最大 1200px 居中。左右内边距：手机 20px、平板 32px、桌面 64px。
-- **纵向节奏**：区块间距用 `space.section`（比安静的风格紧一档），区块内部 8px 基础单位。
-- **贴纸式结构**：先用色块和大字分节，其次白边贴纸，最后才是卡片。密集信息（清单、表单）收进白卡，让白卡成为彩底上的「安静贴纸」。
-- **不重叠**：贴纸可以骑在色块边缘上，但文字永不压文字；`z-index` 只给吸顶导航、弹层用。
-- **全高区块**用 `min-height: 100dvh`，不用 `100vh`。
-- **圆角语言**：可交互的东西全用药丸（999px），输入框 16px，卡片 24px，画板 28px，票根 20px。没有尖角。
+## 7. 插画与材质
 
-## 6. 响应式
+- **零简笔画铁律**：严禁太阳笑脸、气球、卡通波浪、人物头像等具象简笔画 SVG。
+- **几何母题**：
+  1. **纯 CSS 棋盘格丝带**：`repeating-conic-gradient` 生成的锐利双色几何格带，边框 `2px solid #18141E`。
+  2. **精密几何条形码 SVG**：由不同宽度的竖直矩形条阵列构成，随所选舞台序列号动态切换宽度组合。
+  3. **同心几何舞台印章 SVG**：纯几何同心圆与十字准星圆环，用于票根压印回执。
+  4. **极简品牌脉冲标志**：24×24 像素以内的四象限脉冲方块阵列。
 
-硬性要求：每个屏幕都要在 375px、768px、1440px 三个宽度下成立。
+## 8. 文案语气
 
-- **900px 以下**：Hero 与多栏布局塌成单栏，文字在上、画板在下；票根卡纵向排队，取消错位偏移但保留各自的小角度；导航链接收进带文字的菜单按钮，不要光秃秃的汉堡图标。
-- **600px 以下**：按钮通栏；表单塌成单列；页脚变单栏。旋转贴纸保留但角度收小，防止 375px 出横向滚动。
-- **任何宽度都不出现横向滚动**：网格子项 `min-width: 0`，长英文与价格数字 `overflow-wrap: anywhere`，SVG `max-width: 100%`。
-- **字号缩放**：display 与 H1 用 `clamp()` 缩放，快乐体在大屏上尤其要放大到超常规的尺寸才对味。正文不小于 14px。
-- **触控目标**：最小 44px。
-- **跑马灯**：窄屏上条带变窄、速度不变，文字不换行。
+像独立音乐节或当代美术馆策展团队发出的现场指令：短促、自信、精确、带一点城市夜间的兴奋感。多用时间、场地、声压格式与具体动作（「19:30 开舱」「压印入场票根」「加入我的排期」），不堆叠感叹号，不用营销空话。
 
-## 7. 动效
+## 9. 禁用模式
 
-一切动作都带弹性，像什么都有回弹。
-
-- **手感**：过冲缓动 `cubic-bezier(0.34, 1.56, 0.64, 1)` 是全局默认，时长 140–380ms。入场、hover、弹层都用它，落点永远微微弹过头再回来。不用线性，不用纯 ease-out。
-- **常驻微循环**：贴纸缓缓摇摆（±1–3°，4–8s）、气球上下浮动（±10px，5–6s）、太阳光芒慢转（24s+）、跑马灯匀速爬行（20s 以上）。幅度都在「注意到会心一笑」的量级。
-- **错落入场**：Hero 文字与卡片挂载时逐个弹入，间隔 70ms 左右，向上 16px 带 scale 0.96 弹出。只播一次，`animation-fill-mode: backwards`（别用 forwards，会把悬停变换锁死）。
-- **悬停**：按钮与贴纸卡放大 1.04–1.05 并转 -2°；链接下划线变波浪线。悬停是这套风格的性格所在，但要一次只动一个属性组合。
-- **按压**：`scale(0.94)` 加阴影收起，像把贴纸按实。
-- **性能**：只动 `transform` 与 `opacity`。波点、棋盘格放在 `pointer-events: none` 的伪元素上。`prefers-reduced-motion` 由底座统一关掉循环与入场。
-
-## 8. 插画与图像
-
-- **风格**：贴纸拼贴。平涂色块 + 3–5px 白粗边 + ±3–10° 的小角度旋转，表情（眼睛、笑嘴）用乌梅色圆点和弧线画。不用渐变、不用 3D、不用光效；图案层（波点、棋盘格、放射线）可以用低透明度的平色。
-- **母题**：笑脸太阳、气球、票根、波浪、星星、棋盘格、波点、放射线。笑脸是这套风格的「emoji 替身」——界面里任何想放表情的地方都画一枚小笑脸 SVG。
-- **SVG 色板**（内联 SVG 里允许写死的色值，全部来自 token）：苏打奶油 `#FFF2E8`（缺口、挖空处）、白 `#FFFFFF`（贴纸白边与白色块）、乌梅 `#341331`（表情与线条）、野莓 `#D01871`、樱花粉 `#FFCFE1`、柠檬糖 `#FFEA7D`（画板底、票根缺口）、菠萝黄 `#FFD23F`、青柠汽水 `#B7F04C`、橘子汽水 `#FF8A3B`、汽水蓝 `#5CC2FF`、葡萄汽水 `#9C5BE8`。除此之外的颜色不进 SVG。
-- **装框**：拼贴画板装在 28px 圆角、带白边与偏移影的面板里；波浪底边允许出血到画板边缘，其余贴纸不出血。
-- **占位图**：不用外链图片。头像用撞色圆底（樱花粉、汽水蓝、青柠汽水轮换）加乌梅首字母。
-- **图标**：小图标尽量画成贴纸——胖圆线条、圆头圆角，2–2.5px 描边。任何地方都不用 emoji。
-
-## 9. 反模式
-
-- 不用 emoji，界面、文案、代码、alt 文本里都不用；要表情就画 SVG 笑脸。
-- 不用衬线字体；不用 Inter、Roboto 做身份字体；快乐体和 Lilita One 不加粗。
-- 不用纯黑；不用冷灰和莫兰迪灰；中性色必须偏暖偏粉。
-- 不用柔和阴影、模糊投影、外发光、玻璃拟态、渐变光泽；阴影只有实色偏移一种。
-- 不做紫蓝霓虹渐变（尤其按钮）；葡萄紫只做点缀色块。
-- 页面底色不放大面积高饱和色；一个区块同台撞色不超过三种。
-- 不要三个等宽同色卡片并排；票根卡必须大小、颜色、角度不同。
-- 不用粗野主义的黑色粗描边与硬派怒气（白粗边和珊瑚糖细边才是这套的描边）。
-- 不搞性冷淡式大留白；密度 7 意味着每屏都要有主角和配角，但不是塞满。
-- 不要填充性界面文字（「向下滚动探索」）、滚动箭头、跳动箭头。
-- 不用通用占位名（张三、Acme、Nexus）；不编造统计数字与凑整的假数字；票根上的时间地点价格属于示例内容，不受此限。
-- 不用「标签 // 年份」这种格式。
-- 不用 AI 套话（「赋能」「无缝」「重塑」「引领未来」）；不堆感叹号；不用网络烂梗。
-- 不用圆形转圈加载；不用光秃秃的汉堡图标；不用 `100vh`（用 `min-height: 100dvh`）。
-- 入场动画不用 `animation-fill-mode: forwards`（会锁死悬停变换）。
+- 严禁手绘任何具象简笔画 SVG（笑脸、太阳、气球、波浪、人物、猫、咖啡杯等）。
+- 严禁使用 `Lilita One`、`ZCOOL KuaiLe`、`Fredoka`、`Inter`、`Roboto` 字体。
+- 严禁使用纯黑 `#000000`、莫兰迪灰、模糊柔影、毛玻璃模糊或紫蓝霓虹渐变。
+- 严禁三张等宽同色卡片一字排开，禁止使用假头像证言或伪造「99.99% / 124ms」统计数字。
+- 严禁使用 emoji、`LABEL // 2025` 格式、外链图片或 AI 空洞套话（赋能、重塑、无缝、极致体验）。
+- 严禁 `100vh`（统一使用 `100dvh`），严禁出现横向滚动条。

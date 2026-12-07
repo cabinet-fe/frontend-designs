@@ -1,53 +1,54 @@
 ---
 name: 温润玉石
 en: Warm Jade
-summary: 一块握久了的玉。不凉，不亮，温温地回光。
+summary: 一块握久了的玉。不凉，不亮，光被吃进去再温和透出来。
 order: 15
 dial:
   density: 3
   variance: 4
   motion: 3
 color:
-  bg: '#F1F4EC'
-  surface: '#F9FAF4'
-  surface-muted: '#E7ECE0'
-  surface-strong: '#D8DFD0'
-  text: '#24312A'
-  text-muted: '#5A6A5E'
-  text-faint: '#8A968A'
-  border: '#D6DECC'
-  primary: '#2E6B4F'
-  on-primary: '#F6F3E7'
-  primary-hover: '#275C43'
-  primary-soft: '#DCE8DA'
-  on-primary-soft: '#1E4634'
-  accent-soft: '#F0E3C4'
-  on-accent-soft: '#5F4614'
-  success: '#4A6E46'
-  danger: '#A8452F'
-  danger-soft: '#F3DECF'
-  on-danger-soft: '#6B2717'
-  inverse: '#24312A'
-  on-inverse: '#EDF2E6'
-  celadon: '#C5D8CD'
-  honey: '#E4C793'
-  gold: '#B3944B'
+  bg: '#F0F3EC'
+  surface: '#F8FAF5'
+  surface-muted: '#E6ECE0'
+  surface-strong: '#D9E2D2'
+  text: '#1E2C24'
+  text-muted: '#4E6156'
+  text-faint: '#7E9185'
+  border: '#C5D2BE'
+  primary: '#256146'
+  on-primary: '#F8FAF5'
+  primary-hover: '#2E7555'
+  primary-soft: '#DCEBE2'
+  on-primary-soft: '#17402E'
+  accent-soft: '#EFE4CA'
+  on-accent-soft: '#5E471C'
+  success: '#2E6B4F'
+  danger: '#A63B32'
+  danger-soft: '#F5DDD9'
+  on-danger-soft: '#691E18'
+  inverse: '#1E2C24'
+  on-inverse: '#F0F3EC'
+  jade-mutton: '#EAECE3'
+  jade-spinach: '#3B6E54'
+  jade-caramel: '#B57B45'
+  jade-ink: '#45514B'
+  jade-gold: '#C49A45'
 font:
-  display: Lora Variable, Noto Serif SC Variable, Songti SC, serif
-  body: Lora Variable, Noto Serif SC Variable, Songti SC, serif
-  label: Newsreader Variable, Noto Serif SC Variable, Songti SC, serif
-  kai: Ma Shan Zheng, Kaiti SC, STKaiti, serif
+  display: "'Cormorant Garamond Variable', 'Shippori Mincho B1', 'Noto Serif SC Variable', serif"
+  body: "'Lora Variable', 'Noto Serif SC Variable', 'Songti SC', serif"
+  label: "'Newsreader Variable', 'Noto Serif SC Variable', serif"
 type:
-  display: { font: display, size: 48px, weight: 500, line: 60px }
-  h1: { font: display, size: 34px, weight: 500, line: 46px }
-  h2: { font: display, size: 24px, weight: 500, line: 34px }
-  h3: { font: display, size: 19px, weight: 500, line: 28px }
-  lede: { font: body, size: 18px, weight: 400, line: 32px }
-  body: { font: body, size: 16px, weight: 400, line: 28px }
-  caption: { font: body, size: 14px, weight: 400, line: 22px }
-  label: { font: label, size: 14px, weight: 600, line: 20px, tracking: 0.02em }
-  label-caps: { font: label, size: 12px, weight: 600, line: 16px, tracking: 0.14em }
-  quote: { font: body, size: 20px, weight: 400, line: 34px }
+  display: { font: display, size: 60px, weight: 500, line: 1.15, tracking: 0.02em }
+  h1: { font: display, size: 40px, weight: 500, line: 1.22 }
+  h2: { font: display, size: 28px, weight: 500, line: 1.3 }
+  h3: { font: display, size: 20px, weight: 500, line: 1.4 }
+  lede: { font: body, size: 18px, weight: 400, line: 1.72 }
+  body: { font: body, size: 16px, weight: 400, line: 1.8 }
+  caption: { font: body, size: 14px, weight: 400, line: 1.65 }
+  label: { font: label, size: 13px, weight: 600, line: 1.25, tracking: 0.04em }
+  label-caps: { font: label, size: 11px, weight: 600, line: 1.25, tracking: 0.16em }
+  quote: { font: body, size: 20px, weight: 400, line: 1.75 }
 space:
   xs: 4px
   sm: 8px
@@ -55,214 +56,155 @@ space:
   lg: 24px
   xl: 32px
   2xl: 48px
-  section: clamp(4rem, 10vw, 7.5rem)
+  section: clamp(4.5rem, 10vw, 8rem)
 radius:
-  sm: 12px
-  md: 20px
-  lg: 28px
-  xl: 40px
-  field: 18px
+  sm: 10px
+  md: 16px
+  lg: 20px
+  xl: 26px
+  field: 14px
   control: 999px
-  card: 24px
+  card: 20px
 border:
   width: 1px
 shadow:
-  card: '0 10px 32px -16px rgba(36, 49, 42, 0.14), 0 1px 2px rgba(36, 49, 42, 0.05)'
-  float: '0 28px 56px -20px rgba(36, 49, 42, 0.20)'
-  ring: 'inset 0 1px 0 rgb(249 250 244 / 0.9), inset 0 0 0 1px rgb(197 216 205 / 0.4)'
+  card: '0 12px 34px -18px rgb(30 44 36 / 0.14), 0 1px 2px rgb(30 44 36 / 0.05)'
+  float: '0 28px 58px -22px rgb(30 44 36 / 0.22), 0 4px 12px -4px rgb(30 44 36 / 0.08)'
+  ring: 'inset 0 1px 0 rgb(248 250 245 / 0.92), inset 0 -1px 0 rgb(197 210 190 / 0.45), inset 0 0 0 1px rgb(217 226 210 / 0.55)'
 control:
   height: 48px
-  height-sm: 40px
+  height-sm: 44px
   padding-x: 26px
   press: scale(0.97)
   focus-width: 2px
   focus-offset: 3px
 effect:
-  grain: 0.02
-  sheen: 'linear-gradient(160deg, rgb(255 255 255 / 0) 34%, rgb(255 255 255 / 0.16) 48%, rgb(255 255 255 / 0) 62%)'
+  grain: 0.025
+  sheen: 'linear-gradient(155deg, rgb(248 250 245 / 0) 32%, rgb(248 250 245 / 0.22) 48%, rgb(248 250 245 / 0) 64%)'
 motion:
   fast: 180ms
-  base: 360ms
-  slow: 640ms
+  base: 380ms
+  slow: 680ms
   ease: cubic-bezier(0.22, 0.61, 0.36, 1)
 ---
 
 # 温润玉石 · Warm Jade
 
-> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
+> 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下文规则与 token 共同定义「不亮、不凉、光被吃进去再温和透出来」的东方器物志体系。
 
 ## 1. 氛围与气质
 
-一块被手心捂了很多年的玉。新玉是亮的、凉的，老玉是温的——边角被摸圆了，表面有一层不是抛出来的、从里面透出来的油光。对着光看，玉身半透，里面浮着棉絮状的云雾，边上一线更亮的「透光」。这套风格就是这块玉：温润、安静、有分量，像一间老师傅的工作室，而不是一个科技产品。
+一块握在手心许多年的老玉，配一盏宋代官窑粉青瓷。新抛的石头刺眼、冰冷；养熟的玉恰恰相反——光落在上面不弹回来，而是先吃进半寸，在内部棉絮和结构里缓缓散开，再从边缘温温地透出一线暖意。这套风格服务的不是快销科技产品，而是一座**宋瓷与和田玉器物馆**：疏朗、沉静、有手泽感。
 
-关键词：温润、半透、油脂光、圆融、青白、留白、慢。
+关键词：温润、内透、油脂光、青白、留白、慢。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
-| 密度 | 3 / 10 | 画廊般的疏朗。一屏只讲一件事，留白是最常用的材料 |
-| 变化 | 4 / 10 | 沉稳的非对称。左文右图、特性左右交错，但整体是端正的，不追奇 |
-| 动效 | 3 / 10 | 温、慢。像玉被握暖，光泽偶尔缓缓流过。不弹跳，不做戏 |
+| 密度 | 3 / 10 | 器物图录式的展陈留白。每屏只讲一个主物或一道工序，不堆砌指标卡片 |
+| 变化 | 4 / 10 | 沉稳的东方非对称。左静右物、长卷交错，但轴线端正克制，不追奇 |
+| 动效 | 3 / 10 | 缓慢如光线斜移过案面。只动位移与透明度，不弹跳，不做戏 |
 
-**圆融，有纪律。** 造型语言全部从玉来：圆角非常大、曲线多、没有锐角；阴影柔、散、带一点青绿。但装饰只有两样——玉的云雾和一圈极细的描金线，多一样就俗。
-
-**材质隐喻：和田玉。** 不是玻璃（没有镜面高光）、不是瓷器（没有冷白）、不是漆器（没有深亮反光）。玉的质感由三件事构成：**半透**（边缘比中间亮一线）、**油脂光**（极淡的斜向柔光，缓慢流动）、**棉**（内部的云雾斑块）。`effect.sheen` 就是那层油脂光，`shadow.ring` 就是那线透光边。
-
-**语气。** 温、慢、有礼，像老师傅说话：句子短，多用「您」，说工艺不说卖点。不写功效承诺（「辟邪」「转运」「保平安」都不写），不催促，不用感叹号。
+**圆融但有骨骼。** 造型保留大圆角与温和曲率（10–26px），同时借用馆藏铭牌的极细边框与 `1px` 描金线建立秩序；多一分繁复就流于俗气。
 
 ## 2. 色彩
 
-整套色板从玉来：中性色是青白到墨玉的色阶，没有一个纯灰；交互色只有一个碧玉绿。所有绿色都压着灰度，离「翡翠艳绿」越远越好。
+全套中性色取自青白玉到深碧玉墨的连续矿物色阶，不掺冷灰；交互色收敛于唯一的翠青玉绿，辅以沁暖糖金与五种玉料光学专色。
 
-**玉白与墨玉（中性色）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.bg` | 青白玉 | `#F1F4EC` | 页面画布。偏青绿的玉白，不是米黄，也不是冷白 |
-| `color.surface` | 青玉白 | `#F9FAF4` | 卡片、输入框、浮起的表面。全系统最亮的颜色，代替纯白 |
-| `color.surface-muted` | 淡青 | `#E7ECE0` | 插画画板、悬停态、表头、安静的凹槽 |
-| `color.surface-strong` | 青灰 | `#D8DFD0` | 填充型输入、默认标签、进度轨道、骨架屏 |
-| `color.border` | 青玉线 | `#D6DECC` | 发丝线：边框与分割线 |
-| `color.text-faint` | 灰青 | `#8A968A` | 占位符、禁用文字、装饰性文字。对青白玉只有 2.8:1，凡是需要阅读的内容都不要用它 |
-| `color.text-muted` | 青碧灰 | `#5A6A5E` | 次级文字、说明、标签。对青白玉 5.2:1 |
-| `color.text` | 墨玉 | `#24312A` | 主文字、深色表面。带绿的深色，不用纯黑 |
-
-**唯一的交互色**
+**玉白与碧玉墨（中性色）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 碧玉 | `#2E6B4F` | 主按钮、链接、选中态、焦点环。压着灰度的碧玉绿，对青白玉 5.7:1 |
-| `color.on-primary` | 羊脂白 | `#F6F3E7` | 碧玉上的文字与图标。带一点点暖的白，不是纯白 |
-| `color.primary-hover` | 深碧 | `#275C43` | 主按钮悬停时略沉一档（玉被握暖是「深下去」，不是亮起来） |
-| `color.primary-soft` | 青白 | `#DCE8DA` | 浅色容器：选中标签、柔和按钮、选中行 |
-| `color.on-primary-soft` | 深碧 | `#1E4634` | 青白上的文字与图标 |
+| `color.bg` | 微透青白玉 | `#F0F3EC` | 全局画布。偏青绿的温润底色，不刺眼 |
+| `color.surface` | 凝脂青白 | `#F8FAF5` | 卡片、输入框、铭牌表面。全系统最亮层，替代纯白 |
+| `color.surface-muted` | 淡青石 | `#E6ECE0` | 标本展台底垫、表头、悬停态与静谧凹槽 |
+| `color.surface-strong` | 苍青灰 | `#D9E2D2` | 进度轨道、默认标签、辅助条带 |
+| `color.border` | 青玉细线 | `#C5D2BE` | 发丝分割线与容器描边 |
+| `color.text` | 深碧玉墨 | `#1E2C24` | 主正文、标题与反色深底。带碧意的深墨色，对画布 13.0:1 |
+| `color.text-muted` | 苍碧灰 | `#4E6156` | 次级说明、标签、图录注释。对画布 5.91:1 |
+| `color.text-faint` | 雾青 | `#7E9185` | 占位符与装饰刻度。不用于需要仔细阅读的正文 |
 
-**环境光：糖玉蜜，只做背景，不参与交互**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.accent-soft` | 糖玉蜜 | `#F0E3C4` | 糖色底：插画画板、高亮卡片、进度条轨道。像玉的糖色皮壳，是这套里的「暖」 |
-| `color.on-accent-soft` | 深褐 | `#5F4614` | 糖玉蜜上的文字与图标 |
-
-**状态：只用在文字和小图标上，不做大面积填充**
+**交互色与暖环境色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.success` | 竹青 | `#4A6E46` | 成功 |
-| `color.danger` | 赭红 | `#A8452F` | 错误与危险操作的文字 |
-| `color.danger-soft` | 赭粉 | `#F3DECF` | 错误容器 |
-| `color.on-danger-soft` | 陶褐 | `#6B2717` | 赭粉上的文字 |
+| `color.primary` | 翠青玉 | `#256146` | 主按钮、激活态、进度条填充、焦点环。压灰的沉稳碧玉，对画布 6.51:1 |
+| `color.on-primary` | 凝脂白 | `#F8FAF5` | 主按钮前景色，对比度 6.95:1 |
+| `color.primary-hover` | 青松翠 | `#2E7555` | 主按钮悬停态，保持同一玉色脉络内的微调 |
+| `color.primary-soft` | 浅青玉 | `#DCEBE2` | 柔和容器、选中态标签、提示条底色 |
+| `color.on-primary-soft` | 墨碧 | `#17402E` | 浅青玉上的文字，对比度 9.41:1 |
+| `color.accent-soft` | 沁暖糖金 | `#EFE4CA` | 糖皮环境底色：标本高亮、铭牌点缀，不作交互主按钮 |
+| `color.on-accent-soft` | 熟褐金 | `#5E471C` | 沁暖糖金上的文字，对比度 6.94:1 |
 
-**反色**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.inverse` | 墨玉 | `#24312A` | 深色 toast、tooltip、收尾的行动号召画板 |
-| `color.on-inverse` | 青白 | `#EDF2E6` | 墨玉上的文字 |
-
-**装饰色：只点缀，不成面**
+**状态与反色**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.celadon` | 粉青 | `#C5D8CD` | 玉身的中间调：插画里的玉色、半透明的水洗底 |
-| `color.honey` | 糖色 | `#E4C793` | 玉的糖色：插画里的一弯糖皮、装饰性小色块 |
-| `color.gold` | 描金 | `#B3944B` | 只做 1px 的描金线或极小的点。不做按钮、不做填充、不做大面积文字 |
+| `color.success` | 碧竹 | `#2E6B4F` | 成功状态点与状态文字 |
+| `color.danger` | 赭朱 | `#A63B32` | 校验错误与警示文本 |
+| `color.danger-soft` | 淡赭 | `#F5DDD9` | 错误提示底 |
+| `color.on-danger-soft` | 深陶褐 | `#691E18` | 淡赭底上的文字，对比度 9.02:1 |
+| `color.inverse` | 深碧玉墨 | `#1E2C24` | 预约回执 Toast、馆藏收尾墨玉画板 |
+| `color.on-inverse` | 微透青白玉 | `#F0F3EC` | 墨玉画板文字，对比度 13.0:1 |
 
-**阴影**永远带青绿墨色（取墨玉 `#24312A` 调的 rgba），不用黑褐。卡片用 `shadow.card`，浮层用 `shadow.float`；`shadow.ring` 是叠在两者之上的「透光边」——顶缘 1px 亮线加一圈极淡的内发光，让表面读起来是玉不是纸。
+**五种玉料光学专色（展台与材质限定）**
 
-**禁用的颜色**：纯黑 `#000000`；纯白 `#FFFFFF` 做表面；翡翠式的高饱和艳绿；冷灰（slate、zinc、蓝灰）；紫与紫蓝渐变；霓虹色；任何第二种交互色相。金色只许成线，不许成面。
+| token | 名字 | 色值 | 用途 |
+| :-- | :-- | :-- | :-- |
+| `color.jade-mutton` | 羊脂白玉 | `#EAECE3` | 光学标本「羊脂白玉」内透基底 |
+| `color.jade-spinach` | 碧玉老青 | `#3B6E54` | 光学标本「碧玉老青」深碧透光基调 |
+| `color.jade-caramel` | 糖色沁玉 | `#B57B45` | 光学标本「糖色沁玉」暖褐沁缘与色点 |
+| `color.jade-ink` | 青花墨玉 | `#45514B` | 光学标本「青花墨玉」石墨沁散调 |
+| `color.jade-gold` | 描金线 | `#C49A45` | 1px 馆藏描金框线、玉璧细金环与印记刻度，绝不成面填充 |
 
-## 3. 字体排印
+## 3. 排版
 
-**全衬线的排版**是这套的身份：一块玉配宋体字，像锦盒里的衬布。
+全衬线馆藏级混排体系，以古雅西文衬线与宋明体中文衬托东方玉石的静谧秩序。
 
-- **标题与正文：`font.display` / `font.body`**。同一个栈——Lora 负责拉丁字母与数字，中文落思源宋体。标题用 500 字重，靠字号拉开层级：display 48px、H1 34px、H2 24px、H3 19px，不加大写、不加粗。标题里的全角标点开启 `font-feature-settings: 'halt' 1` 收紧，展示型大标题在标点处断行（如「玉养人，」／「人亦养玉。」），别让逗号把一行顶出一大截。正文 400，行高 1.75，一行最多 65 字符，次级文字用青碧灰；导语 18px、正文 16px、说明 14px。
-- **标签与小字：`font.label`**。Newsreader 是书卷气的衬线，中文落到思源宋体 600。按钮、标签、导航用 `type.label`（14px / 600 / 0.02em）；小眉标用 `type.label-caps`（12px / 600 / 0.14em 字距）。**斜体只给拉丁字母的装饰性小字**（如矿物学名「Nephrite」、字标的西文副标），中文一律不斜。
-- **引言与证言：`type.quote`**（20px / 400 / 34px）。只给证言、引语这类一整句的引文，正文不放大。
-- **字标与个别字：`font.kai`**。Ma Shan Zheng 是楷书，只用在字标（如「璞」）或大标题里单独一两个字上，**永远不做整段正文**——楷书成段就成了对联。
-- 散文里的数字用正文字体并开等宽数字（`font-variant-numeric: tabular-nums`）。没有代码场景，不需要等宽字体。
+- **展示与标题栈 `font.display`**：`'Cormorant Garamond Variable', 'Shippori Mincho B1', 'Noto Serif SC Variable', serif`。Cormorant Garamond 承担大字西文与序号（`01`–`04`），Shippori Mincho B1 与思源宋体承担中文主标题。`display` 为 `60px / 500 / 1.15`（`tracking: 0.02em`），`h1` 为 `40px / 1.22`，`h2` 为 `28px / 1.3`，`h3` 为 `20px / 1.4`。全角标点开启 `font-feature-settings: 'halt' 1` 收紧，长标题在标点处断行。
+- **正文与图录注释 `font.body`**：`'Lora Variable', 'Noto Serif SC Variable', 'Songti SC', serif`。`lede` 18px（行高 1.72），`body` 16px（行高 1.8），`caption` 14px（行高 1.65）。正文中矿物比重、折射率等数字开启 `font-variant-numeric: tabular-nums`。
+- **铭牌与标签 `font.label`**：`'Newsreader Variable', 'Noto Serif SC Variable', serif`。`label` 13px / 600 / 0.04em；`label-caps` 11px / 600 / 0.16em，配合斜体拉丁矿物学名（如 *Nephrite*），中文一律不倾斜。
 
-**禁用**：Inter、Roboto、system-ui 作为身份字体；通用衬线（Times New Roman、Georgia、Palatino）；字重超过 600；渐变、描边或发光的文字；楷体写正文；黑体做标题（这套里没有黑体的位置）。
+## 4. 布局与空间
 
-## 4. 组件规范
+- **版心与留白**：桌面最大版心 `1200px`，左右边距随视口从 `20px` 平滑过渡至 `64px`；区块垂直节奏取 `space.section`（`clamp(4.5rem, 10vw, 8rem)`）。
+- **Hero 标本双栏**：左栏 5 份承载静谧标题、器物导语与 4 枚玉料切换按钮；右栏 7 份为纯 CSS 光学透玉标本鉴赏台与下方动态鉴赏铭牌，文字不叠压在标本玉环上。
+- **四道工坊工序**：以 `01 选料 / 02 开料 / 03 慢磨 / 04 盘养` 构成非对称长卷，每道工序左侧或右侧配一块纯 CSS 材质切面卡（同心刻度、斜光层与线纹），杜绝三个等宽卡片并排。
+- **响应式**：900px 以下塌为单栏；768px 以下展台与按钮全宽自适应，所有交互按钮、标签页与导航链接触控高度不小于 `44px`，375px 下零横向滚动。
 
-- **按钮**：全圆药丸，高 48px（小号 40px），左右内边距 26px，标签用 `type.label`。
-  - 主按钮：碧玉底、羊脂白字。悬停沉到深碧，没有光晕。
-  - 次按钮：青玉白底加 1px 青玉线；悬停底色转淡青。
-  - 柔和按钮：青白底、深碧字。
-  - 文字按钮：青碧灰字，悬停加深到墨玉。
-  - 按下 `scale(0.97)`，像把玉轻轻按进锦盒。焦点是 2px 碧玉描边、向外 offset 3px。一个视图里只有一个主按钮。
-- **卡片**：青玉白底，24px 圆角，1px 青玉线，`shadow.card` 叠 `shadow.ring`（透光边：顶缘一线亮 + 极淡内发光）。内边距 24–32px。悬停上浮 2px、阴影换 `shadow.float`。卡片只用来归组界面，散文内容用留白和发丝线。
-- **输入框**：青玉白底，1px 青玉线，18px 圆角，高 48px。标签在上方（`type.label`，青碧灰），辅助说明在下方（`type.caption`），错误说明在下方（赭红）。不用浮动标签。
-- **标签**：药丸形。默认青灰底加墨玉字；选中用青白底加深碧字；高亮用糖玉蜜底加深褐字。带色点时，色点是 10px 正圆，描 1px 半透明墨玉边。
-- **导航**：安静。左边楷体字标加小副标，中间三四个文字链接，右边一个药丸主按钮。整条导航 sticky，只留一条 1px 青玉底线。窄屏收进带文字的菜单按钮。
-- **加载**：骨架屏，形状与布局完全一致，青灰底加缓慢的糖蜜色微光扫过。不用圆形转圈。
-- **空状态**：一幅小插画、一句老师傅口气的话、一个操作。不要只写「暂无数据」。
-- **错误状态**：就地提示，句子语气，带着安抚。赭粉容器加陶褐文字，并给出明确的恢复操作。不只用颜色区分，一定配上文字。
-- **Toast**：墨玉底、青白字（`color.inverse` / `color.on-inverse`），16px 圆角，柔和阴影。
-- **分割线**：1px 青玉线。能用留白就不用分割线。
-- **进度**：6px 青灰轨道，碧玉填充，两端全圆。
+## 5. 组件
 
-## 5. Hero 与版式
+- **按钮（`Button`）**：全圆药丸 `radius.control: 999px`，高 `48px`（小号 `44px`），左右内边距 `26px`，按下 `scale(0.97)`。一屏仅设一个主色调行动入口，其余切换与次级操作采用 `secondary` 或微描边药丸。
+- **卡片与铭牌（`Card`）**：`radius.card: 20px`，`1px` 青玉细线边框，叠加 `shadow.card` 与双层温润内高光 `shadow.ring`，悬停微抬 `2px` 并换 `shadow.float`。
+- **玉料切换器与标签页（`Tabs` / 原生按钮组）**：每枚玉料切换按钮内置 `10px` 矿物色点，触控高度 ≥ `44px`，切换时联动标本 CSS 变量、产区、油润度与透光率 `Progress` 条。
+- **表单与回执（`Field` + `Check` + `Toast`）**：输入框 `radius.field: 14px`，高 `48px`，标签置顶；预约提交后以反色墨玉 `Toast`（`inverse` / `on-inverse`）温和提示。
+- **图谱对照表（`Table`）**：淡青石表头配发丝底线，窄屏收窄内边距且首列不折行。
 
-Hero 是一盏灯下的玉，不是一段推销词。
+## 6. 动效
 
-- **左文右图**：左对齐的文字列（5/12）挨着玉璧插画（7/12）。文字落在干净的青白玉底色上，不压任何插画；确需叠放时给文字一块实色底板。禁用居中 Hero。
-- **玉璧插画**：一幅只用本色板画的大幅内联 SVG——半透的青玉圆环，内有云雾、透光边、一弯糖色、一圈极细描金，旁边卧一两颗玉卵。它是全页唯一的情绪锚点，装在 40px 圆角的淡青画板里。
-- **标题**：display 字体，一到两行，口气是老师傅的（「玉养人，人亦养玉。」）；句子有标点就在标点处断行，配合 `halt` 收紧标点。不要口号，不要感叹号。
-- **克制行动号召**：Hero 只放一个主药丸按钮。
-- **不要填充文字**：不要「向下滚动探索」、滚动箭头、跳动的箭头。
-- **不重叠**：文字不压图，各占各的区域。`z-index` 只给导航、弹窗和遮罩用。
+- **节奏**：`fast: 180ms`、`base: 380ms`、`slow: 680ms`，统一采用温顺缓出 `cubic-bezier(0.22, 0.61, 0.36, 1)`，禁止弹性过冲与机械匀速。
+- **光学标本动态**：玉料切换时，标本玉色、透光晕与沁缘在 `slow`（`680ms`）内平滑过渡；玉身内部保留两项极轻微的常驻光学呼吸——油脂光斜掠与棉絮云雾微漂移，幅度轻到接近静态，`prefers-reduced-motion` 下自动静止。
 
-版式规则：
+## 7. 插画与材质
 
-- **网格优先，沉稳地非对称。** 12 栏 CSS Grid，用 5/7、7/5 或 4/8 分栏。特性区左右交错，两栏不对等；**不要三个等宽卡片并排**。不用 flexbox 的百分比算术（禁用 `calc(33% - 1rem)` 这类写法）。
-- **版心**最大 1200px 居中。左右内边距：手机 20px、平板 32px、桌面 64px。
-- **纵向节奏**：区块间距用 `space.section`。8px 基础单位，间距档位 8 / 16 / 24 / 32 / 48 / 64。
-- **留白是主要材料**：先留白，其次发丝线，最后才是卡片。
-- **鹅卵石随形**：小插画装在不规则大圆角的「鹅卵石」面板里（`border-radius` 四角取 46%–54% 的错值），是这套的标志性形状。
-- **全高区块**用 `min-height: 100dvh`，不用 `100vh`。
-- **圆角语言**：可交互的东西全圆药丸，输入框 18px，卡片 24px，画板 40px，小插画板鹅卵石随形，头像正圆。没有尖角。
+- **零简笔画 SVG 铁律**：严禁绘制玉器、动物、器皿、花草等具象或模糊圆环 SVG 插画。全页所有视觉锚点均由**纯 CSS 多层光学与材质技术**构成。
+- **纯 CSS 光学透玉标本**：
+  - 使用中空环形遮罩与多层偏心 `radial-gradient` 叠加出真玉的「外圈透光亮边 + 内部棉絮云雾 + 边缘糖色/石墨沁染 + 表面油脂斜光 + 底座柔绿弥散背光」；
+  - 环身镶嵌极细 `1px` 描金细环（`--color-jade-gold`），作为馆藏展台唯一的金属线饰。
+- **背景肌理**：依靠全局底座的 `effect.grain: 0.025` 微细宣纸矿物颗粒与 `shadow.ring` 的顶部 `1px` 凝脂高光，体现「光被吃进去」的厚实触感。
+- **UI 图标**：仅在折叠菜单触发器使用 `16px` 极简折线箭头，其余信息由字体、线框与真实材质层表达。
 
-## 6. 响应式
+## 8. 文案语气
 
-硬性要求：每个屏幕都要在 375px、768px、1440px 三个宽度下成立。
+像博物院老馆长或平江路案前掌眼师傅：句子克制、精准、有物性温度。
 
-- **768px 以下**：所有多栏布局塌成单栏，插画与文字上下叠放，绝不并排。叠放的按钮通栏。区块间距缩到 `clamp(3rem, 10vw, 4rem)`。
-- **任何宽度都不出现横向滚动。** 网格子项给 `min-width: 0`，长英文与数字处 `overflow-wrap: anywhere`，SVG `max-width: 100%`。
-- **字号缩放**：display `clamp(2.25rem, 5vw, 3.25rem)`，H1 级标题 `clamp(1.6rem, 3vw, 2.125rem)`。正文不小于 14px，尽量 16px。
-- **触控目标**：最小 44px。
-- **导航**：链接收进带文字的菜单按钮，不要光秃秃的汉堡图标。
-- **画板**：保留圆角与随形，降低高度，不生硬裁切。
+- 多写矿物物理与手作事实（如透闪石、交织结构、比重 `2.95`、油砂与牛皮抛光、宋代官窑粉青开片）。
+- 绝不写迷信或功效承诺（「辟邪」「转运」「招财」），不用感叹号，不制造限时紧迫感。
+- 避免任何 AI 空话与占位假数据。
 
-## 7. 动效
+## 9. 禁用模式
 
-- **手感**：温、慢。时长 180–640ms，基准 360ms，缓出 `cubic-bezier(0.22, 0.61, 0.36, 1)`。不用线性，不用弹跳或过冲曲线。
-- **悬停像「玉被握暖」**：主按钮沉到深碧；次按钮底色转淡青；卡片上浮 2px、阴影略深、透光边（内发光）增强。总之是「温下去」，不是跳起来。
-- **光泽缓慢流过**：玉面上一道斜向柔光每 6s 扫过一次，幅度小到容易错过；玉内的云雾以 12–16s 极缓漂移。这是仅有的两个常驻循环，别的元素都安静。
-- **错落入场**：Hero 的文字列与画板在挂载时依次出现一次，间隔 80–90ms，向上 10px 淡入。不要每次滚动都重播。
-- **性能**：只动 `transform` 与 `opacity`。光泽与颗粒放在 `pointer-events: none` 的伪元素或 SVG 图层上。`prefers-reduced-motion` 由底座统一关闭，不写 JS 动画。
-
-## 8. 插画与图像
-
-- **风格**：平面 SVG。形状圆润，边缘柔和，几乎不描边，需要时不超过 2px。玉的画法有固定套路：**半透**靠低透明度的白与粉青叠加；**棉**靠 `feGaussianBlur` 的浅色斑块；**油脂光**靠一道斜向的柔光渐变（`effect.sheen`）；**糖色**是一弯低透明度的蜜色贴着边缘；**描金**是 1px 的金线圈。不需要 3D 渲染和光亮的企业矢量图。
-- **题材**：玉与本行——玉璧、玉环、镯子、玉牌、原石卵石、画稿、磨石。不做人物特写、不做办公室与仪表盘。
-- **SVG 里允许写死的色值**（必须出自本表）：青白玉 `#F1F4EC`、青玉白 `#F9FAF4`、淡青 `#E7ECE0`、青灰 `#D8DFD0`、青玉线 `#D6DECC`、粉青 `#C5D8CD`、青玉深调 `#A3C2AD`（玉身渐变的深端，只出现在插画里）、青白 `#DCE8DA`、糖玉蜜 `#F0E3C4`、糖色 `#E4C793`、描金 `#B3944B`、碧玉 `#2E6B4F`、深碧 `#1E4634`、墨玉 `#24312A`、青碧灰 `#5A6A5E`、灰青 `#8A968A`、羊脂白 `#F6F3E7`、青白（反色）`#EDF2E6`。渐变与半透明都从这些色值出发。渐变 / clipPath / 滤镜的 id 一律以 `warm-jade-` 开头。
-- **装框**：大幅插画装 40px 圆角画板，小插画装鹅卵石随形面板。一个视图只放一幅主插画作为情绪锚点。不用外链照片；需要照片位时用 `https://picsum.photos/seed/{seed}/{w}/{h}`，下面垫淡青色块；头像用青白底的字。
-- **图标**：1.5px 描边，圆头圆角，单色（墨玉或青碧灰），20–24px；只有激活或主操作的图标用碧玉。任何地方都不用 emoji。
-
-## 9. 反模式
-
-- 不用 emoji，界面、文案、代码、alt 文本里都不用。
-- 不用翡翠式高饱和艳绿；碧玉绿必须压着灰度。
-- 不用玻璃高光、镜面反光、玻璃拟态；油脂光是柔的、斜的、缓慢的，不是镜面。
-- 不用锐角：没有直角卡片、没有尖角图标容器。
-- 不用紫蓝渐变、霓虹色、渐变文字、外发光。
-- 不用纯黑；不用纯白做表面；不用冷灰；不用黑褐色的阴影。
-- 不引入第二种交互色相；金色只做 1px 线和极小的点，不成面。
-- 不要三个等宽卡片并排；不要居中 Hero；不要便当盒磁贴。
-- 不重叠元素；文字不压在细节复杂的插画上。
-- 不写功效承诺（「辟邪」「转运」「保平安」）；不编造统计数字与凑整的假数字；不用「张三 / Acme / Nexus」占位名。
-- 不用「标签 // 年份」格式；不用 AI 套话（「赋能」「无缝」「重塑」「引领未来」）；不用感叹号；不制造紧迫感。
-- 衬线不加粗超过 600；楷书不做整段正文；中文不斜体；黑体不做标题。
-- 不用圆形转圈加载；不用光秃秃的汉堡图标；不用 `h-screen`（用 `min-height: 100dvh`）。
-- `text-faint` 对青白玉只有 2.8:1，只许用于占位符与装饰，不许用于要读的内容。
+- 严禁使用任何 emoji、外链图片或简笔画 SVG 插画（包括旧版大玉璧/小玉卵/茶器 SVG）。
+- 严禁纯黑 `#000000`、纯白 `#FFFFFF` 作为大面积画布、冷调蓝灰、高饱和翡翠艳绿或霓虹发光。
+- 严禁使用 Inter / Roboto / 黑体做标题，严禁衬线字重超过 600 或中文斜体。
+- 严禁三个等宽卡片并排、居中堆叠 SaaS Hero、假统计数字（`99.99%`）及「标签 // 年份」装饰。
+- `color.text-faint` 不用于任何需阅读的正文或铭牌说明；所有可交互元素触控目标不得小于 `44px`。

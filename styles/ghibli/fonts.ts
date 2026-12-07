@@ -1,7 +1,10 @@
-// 吉卜力用到的字体包，自托管，不依赖字体 CDN
-// 中文手写标题、拉丁数字的铅笔与圆体、正文的中文兜底
-import '@fontsource/long-cang'
+// 吉卜力用到的自托管字体包，不依赖外链 CDN
+// 清澈明朝书卷体、铅笔手账注记体与正文中英混排字体
+import '@fontsource/shippori-mincho-b1/400.css'
+import '@fontsource/shippori-mincho-b1/500.css'
+import '@fontsource/shippori-mincho-b1/700.css'
+import '@fontsource/klee-one/400.css'
 import '@fontsource/klee-one/600.css'
-import '@fontsource/m-plus-rounded-1c/400.css'
-import '@fontsource/m-plus-rounded-1c/500.css'
+import '@fontsource-variable/noto-serif-sc'
+import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/noto-sans-sc'

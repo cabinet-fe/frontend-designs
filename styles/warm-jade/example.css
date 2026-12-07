@@ -1,23 +1,27 @@
 /*
- * 温润玉石 · 成品示例
- * 只写这个页面专属的版式与插画；按钮、卡片、输入框、标签等基础组件在 src/ui 里。
- * 规则嵌套在 [data-style='warm-jade'] 下，与其它风格隔离；
- * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量；SVG 内写死的色值见 DESIGN.md「插画与图像」。
+ * 温润玉石 · 璞 · 宋瓷与和田玉器物馆
+ * 全部规则隔离在 [data-style='warm-jade'] 内，所有色彩、字体、圆角、阴影与动效均消费 DESIGN.md 派生的 CSS 变量。
+ * 零散落硬编码 hex，零简笔画 SVG。
  */
 [data-style='warm-jade'] {
   --gutter: clamp(20px, 4vw, 64px);
   --section: var(--space-section);
 
-  & .svg-defs {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-  }
-
-  /* 标题里的全角标点收紧，别让逗号把一行顶出一大截 */
   & :is(h1, h2, h3) {
     font-feature-settings: 'halt' 1;
+  }
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  & :is(p, blockquote) {
+    text-wrap: balance;
+  }
+
+  & :is(p, blockquote, figcaption, td, th, li, dd) {
+    overflow-wrap: anywhere;
   }
 
   & .eyebrow {
@@ -26,11 +30,10 @@
     letter-spacing: var(--type-label-caps-tracking);
   }
 
-  /* 斜体只给拉丁字母的装饰性小字（如 Nephrite） */
   & .eyebrow i {
     font-family: var(--font-label);
     font-style: italic;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
   }
 
   & .lede {
@@ -38,53 +41,61 @@
     font: var(--type-lede-weight) var(--type-lede-size) / var(--type-lede-line) var(--type-lede-font);
   }
 
-  & .wrap {
-    width: min(100% - 2 * var(--gutter), 1200px);
-    margin-inline: auto;
-  }
-
-  /* 短段落均衡换行，不留孤字（标题的已在底座里）；长英文与数字不撑破版心 */
-  & :is(p, blockquote) {
-    text-wrap: balance;
-  }
-
-  & :is(p, blockquote, figcaption, td, th, li) {
-    overflow-wrap: anywhere;
-  }
-
-  /* 导航 */
-  & .nav-wrap {
+  /* 静谧顶栏 */
+  & .topbar-wrap {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--color-bg);
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(8px);
     border-bottom: var(--border-width) solid var(--color-border);
   }
 
-  & .nav {
+  & .topbar {
     display: flex;
     align-items: center;
     gap: var(--space-xl);
-    height: 76px;
+    min-height: 76px;
   }
 
   & .brand {
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
+    min-height: 44px;
     color: var(--color-text);
   }
 
-  & .brand-kai {
-    font-family: var(--font-kai);
-    font-size: 30px;
+  & .brand-seal {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 75%, transparent);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-ring);
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
     line-height: 1;
+    color: var(--color-text);
   }
 
-  & .brand-sub {
+  & .brand-text {
+    display: grid;
+    gap: 2px;
+  }
+
+  & .brand-title {
+    font: 500 15px / 1.2 var(--font-display);
+    letter-spacing: 0.04em;
+  }
+
+  & .brand-latin {
     color: var(--color-text-muted);
-    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
-    letter-spacing: var(--type-label-caps-tracking);
+    font: var(--type-label-caps-weight) 10px / 1 var(--font-label);
+    letter-spacing: 0.14em;
   }
 
   & .nav-links {
@@ -98,7 +109,7 @@
   & .nav-links a {
     display: inline-flex;
     align-items: center;
-    padding-block: 12px;
+    min-height: 44px;
     color: var(--color-text-muted);
     transition: color var(--motion-fast) var(--motion-ease);
   }
@@ -107,29 +118,32 @@
     color: var(--color-primary);
   }
 
-  /* 窄屏菜单：宽屏不出现，开合由基础组件 Menu 负责 */
-  & .menu {
+  & .nav-menu {
     display: none;
     margin-left: auto;
   }
 
-  & .menu-link {
+  & .menu-item {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
-    padding-block: var(--space-sm);
+    padding-inline: var(--space-xs);
     color: var(--color-text-muted);
   }
 
   & .menu-cta {
     margin-top: var(--space-xs);
+    width: 100%;
   }
 
-  /* Hero：左文右玉璧。文字落在干净的青白玉底色上 */
+  /* Hero：左侧静谧器物排版 + 右侧纯 CSS 光学透玉标本鉴赏台 */
   & .hero {
     display: grid;
     grid-template-columns: 5fr 7fr;
     gap: var(--space-2xl);
     align-items: center;
     padding-block: var(--space-2xl) var(--section);
+    scroll-margin-top: 84px;
   }
 
   & .hero-copy {
@@ -143,394 +157,793 @@
     animation: warm-jade-rise var(--motion-slow) var(--motion-ease) both;
   }
 
-  /* 依次入场 */
   & .hero-copy > :nth-child(2) {
-    animation-delay: 90ms;
+    animation-delay: 80ms;
   }
 
   & .hero-copy > :nth-child(3) {
-    animation-delay: 180ms;
+    animation-delay: 160ms;
   }
 
   & .hero-copy > :nth-child(4) {
-    animation-delay: 270ms;
+    animation-delay: 240ms;
+  }
+
+  & .hero-copy > :nth-child(5) {
+    animation-delay: 320ms;
   }
 
   & .hero h1 {
-    font: var(--type-display-weight) clamp(2.25rem, 5vw, 3.25rem) / 1.24 var(--type-display-font);
-    letter-spacing: 0.01em;
+    font: var(--type-display-weight) clamp(2.35rem, 4.4vw, var(--type-display-size)) / var(--type-display-line) var(--type-display-font);
+    letter-spacing: var(--type-display-tracking);
   }
 
-  /* 玉璧画板：淡青底、透光边，还有一层不动的斜向油脂光 */
-  & .hero-art {
-    position: relative;
-    min-width: 0;
-    aspect-ratio: 76 / 62;
-    overflow: hidden;
-    border-radius: var(--radius-xl);
+  /* 4 种玉料实时切换按钮组 */
+  & .specimen-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    width: 100%;
+  }
+
+  & .jade-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-control);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+    letter-spacing: var(--type-label-tracking);
+    box-shadow: var(--shadow-ring);
+    transition:
+      background-color var(--motion-fast) var(--motion-ease),
+      border-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease),
+      transform var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-fast) var(--motion-ease);
+  }
+
+  & .jade-switch-btn:hover {
     background: var(--color-surface-muted);
+    color: var(--color-text);
+  }
+
+  & .jade-switch-btn:active {
+    transform: var(--control-press);
+  }
+
+  & .jade-switch-btn.is-selected {
+    background: var(--color-primary-soft);
+    border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
+    color: var(--color-on-primary-soft);
+    box-shadow:
+      0 6px 18px -10px color-mix(in srgb, var(--color-primary) 35%, transparent),
+      var(--shadow-ring);
+  }
+
+  & .jade-mineral-dot {
+    width: 11px;
+    height: 11px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+  }
+
+  & .jade-mineral-dot.is-mutton {
+    background: var(--color-jade-mutton);
+  }
+
+  & .jade-mineral-dot.is-spinach {
+    background: var(--color-jade-spinach);
+  }
+
+  & .jade-mineral-dot.is-caramel {
+    background: var(--color-jade-caramel);
+  }
+
+  & .jade-mineral-dot.is-ink {
+    background: var(--color-jade-ink);
+  }
+
+  & .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  & .hero-quiet-note {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-font);
+  }
+
+  /* 右侧纯 CSS 光学透玉标本鉴赏台 */
+  & .specimen-stage {
+    min-width: 0;
+    padding: var(--space-sm);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(160deg, var(--color-surface) 0%, var(--color-surface-muted) 100%);
+    border: var(--border-width) solid var(--color-border);
     box-shadow: var(--shadow-card), var(--shadow-ring);
-    animation:
-      warm-jade-rise var(--motion-slow) var(--motion-ease) both,
-      warm-jade-float 10s ease-in-out 700ms infinite;
+    animation: warm-jade-rise var(--motion-slow) var(--motion-ease) 140ms both;
   }
 
-  & .hero-art::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+  & .specimen-frame-gold {
+    display: grid;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    border-radius: calc(var(--radius-xl) - 6px);
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 45%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 65%, transparent);
+  }
+
+  & .specimen-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  }
+
+  & .specimen-serial {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1.2 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .specimen-index {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--font-label);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 透玉暗室腔体：柔和微透背景，衬托玉璧透光边与背光晕 */
+  & .jade-optics-chamber {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(260px, 30vw, 350px);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
     background:
-      radial-gradient(120% 90% at 28% 18%, color-mix(in srgb, var(--color-celadon) 55%, transparent), transparent 72%),
-      var(--effect-sheen);
+      radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--color-surface) 92%, transparent) 0%, var(--color-surface-muted) 72%, color-mix(in srgb, var(--color-surface-strong) 80%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+    overflow: hidden;
   }
 
-  & .bi {
+  & .jade-specimen {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(210px, 24vw, 290px);
+    aspect-ratio: 1;
+    transition: all var(--motion-slow) var(--motion-ease);
+  }
+
+  /* 四种玉料光学专色映射 */
+  & .jade-specimen[data-jade='mutton'] {
+    --spec-core: var(--color-jade-mutton);
+    --spec-edge: color-mix(in srgb, var(--color-surface) 88%, var(--color-jade-mutton));
+    --spec-deep: color-mix(in srgb, var(--color-surface-strong) 55%, var(--color-jade-mutton));
+    --spec-halo: color-mix(in srgb, var(--color-jade-mutton) 75%, var(--color-accent-soft));
+    --spec-stain: color-mix(in srgb, var(--color-jade-caramel) 22%, transparent);
+    --spec-mist: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  }
+
+  & .jade-specimen[data-jade='spinach'] {
+    --spec-core: var(--color-jade-spinach);
+    --spec-edge: color-mix(in srgb, var(--color-primary-soft) 52%, var(--color-jade-spinach));
+    --spec-deep: color-mix(in srgb, var(--color-text) 48%, var(--color-jade-spinach));
+    --spec-halo: color-mix(in srgb, var(--color-jade-spinach) 42%, var(--color-primary-soft));
+    --spec-stain: color-mix(in srgb, var(--color-text) 28%, transparent);
+    --spec-mist: color-mix(in srgb, var(--color-primary-soft) 45%, transparent);
+  }
+
+  & .jade-specimen[data-jade='caramel'] {
+    --spec-core: color-mix(in srgb, var(--color-jade-caramel) 46%, var(--color-accent-soft));
+    --spec-edge: color-mix(in srgb, var(--color-accent-soft) 82%, var(--color-surface));
+    --spec-deep: color-mix(in srgb, var(--color-jade-caramel) 78%, var(--color-on-accent-soft));
+    --spec-halo: color-mix(in srgb, var(--color-jade-caramel) 46%, var(--color-accent-soft));
+    --spec-stain: color-mix(in srgb, var(--color-jade-caramel) 76%, transparent);
+    --spec-mist: color-mix(in srgb, var(--color-accent-soft) 56%, transparent);
+  }
+
+  & .jade-specimen[data-jade='ink'] {
+    --spec-core: color-mix(in srgb, var(--color-jade-ink) 56%, var(--color-surface-strong));
+    --spec-edge: color-mix(in srgb, var(--color-jade-mutton) 65%, var(--color-jade-ink));
+    --spec-deep: color-mix(in srgb, var(--color-text) 72%, var(--color-jade-ink));
+    --spec-halo: color-mix(in srgb, var(--color-jade-ink) 40%, var(--color-surface-strong));
+    --spec-stain: color-mix(in srgb, var(--color-text) 78%, transparent);
+    --spec-mist: color-mix(in srgb, var(--color-surface) 48%, transparent);
+  }
+
+  /* 柔绿 / 琥珀背光晕 */
+  & .jade-backlight {
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      var(--spec-halo) 22%,
+      color-mix(in srgb, var(--spec-halo) 38%, transparent) 54%,
+      transparent 76%
+    );
+    filter: blur(18px);
+    opacity: 0.9;
+    transition: background var(--motion-slow) var(--motion-ease);
+    pointer-events: none;
+  }
+
+  /* 纯 CSS 玉璧圆环主体：通过径向遮罩挖出 1:3 好肉中孔 */
+  & .jade-bi-disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        var(--spec-edge) 23%,
+        var(--spec-core) 48%,
+        var(--spec-deep) 86%,
+        var(--spec-edge) 100%
+      );
+    box-shadow:
+      inset 0 2px 6px color-mix(in srgb, var(--color-surface) 80%, transparent),
+      inset 0 -10px 22px color-mix(in srgb, var(--color-text) 16%, transparent);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 23%, var(--color-text) 23.8%);
+    mask-image: radial-gradient(circle at 50% 50%, transparent 23%, var(--color-text) 23.8%);
+    transition: background var(--motion-slow) var(--motion-ease);
+  }
+
+  /* 内部棉絮云雾层 */
+  & .jade-bi-mist {
+    position: absolute;
+    inset: -6%;
+    background:
+      radial-gradient(42% 30% at 32% 28%, var(--spec-mist) 0%, transparent 72%),
+      radial-gradient(48% 34% at 68% 68%, var(--spec-mist) 0%, transparent 76%),
+      radial-gradient(28% 22% at 62% 26%, color-mix(in srgb, var(--color-surface) 58%, transparent) 0%, transparent 70%);
+    animation: warm-jade-mist 14s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  /* 糖色 / 石墨沁缘层 */
+  & .jade-bi-stain {
     position: absolute;
     inset: 0;
-    display: block;
+    background:
+      radial-gradient(62% 54% at 14% 78%, var(--spec-stain) 0%, transparent 66%),
+      radial-gradient(46% 36% at 86% 24%, color-mix(in srgb, var(--spec-stain) 55%, transparent) 0%, transparent 64%);
+    mix-blend-mode: multiply;
+    transition: background var(--motion-slow) var(--motion-ease);
+    pointer-events: none;
+  }
+
+  /* 缓慢流动的油脂光层 */
+  & .jade-bi-sheen {
+    position: absolute;
+    inset: -20%;
+    background: var(--effect-sheen);
+    animation: warm-jade-sheen 7.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* 极细描金内环 */
+  & .jade-bi-gold-wire {
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 72%, transparent);
+    pointer-events: none;
+  }
+
+  /* 中孔边缘内亮线 */
+  & .jade-bi-aperture {
+    position: absolute;
+    inset: 23.8%;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--color-surface) 75%, transparent);
+    pointer-events: none;
+  }
+
+  /* 鉴赏铭牌 */
+  & .specimen-plaque {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-ring);
+  }
+
+  & .plaque-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  & .plaque-name {
+    font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-font);
+  }
+
+  & .plaque-latin {
+    color: var(--color-text-muted);
+    font: 400 var(--type-caption-size) / 1.4 var(--font-label);
+    font-style: italic;
+  }
+
+  & .plaque-inscription {
+    color: var(--color-text);
+    font: var(--type-lede-weight) 17px / 1.65 var(--type-body-font);
+    padding-left: var(--space-md);
+    border-left: 2px solid color-mix(in srgb, var(--color-jade-gold) 75%, transparent);
+  }
+
+  & .plaque-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  & .metric-item {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .metric-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1.2 var(--type-label-font);
+  }
+
+  & .metric-value {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .plaque-specs {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: var(--space-sm) var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+  }
+
+  & .plaque-specs dt {
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1.3 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
+  }
+
+  & .plaque-specs dd {
+    color: var(--color-text);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 通用区块抬头 */
+  & .section-head {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+
+  & .section-head h2 {
+    font: var(--type-h1-weight) clamp(1.75rem, 3.2vw, var(--type-h1-size)) / var(--type-h1-line) var(--type-h1-font);
+  }
+
+  /* 四道工坊工序：非对称长卷 + 纯 CSS 器物材质切片卡 */
+  & .craft {
+    display: grid;
+    gap: var(--space-2xl);
+    padding-block: var(--section);
+    scroll-margin-top: 84px;
+  }
+
+  & .craft-scroll {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  & .craft-row {
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-top: var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .craft-row.is-reversed .craft-text {
+    order: 2;
+  }
+
+  & .craft-row.is-reversed .craft-plate {
+    order: 1;
+  }
+
+  & .craft-text {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  & .craft-num-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-md);
+  }
+
+  & .craft-num {
+    color: var(--color-primary);
+    font: 500 38px / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .craft-sub {
+    color: var(--color-text-muted);
+    font: 400 var(--type-caption-size) / 1.2 var(--font-label);
+    font-style: italic;
+  }
+
+  & .craft-text h3 {
+    font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-font);
+  }
+
+  & .craft-copy {
+    color: var(--color-text-muted);
+  }
+
+  & .craft-metric {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-text);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.3 var(--type-caption-font);
+  }
+
+  /* 纯 CSS 器物材质切片卡 */
+  & .craft-plate {
+    min-width: 0;
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-card), var(--shadow-ring);
+  }
+
+  & .craft-plate-inner {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: var(--space-lg);
+    border-radius: calc(var(--radius-lg) - 6px);
+    overflow: hidden;
+    background: var(--color-surface-muted);
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 35%, transparent);
+  }
+
+  /* 01 选料：斜向手电打光透玉切面 */
+  & .craft-plate.is-light .craft-plate-inner {
+    background:
+      radial-gradient(62% 78% at 68% 42%, color-mix(in srgb, var(--color-accent-soft) 92%, transparent) 0%, color-mix(in srgb, var(--color-jade-mutton) 80%, transparent) 44%, var(--color-surface-strong) 100%);
+  }
+
+  & .plate-beam {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, transparent 22%, color-mix(in srgb, var(--color-surface) 60%, transparent) 48%, transparent 74%);
+  }
+
+  & .plate-ruler {
+    position: absolute;
+    bottom: var(--space-md);
+    left: var(--space-lg);
+    right: var(--space-lg);
+    height: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-text) 32%, transparent) 0 1px,
+      transparent 1px 16px
+    );
+  }
+
+  /* 02 开料：好肉 1:3 比例方寸规制线 */
+  & .craft-plate.is-grid .craft-plate-inner {
+    background:
+      linear-gradient(90deg, transparent 49.6%, color-mix(in srgb, var(--color-jade-gold) 45%, transparent) 50%, transparent 50.4%),
+      linear-gradient(0deg, transparent 49.6%, color-mix(in srgb, var(--color-jade-gold) 45%, transparent) 50%, transparent 50.4%),
+      var(--color-surface-muted);
+  }
+
+  & .plate-proportion-outer {
+    display: grid;
+    place-items: center;
+    width: 146px;
+    height: 146px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+    background: color-mix(in srgb, var(--color-primary-soft) 55%, transparent);
+    box-shadow: var(--shadow-ring);
+  }
+
+  & .plate-proportion-inner {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in srgb, var(--color-jade-gold) 85%, transparent);
+    background: var(--color-surface);
+  }
+
+  /* 03 慢磨：十二道渐细水砂递进条 */
+  & .plate-grit-bands {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-xs);
     width: 100%;
     height: 100%;
   }
 
-  /* 玉里的活：光泽缓慢流过，云雾极缓漂移 */
-  & .bi-sheen {
-    animation: warm-jade-sheen 6s ease-in-out infinite;
+  & .grit-band {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: var(--space-sm) var(--space-xs);
+    border-radius: var(--radius-sm);
+    font: var(--type-caption-weight) 12px / 1.2 var(--font-label);
+    text-align: center;
+    border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
   }
 
-  & .bi-mist {
-    animation: warm-jade-drift 16s ease-in-out infinite alternate;
+  & .grit-band.is-800 {
+    background: var(--color-surface-strong);
+    color: var(--color-text);
   }
 
-  /* 工坊三步：左右交错，小插画装鹅卵石随形面板 */
-  & .craft {
-    display: grid;
-    gap: var(--section);
-    padding-block: var(--section);
-    scroll-margin-top: 96px;
+  & .grit-band.is-3000 {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
   }
 
-  & .craft-head {
-    display: grid;
-    gap: var(--space-sm);
-    justify-items: start;
+  & .grit-band.is-hide {
+    background: var(--color-primary-soft);
+    color: var(--color-on-primary-soft);
   }
 
-  & .craft-head h2 {
-    font: var(--type-h1-weight) clamp(1.6rem, 3vw, 2.125rem) / 1.3 var(--type-h1-font);
+  & .grit-band.is-oil {
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-ring);
   }
 
-  & .feature {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: var(--space-2xl);
-    align-items: center;
-    scroll-margin-top: 96px;
-  }
-
-  & .feature:nth-child(even) {
-    grid-template-columns: 7fr 5fr;
-  }
-
-  & .feature:nth-child(even) .feature-copy {
-    order: 1;
-  }
-
-  & .feature:nth-child(even) .feature-art {
-    order: -1;
+  /* 04 盘养：温润沁散光晕 */
+  & .craft-plate.is-patina .craft-plate-inner {
     background: var(--color-accent-soft);
   }
 
-  & .feature-copy {
+  & .plate-patina-halo {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-jade-caramel) 40%, transparent) 0%, transparent 70%);
+  }
+
+  & .plate-patina-core {
+    position: relative;
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, var(--color-surface) 0%, var(--color-jade-mutton) 56%, var(--color-accent-soft) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 65%, transparent);
+    box-shadow: var(--shadow-card), var(--shadow-ring);
+  }
+
+  /* 馆藏图谱 */
+  & .catalogue {
+    display: grid;
+    gap: var(--space-xl);
+    padding-block: 0 var(--section);
+    scroll-margin-top: 84px;
+  }
+
+  & .catalogue-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-lg);
+  }
+
+  & .ui-tabs button {
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+  }
+
+  & .catalogue-card {
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-card), var(--shadow-ring);
+    overflow-x: auto;
+  }
+
+  /* 看料预约 */
+  & .appointment {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-2xl);
+    align-items: start;
+    padding-block: 0 var(--section);
+    scroll-margin-top: 84px;
+  }
+
+  & .appointment-copy {
     display: grid;
     gap: var(--space-md);
-    justify-items: start;
     min-width: 0;
   }
 
-  & .feature-copy h3 {
-    font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-font);
+  & .appointment-copy h2 {
+    font: var(--type-h1-weight) clamp(1.75rem, 3.2vw, var(--type-h1-size)) / var(--type-h1-line) var(--type-h1-font);
   }
 
-  & .feature-copy p:not(.eyebrow) {
+  & .appointment-ritual {
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--type-caption-font);
   }
 
-  & .feature-art {
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    aspect-ratio: 4 / 3;
-    padding: var(--space-lg);
-    border-radius: 54% 46% 50% 50% / 46% 54% 46% 54%;
-    background: var(--color-surface-muted);
-  }
-
-  & .craft-svg {
-    width: min(92%, 560px);
-    max-width: 100%;
-    height: auto;
-  }
-
-  & .polish-sheen {
-    animation: warm-jade-glisten 7s ease-in-out infinite;
-  }
-
-  /* 产品界面卡：透光边叠在卡片阴影上；悬停时内发光不丢 */
-  & .studio {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: var(--space-2xl);
-    align-items: stretch;
-    padding-block: 0 var(--section);
-  }
-
-  & .app-card {
-    display: grid;
-    gap: var(--space-lg);
-    align-content: start;
-    min-width: 0;
+  & .appointment-card {
     padding: var(--space-xl);
     box-shadow: var(--shadow-card), var(--shadow-ring);
   }
 
-  & .app-card.ui-card-hover:hover {
+  & .appointment-card.ui-card-hover:hover {
     box-shadow: var(--shadow-float), var(--shadow-ring);
   }
 
-  & .card-head {
+  & .appointment-form {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  & .form-selected-banner {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
   }
 
-  & .card-head h2 {
-    font: var(--type-h3-weight) var(--type-h3-size) / 1.3 var(--type-h3-font);
+  & .banner-label {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1.2 var(--type-label-font);
   }
 
-  & .card-note {
+  & .ui-check {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  & .check-text {
     color: var(--color-text-muted);
     font: var(--type-caption-weight) var(--type-caption-size) / 1.4 var(--type-caption-font);
   }
 
-  & .choose-note {
-    color: var(--color-text-muted);
-  }
-
-  /* 窄屏之外，标签页的手感也补到 44px */
-  & .ui-tabs button {
-    padding-block: 12px;
-  }
-
-  & .jade-colors {
+  & .form-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
+    justify-content: flex-start;
   }
 
-  & .jade-dot {
-    width: 10px;
-    height: 10px;
-    border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
-    border-radius: 50%;
+  & .appointment-toast {
+    width: 100%;
   }
 
-  & .is-mutton {
-    background: var(--color-on-primary);
-  }
-
-  & .is-qingbai {
-    background: var(--color-primary-soft);
-  }
-
-  & .is-honey {
-    background: var(--color-honey);
-  }
-
-  & .is-bi {
-    background: var(--color-primary);
-  }
-
-  & .is-mo {
-    background: var(--color-inverse);
-  }
-
-  & .atelier-makers {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-
-  & .atelier-line {
-    color: var(--color-text-muted);
-  }
-
-  & .atelier-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    min-height: 44px;
-  }
-
-  /* 工坊卡改纵向 flex，让注脚钉在卡底，内容少时不留大片空白 */
-  & .atelier-card {
-    display: flex;
-    flex-direction: column;
-  }
-
-  & .atelier-foot {
-    margin-top: auto;
-    padding-top: var(--space-md);
-    border-top: var(--border-width) solid var(--color-border);
-    color: var(--color-text-muted);
-    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
-  }
-
-  /* 玉色与寓意 */
-  & .meaning {
-    display: grid;
-    gap: var(--space-xl);
-    padding-block: 0 var(--section);
-    scroll-margin-top: 96px;
-  }
-
-  & .meaning-copy {
-    display: grid;
-    gap: var(--space-sm);
-    justify-items: start;
-  }
-
-  & .meaning-copy h2 {
-    font: var(--type-h1-weight) clamp(1.6rem, 3vw, 2.125rem) / 1.3 var(--type-h1-font);
-  }
-
-  & .meaning-card {
-    max-width: 880px;
-    padding: var(--space-lg);
-  }
-
-  /* 证言 */
-  & .quote {
+  /* 墨玉收尾落款展板 */
+  & .closing {
     padding-block: 0 var(--section);
   }
 
-  & .quote-card {
-    display: grid;
-    gap: var(--space-lg);
-    justify-items: center;
-    max-width: 760px;
-    margin-inline: auto;
-    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
-    text-align: center;
-    background: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-card), var(--shadow-ring);
-  }
-
-  & .quote-card blockquote {
-    font: var(--type-quote-weight) var(--type-quote-size) / var(--type-quote-line) var(--type-body-font);
-  }
-
-  & .quote-card figcaption {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    color: var(--color-text-muted);
-    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
-  }
-
-  /* 行动号召：墨玉画板收尾，描金只做一圈细线 */
-  & .cta {
-    padding-block: 0 var(--section);
-    scroll-margin-top: 96px;
-  }
-
-  & .cta-card {
+  & .closing-slab {
     position: relative;
     overflow: hidden;
     display: grid;
     gap: var(--space-md);
     justify-items: center;
-    padding: clamp(3rem, 8vw, 5.5rem) var(--space-lg);
+    padding: clamp(3rem, 7vw, 5rem) var(--space-lg);
     text-align: center;
+    border-radius: var(--radius-xl);
     background: var(--color-inverse);
     color: var(--color-on-inverse);
-    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-float);
   }
 
-  & .cta-card::before,
-  & .cta-card::after {
+  & .closing-arc {
+    position: absolute;
+    top: -120px;
+    right: -100px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 45%, transparent);
+    pointer-events: none;
+  }
+
+  & .closing-arc::after {
     content: '';
     position: absolute;
-    pointer-events: none;
-    border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+    inset: 28px;
     border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 22%, transparent);
   }
 
-  & .cta-card::before {
-    top: -110px;
-    right: -90px;
-    width: 300px;
-    height: 300px;
-  }
-
-  & .cta-card::after {
-    bottom: -130px;
-    left: -110px;
-    width: 260px;
-    height: 260px;
-    border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
-  }
-
-  & .cta-card > * {
+  & .closing-slab > *:not(.closing-arc) {
     position: relative;
   }
 
-  & .cta-card h2 {
-    font: var(--type-h1-weight) clamp(1.6rem, 3.4vw, 2.25rem) / 1.3 var(--type-h1-font);
+  & .closing-eyebrow {
+    color: color-mix(in srgb, var(--color-on-inverse) 72%, transparent);
+    font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1.2 var(--type-label-caps-font);
+    letter-spacing: var(--type-label-caps-tracking);
   }
 
-  & .cta-card p {
-    max-width: 42ch;
-    opacity: 0.85;
+  & .closing-slab h2 {
+    font: var(--type-h1-weight) clamp(1.75rem, 3.4vw, var(--type-h1-size)) / var(--type-h1-line) var(--type-h1-font);
   }
 
-  & .cta-note {
-    color: var(--color-on-inverse);
-    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
-    opacity: 0.68;
+  & .closing-slab p {
+    max-width: 48ch;
+    color: color-mix(in srgb, var(--color-on-inverse) 86%, transparent);
   }
 
   /* 页脚 */
   & .footer {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: var(--space-lg);
-    padding-block: var(--space-2xl) var(--space-lg);
+    gap: var(--space-md) var(--space-xl);
+    padding-block: var(--space-2xl) var(--space-2xl);
     border-top: var(--border-width) solid var(--color-border);
   }
 
-  & .footer > div {
+  & .footer-brand {
     display: grid;
     gap: var(--space-sm);
     justify-items: start;
   }
 
-  & .footer p {
+  & .footer-note {
     color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
   }
 
   & .footer-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-xs) var(--space-lg);
     font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
-    letter-spacing: var(--type-label-tracking);
   }
 
   & .footer-links a {
@@ -546,67 +959,75 @@
   }
 
   & .colophon {
-    padding-bottom: var(--space-2xl);
+    grid-column: 1 / -1;
     color: var(--color-text-muted);
     font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--type-caption-font);
   }
 
+  /* 900px 以下平板塌为单栏 */
   @media (max-width: 900px) {
     & .nav-links,
     & .nav-cta {
       display: none;
     }
 
-    & .menu {
+    & .nav-menu {
       display: block;
     }
 
-    & .hero {
+    & .hero,
+    & .craft-row,
+    & .appointment {
       grid-template-columns: 1fr;
       gap: var(--space-xl);
-      padding-block: var(--space-xl) var(--section);
     }
 
-    & .studio {
-      grid-template-columns: 1fr;
-      gap: var(--space-lg);
-    }
-
-    & .feature,
-    & .feature:nth-child(even) {
-      grid-template-columns: 1fr;
-      gap: var(--space-lg);
-    }
-
-    /* 单栏时画板全宽，压扁一点免得又高又空 */
-    & .feature-art {
-      aspect-ratio: 16 / 9;
-    }
-
-    & .feature:nth-child(even) .feature-copy {
+    & .craft-row.is-reversed .craft-text,
+    & .craft-row.is-reversed .craft-plate {
       order: 0;
     }
 
-    & .feature:nth-child(even) .feature-art {
-      order: 0;
+    & .plaque-specs {
+      grid-template-columns: auto 1fr;
+    }
+
+    & .plaque-specs > div:last-child {
+      grid-column: 1 / -1;
     }
   }
 
+  /* 600px 以下窄屏适配，确保 375px 零横向滚动与触控 ≥ 44px */
   @media (max-width: 600px) {
     & {
-      --section: clamp(3rem, 10vw, 4rem);
+      --section: clamp(3rem, 9vw, 4rem);
     }
 
-    & .hero .ui-btn,
-    & .cta .ui-btn {
+    & .specimen-frame-gold {
+      padding: var(--space-md);
+    }
+
+    & .specimen-plaque {
+      padding: var(--space-md);
+    }
+
+    & .plaque-metrics {
+      grid-template-columns: 1fr;
+    }
+
+    & .hero-actions .ui-btn,
+    & .form-actions .ui-btn,
+    & .closing-slab .ui-btn {
       width: 100%;
     }
 
-    & .app-card {
-      padding: var(--space-lg);
+    & .plate-grit-bands {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* 窄屏表格：收窄单元格内边距，玉色列不折成竖排单字 */
+    & .catalogue-card {
+      padding: var(--space-md);
+    }
+
     & .ui-table :is(th, td) {
       padding-inline: var(--space-sm);
     }
@@ -616,9 +1037,8 @@
       white-space: nowrap;
     }
 
-    & .feature-art {
-      padding: var(--space-md);
-      border-radius: 52% 48% 46% 54% / 48% 52% 50% 50%;
+    & .appointment-card {
+      padding: var(--space-lg);
     }
 
     & .footer {
@@ -634,48 +1054,33 @@
   }
 }
 
-@keyframes warm-jade-float {
-  50% {
-    transform: translateY(-5px);
+@keyframes warm-jade-mist {
+  0% {
+    transform: translate(-2%, 1%) scale(1);
+  }
+
+  100% {
+    transform: translate(3%, -2%) scale(1.03);
   }
 }
 
-/* 一道油脂光斜着扫过玉面，扫完歇一拍 */
 @keyframes warm-jade-sheen {
   0% {
     opacity: 0;
-    transform: translateX(-330px);
+    transform: translateX(-80%) rotate(22deg);
   }
 
-  22% {
-    opacity: 1;
+  25% {
+    opacity: 0.9;
   }
 
-  52% {
+  55% {
     opacity: 0;
-    transform: translateX(330px);
+    transform: translateX(80%) rotate(22deg);
   }
 
   100% {
     opacity: 0;
-    transform: translateX(330px);
-  }
-}
-
-/* 玉内的棉絮极缓漂移，幅度小到容易错过 */
-@keyframes warm-jade-drift {
-  50% {
-    transform: translate(16px, -10px);
-  }
-}
-
-@keyframes warm-jade-glisten {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-
-  50% {
-    opacity: 1;
+    transform: translateX(80%) rotate(22deg);
   }
 }
