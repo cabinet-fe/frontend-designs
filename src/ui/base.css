@@ -62,14 +62,17 @@
 /* 标题默认落在同名字阶上 */
 :where([data-surface]) h1 {
   font: var(--type-display-weight) var(--type-display-size) / var(--type-display-line) var(--type-display-font);
+  letter-spacing: var(--type-display-tracking, 0);
 }
 
 :where([data-surface]) h2 {
   font: var(--type-h2-weight) var(--type-h2-size) / var(--type-h2-line) var(--type-h2-font);
+  letter-spacing: var(--type-h2-tracking, 0);
 }
 
 :where([data-surface]) h3 {
   font: var(--type-h3-weight) var(--type-h3-size) / var(--type-h3-line) var(--type-h3-font);
+  letter-spacing: var(--type-h3-tracking, 0);
 }
 
 /* 标题均衡换行，不留孤字 */

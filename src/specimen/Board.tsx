@@ -181,7 +181,14 @@ function TypeCard({ label, role, token, stack }: { label: string; role: string; 
         <b>{label}</b>
         <span>{familyName(stack)}</span>
       </header>
-      <p className="board-type-sample" style={{ fontFamily: `var(--font-${token.font})` }}>
+      <p
+        className="board-type-sample"
+        style={{
+          fontFamily: `var(--font-${token.font})`,
+          fontWeight: token.weight,
+          letterSpacing: token.tracking ?? 0,
+        }}
+      >
         Aa
       </p>
       <footer className="t-caption">{`type.${role} · ${token.size} · ${token.weight}`}</footer>

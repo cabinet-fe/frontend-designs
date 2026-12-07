@@ -110,6 +110,8 @@
 
 /* 字体卡 */
 .board-type-sample {
+  max-width: 100%;
+  overflow: hidden;
   font-size: clamp(56px, 9cqi, 104px);
   line-height: 1;
 }
