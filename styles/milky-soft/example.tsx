@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Toast, FullscreenExit } from '../../src/ui'
 
 type FlavorKey = 'raspberry' | 'oat' | 'matcha' | 'custard'
 
@@ -240,6 +240,7 @@ function SiteNav({ boxCount, boxCapacity }: { boxCount: number; boxCapacity: num
               礼盒 ({boxCount}/{boxCapacity})
             </Button>
           </Menu>
+          <FullscreenExit />
         </nav>
       </div>
     </header>

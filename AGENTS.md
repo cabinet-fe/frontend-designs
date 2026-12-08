@@ -26,9 +26,9 @@
 
 ## 快速新增一套风格
 
-1. `bun run new <slug> --name 中文名 --en English Name --summary 一句话定位`（slug 用小写字母、数字、连字符）→ 生成能过 check 的骨架。
-2. 改 `styles/<slug>/DESIGN.md`：front matter 的 token（必需键见 `src/tokens.ts` 的 `REQUIRED`，展示顺序写 `order`）+ 九节规则正文（不要留占位提纲）。
-3. 搭 `styles/<slug>/example.tsx` / `example.css`：页面用 `src/ui` 的基础组件（Button Field Check Switch Card Chip Alert Toast Avatar Table Progress Skeleton Nav Tabs Empty Menu）；专属样式全部嵌套在 `[data-style='<slug>']` 下，只取 CSS 变量；根元素必须同时带 `data-surface` 与 `data-style="<slug>"`。
+1. `bun run new <slug> --name 中文名 --en English Name --summary 一句话定位 --theme light|dark`（slug 用小写字母、数字、连字符）→ 生成能过 check 的骨架。
+2. 改 `styles/<slug>/DESIGN.md`：front matter 的 token（声明 `theme: light|dark`，必需键见 `src/tokens.ts` 的 `REQUIRED`，展示顺序写 `order`）+ 九节规则正文（不要留占位提纲）。
+3. 搭 `styles/<slug>/example.tsx` / `example.css`：页面用 `src/ui` 的基础组件（Button Field Check Switch Card Chip Alert Toast Avatar Table Progress Skeleton Nav Tabs Empty Menu FullscreenExit）；专属样式全部嵌套在 `[data-style='<slug>']` 下，只取 CSS 变量；根元素必须同时带 `data-surface` 与 `data-style="<slug>"`，并在顶部导航融入 `<FullscreenExit />`。
 4. 要字体：`bun add @fontsource-variable/xxx`，再写 `styles/<slug>/fonts.ts` import 它（不依赖字体 CDN）。
 5. `bun run check` 与 `bun run build` 都要过。
 

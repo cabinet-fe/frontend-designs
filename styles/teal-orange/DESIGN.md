@@ -2,6 +2,7 @@
 name: 青橙电影感
 en: Teal & Orange
 summary: 阴影是石油青，光束是钠灯琥珀。像一帧 2.39:1 变形宽银幕电影与调色台。
+theme: dark
 order: 12
 dial:
   density: 5

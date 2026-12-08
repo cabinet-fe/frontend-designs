@@ -1,11 +1,13 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import './example.css'
 import {
   Alert,
   Button,
+  Card,
   Check,
   Chip,
   Field,
+  FullscreenExit,
   Menu,
   Progress,
   Switch,
@@ -14,571 +16,391 @@ import {
   Toast,
 } from '../../src/ui'
 
-const LINKS = [
-  { href: '#console', label: '飞控总览' },
-  { href: '#specs', label: '规格矩阵' },
-  { href: '#reserve', label: '载荷预约' },
-]
-
-interface CabinNode {
-  id: string
-  code: string
-  name: string
-  sectorAngle: number
-  pressure: string
-  pitch: string
-  thermalLoad: number
-  thermalNote: string
-  thermalTone: 'primary' | 'accent'
-  bitrate: string
+interface HoloMode {
+  id: 'topology' | 'packet' | 'kernel'
+  tab: string
+  sector: string
+  protocol: string
+  cipher: string
+  latency: string
+  progress: number
   summary: string
+  hexCode: string
 }
 
-const CABIN_NODES: CabinNode[] = [
+const HOLO_MODES: HoloMode[] = [
   {
-    id: 'node-01',
-    code: 'NODE-01',
-    name: '核心实验舱',
-    sectorAngle: 32,
-    pressure: '101.3 kPa',
-    pitch: '+0.14°',
-    thermalLoad: 58,
-    thermalNote: '双回路液冷稳定',
-    thermalTone: 'primary',
-    bitrate: '4.8 Mbps',
-    summary: '常压实验主区，配置 6 个标准载荷机位与 1.5 kW 主动热控支路。',
+    id: 'topology',
+    tab: '01 // 全息拓扑',
+    sector: 'MESH-SECTOR // 07-A',
+    protocol: 'QUIC-STEALTH v4',
+    cipher: 'KYBER-1024 + AES-GCM',
+    latency: '3.4 ms',
+    progress: 84,
+    summary: '在三层反向光环内映射 142 个分布式跳板节点，实时绕过主动探针并保持亚毫秒级路径重路由。',
+    hexCode: '0x7F4E · VECTOR LOCKED',
   },
   {
-    id: 'node-02',
-    code: 'NODE-02',
-    name: '光学观测舱',
-    sectorAngle: 148,
-    pressure: '100.9 kPa',
-    pitch: '-0.06°',
-    thermalLoad: 76,
-    thermalNote: '冷板高负荷散热',
-    thermalTone: 'accent',
-    bitrate: '9.6 Mbps',
-    summary: '配备对地光学窗口与高精度三轴隔振平台，指向稳定度 ±0.01°。',
+    id: 'packet',
+    tab: '02 // 流量截获',
+    sector: 'DPI-MIRROR // 19-C',
+    protocol: 'RAW-SOCKET TAP',
+    cipher: 'CHACHA20-POLY1305',
+    latency: '1.8 ms',
+    progress: 67,
+    summary: '从骨干光纤旁路镜像抽取加密帧头，在内存沙箱内剥离伪装包络并重构会话指纹序列。',
+    hexCode: '0xA92C · STREAM DECODING',
   },
   {
-    id: 'node-03',
-    code: 'NODE-03',
-    name: '能源对接舱',
-    sectorAngle: 256,
-    pressure: '101.1 kPa',
-    pitch: '+0.22°',
-    thermalLoad: 44,
-    thermalNote: '辐射器被动平衡',
-    thermalTone: 'primary',
-    bitrate: '2.4 Mbps',
-    summary: '负责双母线 120 VDC 配电调节与 IDSS 标准对接端口压力维持。',
+    id: 'kernel',
+    tab: '03 // 内核渗透',
+    sector: 'RING-0 // PHANTOM',
+    protocol: 'EBPF-GHOST-HOOK',
+    cipher: 'ZERO-TRACE MEMORY',
+    latency: '0.6 ms',
+    progress: 93,
+    summary: '驻留于只读内核态边界的隐身探针，零磁盘落盘、零日志痕迹，支持瞬时密钥熔断自毁。',
+    hexCode: '0xFF01 · ROOT ACCESS OK',
   },
 ]
 
-const SPEC_TABS = ['舱段结构规格', '载荷接口标准']
+const COMMAND_PRESETS = [
+  { cmd: 'inject --holo-mesh --silent', out: '[OK] 14 跳洋葱全息链路已完成相位对齐 (3.4ms)' },
+  { cmd: 'scan --ports 443,8443 --stealth', out: '[TRACE] 发现 3 个未签名加密出口 · TLS 指纹已克隆' },
+  { cmd: 'decrypt --stream 0xA92C --gpu', out: '[DONE] 量子抗性密钥分片重组 100% · 校验和通过' },
+]
 
-const SPEC_TABLES: { head: string[]; body: string[][] }[] = [
-  {
-    head: ['参数项', 'NODE-01 核心实验舱', 'NODE-02 光学观测舱', 'NODE-03 能源对接舱'],
-    body: [
-      ['舱内有效容积', '24.0 m³', '16.5 m³', '11.2 m³'],
-      ['标准载荷配置', '6 个常压机位', '4 个光学窗口位', '2 套 IDSS 对接端口'],
-      ['额定运行气压', '101.3 kPa', '100.9 kPa', '常压 / 真空可切换'],
-      ['持续热控能力', '4.2 kW 液冷', '3.6 kW 冷板', '12.0 kW 配电管理'],
-      ['姿态稳定精度', '±0.05°', '±0.01°', '±0.10°'],
-      ['计划发射窗口', '2027 Q1', '2027 Q2', '2027 Q1'],
-    ],
-  },
-  {
-    head: ['接口维度', 'EXPRESS 标准机位', '光学外挂平台', '气闸出舱接口'],
-    body: [
-      ['机械包络尺寸', '482 × 440 × 600 mm', '600 × 600 × 450 mm', '320 × 320 × 280 mm'],
-      ['直流供电总线', '28 VDC / 120 VDC', '28 VDC 稳压输出', '28 VDC 脉冲母线'],
-      ['数据总线协议', '10 Gbps 光纤 + 1553B', '10 Gbps 光纤 + SpaceWire', 'SpaceWire + CAN'],
-      ['热控接口方式', '主动液冷 / 1.5 kW', '冷板传导 / 0.8 kW', '辐射器被动散热'],
-      ['质心安装公差', '±12 mm', '±8 mm', '±15 mm'],
-      ['电磁兼容基准', 'MIL-STD-461G', 'MIL-STD-461G', 'ECSS-E-ST-20-07C'],
-    ],
-  },
+const INITIAL_LOGS = [
+  '16:40:02.118 [HOLO-CORE] 三维蓝绿投影场同步 · 相位误差 0.002°',
+  '16:40:03.409 [NET-PROXY] 跳板节点 NEO-TOKYO-04 已接管上行路由',
+  '16:40:04.882 [CIPHER] 密钥轮换完成 -> HASH 9F4A...82C1',
+]
+
+const NODE_MATRIX = [
+  ['NODE-TYO-04', '203.0.113.42:8443', '全息镜像中继', '3.4 ms', '99.98%'],
+  ['NODE-ZRH-11', '198.51.100.19:443', '零知识密钥库', '8.1 ms', 'ACTIVE'],
+  ['NODE-SGP-07', '192.0.2.88:9001', '量子混淆网关', '5.2 ms', 'STEALTH'],
+  ['NODE-FRA-02', '198.51.100.77:6443', '蜜罐反制探针', '11.6 ms', 'SHIELD'],
+]
+
+const NAV_LINKS = [
+  { href: '#holo', label: '全息投影' },
+  { href: '#terminal', label: '渗透终端' },
+  { href: '#nodes', label: '节点矩阵' },
+  { href: '#handshake', label: '密钥握手' },
 ]
 
 export default function Example() {
+  const [modeIndex, setModeIndex] = useState(0)
+  const [logs, setLogs] = useState<string[]>(INITIAL_LOGS)
+  const [stealthOn, setStealthOn] = useState(true)
+  const [scrambleOn, setScrambleOn] = useState(true)
+  const [decryptionPct, setDecryptionPct] = useState(76)
+  const [operatorId, setOperatorId] = useState('')
+  const [clearance, setClearance] = useState<'shadow' | 'root'>('shadow')
+  const [ackKillSwitch, setAckKillSwitch] = useState(true)
+  const [error, setError] = useState('')
+  const [authed, setAuthed] = useState(false)
+
+  const currentMode = HOLO_MODES[modeIndex]
+
+  const runCommand = (cmd: string, out: string) => {
+    const stamp = new Date().toTimeString().slice(0, 8)
+    setLogs((prev) => [...prev.slice(-4), `${stamp} > ${cmd}`, `${stamp} ${out}`])
+    setDecryptionPct((prev) => (prev >= 98 ? 64 : prev + 7))
+  }
+
+  const handleAuth = (event: FormEvent) => {
+    event.preventDefault()
+    if (!operatorId.trim()) {
+      setError('请输入操作员公钥指纹或终端代号')
+      setAuthed(false)
+      return
+    }
+    if (!ackKillSwitch) {
+      setError('需勾选启用 30 秒断线自动内存擦除协议')
+      setAuthed(false)
+      return
+    }
+    setError('')
+    setAuthed(true)
+  }
+
   return (
     <article data-surface data-style="future-sci-fi">
-      <SiteNav />
+      <header className="nav-wrap">
+        <nav className="nav wrap" aria-label="主导航">
+          <a className="brand" href="#holo">
+            <span className="brand-beacon" aria-hidden="true" />
+            <span className="brand-title">PHANTOM // HOLO-NET</span>
+          </a>
+
+          <ul className="nav-links">
+            {NAV_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="nav-right">
+            <Button href="#handshake" small className="nav-cta">
+              密钥握手
+            </Button>
+            <Menu className="menu" label="终端" icon={<ChevronIcon />}>
+              {NAV_LINKS.map(({ href, label }) => (
+                <a key={href} className="menu-link" href={href}>
+                  {label}
+                </a>
+              ))}
+              <Button href="#handshake" small className="menu-cta">
+                密钥握手
+              </Button>
+            </Menu>
+            <FullscreenExit />
+          </div>
+        </nav>
+      </header>
+
       <main>
-        <HeroConsole />
-        <SpecsMatrix />
-        <ReserveTerminal />
+        {/* 科幻蓝绿全息投影 Hero */}
+        <section className="hero wrap" id="holo">
+          <div className="hero-copy">
+            <div className="hero-badges">
+              <Chip variant="selected">HOLO-PROJECTOR v4.8</Chip>
+              <Chip variant="highlight">{stealthOn ? '隐匿通道 · ONLINE' : '明文直连'}</Chip>
+            </div>
+            <h1>蓝绿全息视界中的零痕渗透终端</h1>
+            <p className="t-lede hero-lede">{currentMode.summary}</p>
+
+            <Tabs items={HOLO_MODES.map((m) => m.tab)} value={modeIndex} onChange={setModeIndex} className="mode-tabs" />
+
+            <dl className="hero-telemetry">
+              <div>
+                <dt>协议栈</dt>
+                <dd>{currentMode.protocol}</dd>
+              </div>
+              <div>
+                <dt>加密套件</dt>
+                <dd>{currentMode.cipher}</dd>
+              </div>
+              <div>
+                <dt>链路延迟</dt>
+                <dd>{currentMode.latency}</dd>
+              </div>
+            </dl>
+
+            <div className="hero-actions">
+              <Button href="#terminal">进入黑客终端</Button>
+              <Button variant="secondary" href="#nodes">
+                检视节点矩阵
+              </Button>
+            </div>
+          </div>
+
+          <div className="holo-stage" data-mode={currentMode.id}>
+            <div className="corner-bracket is-tl" aria-hidden="true" />
+            <div className="corner-bracket is-tr" aria-hidden="true" />
+            <div className="corner-bracket is-bl" aria-hidden="true" />
+            <div className="corner-bracket is-br" aria-hidden="true" />
+
+            <div className="holo-hud-top">
+              <span className="t-label">{currentMode.sector}</span>
+              <span className="holo-hex">{currentMode.hexCode}</span>
+            </div>
+
+            <div className="holo-chamber" role="img" aria-label={`三维蓝绿全息投影台：${currentMode.tab}`}>
+              <div className="holo-floor" aria-hidden="true" />
+              <div className="holo-cone" aria-hidden="true" />
+              <div className="holo-scanline" aria-hidden="true" />
+
+              <div className="holo-rings" aria-hidden="true">
+                <span className="ring-a" />
+                <span className="ring-b" />
+                <span className="ring-c" />
+                <span className="cross-x" />
+                <span className="cross-y" />
+                <span className="core-node" />
+              </div>
+
+              <div className="holo-emitter" aria-hidden="true">
+                <span className="emitter-lens" />
+              </div>
+            </div>
+
+            <div className="holo-hud-bottom">
+              <div className="holo-meter">
+                <span className="t-caption">全息同步率</span>
+                <span className="t-label">{currentMode.progress}%</span>
+              </div>
+              <Progress value={currentMode.progress} tone="accent" />
+            </div>
+          </div>
+        </section>
+
+        {/* 黑客交互渗透终端 */}
+        <section className="section wrap" id="terminal">
+          <header className="sec-head">
+            <div>
+              <p className="eyebrow">INTRUSION CONSOLE // LIVE SHELL</p>
+              <h2>黑客协议注入与流式日志</h2>
+            </div>
+            <p className="t-caption sec-desc">点击下方预设指令向虚拟内核注入探针，或切换底层隐匿保护开关。</p>
+          </header>
+
+          <div className="terminal-grid">
+            <Card className="shell-card">
+              <div className="shell-bar">
+                <span className="t-label">ROOT@PHANTOM-HUD:~#</span>
+                <Chip variant="highlight">AES-256-GCM</Chip>
+              </div>
+
+              <div className="shell-log" aria-live="polite">
+                {logs.map((line, i) => (
+                  <p key={`${i}-${line}`} className="log-line">
+                    {line}
+                  </p>
+                ))}
+              </div>
+
+              <div className="cmd-row">
+                {COMMAND_PRESETS.map((preset) => (
+                  <Button key={preset.cmd} small variant="tonal" onClick={() => runCommand(preset.cmd, preset.out)}>
+                    {preset.cmd.split(' ')[0].toUpperCase()}
+                  </Button>
+                ))}
+              </div>
+            </Card>
+
+            <Card className="control-card">
+              <div className="switch-item">
+                <div>
+                  <h3>全息流量隐匿模式</h3>
+                  <p className="t-caption">自动伪装数据包长度分布，阻断深度包检测</p>
+                </div>
+                <Switch checked={stealthOn} onChange={(e) => setStealthOn(e.target.checked)} aria-label="全息流量隐匿模式" />
+              </div>
+
+              <div className="switch-item">
+                <div>
+                  <h3>量子随机盐混淆</h3>
+                  <p className="t-caption">每 4 秒刷新一次临时公钥与相位偏移</p>
+                </div>
+                <Switch checked={scrambleOn} onChange={(e) => setScrambleOn(e.target.checked)} aria-label="量子随机盐混淆" />
+              </div>
+
+              <div className="decrypt-box">
+                <div className="decrypt-head">
+                  <span className="t-label">信道握手解密度</span>
+                  <span className="t-label">{decryptionPct}%</span>
+                </div>
+                <Progress value={decryptionPct} />
+                <p className="t-caption decrypt-note">
+                  当前投影掩码：{stealthOn ? 'ACTIVE-STEALTH' : 'STANDARD'} · {scrambleOn ? 'SALT-ROTATING' : 'STATIC'}
+                </p>
+              </div>
+            </Card>
+          </div>
+        </section>
+
+        {/* 暗网节点矩阵 */}
+        <section className="section wrap" id="nodes">
+          <header className="sec-head">
+            <div>
+              <p className="eyebrow">MESH TELEMETRY // NODES</p>
+              <h2>分布式全息中继节点矩阵</h2>
+            </div>
+            <div className="node-chips">
+              <Chip variant="selected">4 节点在线</Chip>
+              <Chip variant="highlight">零丢包</Chip>
+            </div>
+          </header>
+
+          <Card className="nodes-card">
+            <div className="table-scroll">
+              <Table head={['节点代号', '全息入口', '承载任务', '往返延迟', '运行态']} body={NODE_MATRIX} />
+            </div>
+          </Card>
+        </section>
+
+        {/* 神经接入密钥握手 */}
+        <section className="section wrap" id="handshake">
+          <div className="handshake-grid">
+            <div className="handshake-copy">
+              <p className="eyebrow">ACCESS HANDSHAKE // KEYPAIR</p>
+              <h2>签发一次性全息终端通行令</h2>
+              <p className="t-lede handshake-lede">
+                接入全息骨干网络前需验证操作员公钥指纹。凭证仅保存在易失性内存页中，断开后即时销毁。
+              </p>
+              <Alert tone="info">全息蓝绿 HUD 通道支持硬件 YubiKey 与 Ed25519 临时会话密钥签名。</Alert>
+            </div>
+
+            <Card className="handshake-card">
+              <form className="handshake-form" onSubmit={handleAuth} noValidate>
+                <Field
+                  label="操作员代号 / 公钥指纹"
+                  placeholder="例如：GHOST-09 // ED25519-4F9A"
+                  value={operatorId}
+                  onChange={(e) => setOperatorId(e.target.value)}
+                  error={error && !operatorId.trim() ? error : undefined}
+                />
+
+                <div className="clearance-row">
+                  <Check
+                    type="radio"
+                    name="clearance"
+                    checked={clearance === 'shadow'}
+                    onChange={() => setClearance('shadow')}
+                  >
+                    SHADOW 只读全息观测权限
+                  </Check>
+                  <Check
+                    type="radio"
+                    name="clearance"
+                    checked={clearance === 'root'}
+                    onChange={() => setClearance('root')}
+                  >
+                    RING-0 内核态渗透控制权限
+                  </Check>
+                </div>
+
+                <Check type="checkbox" checked={ackKillSwitch} onChange={(e) => setAckKillSwitch(e.target.checked)}>
+                  启用 30 秒链路失联自动擦除内存缓冲区保护
+                </Check>
+
+                {error && operatorId.trim() && <Alert tone="danger">{error}</Alert>}
+
+                <Button type="submit">执行密钥握手</Button>
+
+                {authed && (
+                  <Toast className="handshake-toast">
+                    握手成功：{operatorId.toUpperCase()} · {clearance === 'shadow' ? 'SHADOW 观测通道' : 'RING-0 控制通道'} 已激活
+                  </Toast>
+                )}
+              </form>
+            </Card>
+          </div>
+        </section>
       </main>
-      <Footer />
+
+      <footer className="footer wrap">
+        <div className="footer-left">
+          <span className="t-label">PHANTOM // HOLO-NET PROTOCOL</span>
+          <span className="t-caption">三维蓝绿全息投影与分布式渗透控制台</span>
+        </div>
+        <div className="footer-tags">
+          <Chip>EBPF GHOST</Chip>
+          <Chip variant="selected">HOLO-CYAN</Chip>
+        </div>
+      </footer>
     </article>
   )
 }
 
-/* 精密几何图标（≤ 24px UI 标与指示器） */
-
-function Chevron() {
+function ChevronIcon() {
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M4 6l4 4 4-4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
     </svg>
-  )
-}
-
-function OrbitReticle() {
-  return (
-    <svg className="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <line x1="12" y1="2" x2="12" y2="6" stroke="currentColor" strokeWidth="1.25" />
-      <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" strokeWidth="1.25" />
-      <line x1="2" y1="12" x2="6" y2="12" stroke="currentColor" strokeWidth="1.25" />
-      <line x1="18" y1="12" x2="22" y2="12" stroke="currentColor" strokeWidth="1.25" />
-      <circle className="brand-beacon" cx="17.8" cy="6.2" r="2" />
-    </svg>
-  )
-}
-
-/* 纯精密几何轨道雷达投影图：同心轨道环、经纬十字坐标、行星地平线弧、45° 方位刻度、动态扇区与琥珀信标 */
-
-const AZIMUTH_TICKS = [0, 45, 90, 135, 180, 225, 270, 315]
-
-function OrbitRadarProjection({
-  node,
-  downlink,
-}: {
-  node: CabinNode
-  downlink: boolean
-}) {
-  const cx = 280
-  const cy = 160
-
-  return (
-    <div className={`radar-viewport ${downlink ? 'is-live' : 'is-standby'}`}>
-      <i className="grid-layer" aria-hidden="true" />
-      <svg
-        className="radar-svg"
-        viewBox="0 0 560 320"
-        role="img"
-        aria-label={`轨道雷达投影：当前选定 ${node.code} ${node.name}，方位角 ${node.sectorAngle} 度`}
-      >
-        <defs>
-          <linearGradient id="future-sci-fi-horizon" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" className="radar-horizon-top" />
-            <stop offset="100%" className="radar-horizon-bottom" />
-          </linearGradient>
-          <clipPath id="future-sci-fi-radar-clip">
-            <rect x="0" y="0" width="560" height="320" />
-          </clipPath>
-        </defs>
-
-        <g clipPath="url(#future-sci-fi-radar-clip)">
-          {/* 行星地平线几何弧 */}
-          <circle cx={cx} cy={628} r={420} className="radar-horizon-fill" fill="url(#future-sci-fi-horizon)" />
-          <circle cx={cx} cy={628} r={420} fill="none" className="radar-horizon-arc" />
-
-          {/* 正交十字坐标轴 */}
-          <line x1="88" y1={cy} x2="472" y2={cy} className="radar-axis" />
-          <line x1={cx} y1="20" x2={cx} y2="300" className="radar-axis" />
-
-          {/* 三层同心圆轨道环 */}
-          <circle cx={cx} cy={cy} r="126" fill="none" className="radar-ring-outer" />
-          <circle cx={cx} cy={cy} r="86" fill="none" className="radar-ring-mid" />
-          <circle cx={cx} cy={cy} r="44" fill="none" className="radar-ring-inner" />
-
-          {/* 45° 方位刻度线 */}
-          {AZIMUTH_TICKS.map((deg) => (
-            <line
-              key={deg}
-              x1={cx}
-              y1={cy - 126}
-              x2={cx}
-              y2={cy - 135}
-              className="radar-tick"
-              transform={`rotate(${deg} ${cx} ${cy})`}
-            />
-          ))}
-
-          {/* 方位角数字标记 */}
-          <text x={cx} y="19" textAnchor="middle" className="radar-deg">000°</text>
-          <text x="424" y={cy + 4} textAnchor="start" className="radar-deg">090°</text>
-          <text x={cx} y="309" textAnchor="middle" className="radar-deg">180°</text>
-          <text x="136" y={cy + 4} textAnchor="end" className="radar-deg">270°</text>
-
-          {/* 动态高亮扫描扇区与琥珀信标（随舱段切换平滑旋转） */}
-          <g
-            className="radar-sector-group"
-            style={{ transform: `rotate(${node.sectorAngle}deg)`, transformOrigin: `${cx}px ${cy}px` }}
-          >
-            {/* -24° 至 +24° 精密扇区填充 */}
-            <path
-              d={`M ${cx} ${cy} L ${cx - 51.2} ${cy - 115.1} A 126 126 0 0 1 ${cx + 51.2} ${cy - 115.1} Z`}
-              className="radar-sector-wedge"
-            />
-            {/* 扇区边界向量线 */}
-            <line x1={cx} y1={cy} x2={cx - 51.2} y2={cy - 115.1} className="radar-sector-edge" />
-            <line x1={cx} y1={cy} x2={cx + 51.2} y2={cy - 115.1} className="radar-sector-edge" />
-            {/* 主方位指示向量 */}
-            <line x1={cx} y1={cy} x2={cx} y2={cy - 126} className="radar-vector" />
-            {/* 轨道环琥珀目标信标 */}
-            <circle cx={cx} cy={cy - 126} r="10" fill="none" className="radar-beacon-ring" />
-            <circle cx={cx} cy={cy - 126} r="3.5" className="radar-beacon-dot" />
-          </g>
-
-          {/* 中心参考原点 */}
-          <circle cx={cx} cy={cy} r="3.5" className="radar-origin" />
-
-          {/* 四角工程标定读数 */}
-          <text x="16" y="24" className="radar-meta">
-            AZM {String(node.sectorAngle).padStart(3, '0')}°
-          </text>
-          <text x="544" y="24" textAnchor="end" className="radar-meta">
-            ALT 408 KM · INC 51.6°
-          </text>
-          <text x="16" y="304" className="radar-meta">
-            {downlink ? 'FRAME LIVE · 10S' : 'BUFFER HOLD · 00S'}
-          </text>
-          <text x="544" y="304" textAnchor="end" className="radar-meta">
-            {node.code}
-          </text>
-        </g>
-      </svg>
-    </div>
-  )
-}
-
-/* 顶部飞控导航 */
-
-function SiteNav() {
-  return (
-    <header className="nav-wrap">
-      <nav className="nav wrap" aria-label="主导航">
-        <a className="brand" href="#">
-          <OrbitReticle />
-          <span className="brand-title">朔望一号</span>
-          <span className="brand-tag mono">LEO-408 · 51.6°</span>
-        </a>
-        <ul className="nav-links">
-          {LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
-        <Button href="#reserve" small className="nav-cta">
-          预约载荷舱位
-        </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
-          {LINKS.map(({ href, label }) => (
-            <a key={href} className="menu-link" href={href}>
-              {label}
-            </a>
-          ))}
-          <Button href="#reserve" className="menu-cta">
-            预约载荷舱位
-          </Button>
-        </Menu>
-      </nav>
-    </header>
-  )
-}
-
-/* Hero 左文右控：几何轨道雷达投影与实时舱段遥测面板 */
-
-function HeroConsole() {
-  const [selectedIdx, setSelectedIdx] = useState(0)
-  const [downlink, setDownlink] = useState(true)
-  const activeNode = CABIN_NODES[selectedIdx]
-
-  return (
-    <section className="hero wrap" id="console">
-      <div className="hero-copy">
-        <p className="eyebrow">ORBITAL FLIGHT CONSOLE · LEO-408</p>
-        <h1>
-          朔望一号
-          <br />
-          轨道实验舱飞控总览。
-        </h1>
-        <p className="lede">
-          常压实验舱体运行于 408 公里近地轨道，配备 6 个标准载荷机位与全向对地光学平台，每 92.7 分钟完成一次地球绕飞。
-        </p>
-        <div className="hero-chips">
-          <Chip variant="selected">408 KM 轨道高度</Chip>
-          <Chip>51.6° 轨道倾角</Chip>
-          <Chip>92.7 MIN 绕飞周期</Chip>
-        </div>
-        <div className="hero-actions">
-          <Button href="#specs">查看规格矩阵</Button>
-          <Button href="#reserve" variant="secondary">
-            预约载荷舱位
-          </Button>
-        </div>
-      </div>
-
-      <section className="console-panel bracket" aria-label="轨道雷达投影与实时舱段遥测面板">
-        <header className="console-head">
-          <div className="console-id">
-            <span className="mono console-title">SHUOWANG-1 · TELEMETRY DECK</span>
-            <span className="console-sub">{activeNode.summary}</span>
-          </div>
-          <span className={`link-badge mono ${downlink ? 'is-locked' : 'is-standby'}`}>
-            <i aria-hidden="true" />
-            {downlink ? '下行链路锁定' : '链路静默待机'}
-          </span>
-        </header>
-
-        <OrbitRadarProjection node={activeNode} downlink={downlink} />
-
-        {/* 3 个舱段实时切换按钮（触控目标 >= 44px） */}
-        <div className="node-switcher" role="group" aria-label="选择舱段节点">
-          {CABIN_NODES.map((node, index) => {
-            const active = index === selectedIdx
-            return (
-              <button
-                key={node.id}
-                type="button"
-                className={`node-btn ${active ? 'is-active' : ''}`}
-                aria-pressed={active}
-                onClick={() => setSelectedIdx(index)}
-              >
-                <span className="node-btn-top">
-                  <span className="mono node-code">{node.code}</span>
-                  <span className="mono node-deg">{String(node.sectorAngle).padStart(3, '0')}°</span>
-                </span>
-                <span className="node-name">{node.name}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* 实时遥测读数矩阵 */}
-        <dl className="tele-readouts">
-          <div>
-            <dt className="mono">舱内气压</dt>
-            <dd className="mono">{activeNode.pressure}</dd>
-          </div>
-          <div>
-            <dt className="mono">姿态俯仰角</dt>
-            <dd className="mono">{activeNode.pitch}</dd>
-          </div>
-          <div>
-            <dt className="mono">扇区方位角</dt>
-            <dd className="mono">{String(activeNode.sectorAngle).padStart(3, '0')}°</dd>
-          </div>
-          <div>
-            <dt className="mono">下行帧速率</dt>
-            <dd className="mono">{downlink ? activeNode.bitrate : 'LOCAL BUFFER'}</dd>
-          </div>
-        </dl>
-
-        {/* 热控负载进度与下行开关 */}
-        <div className="console-footer">
-          <div className="thermal-meter">
-            <div className="meter-head">
-              <span className="mono">热控回路负载 · {activeNode.thermalNote}</span>
-              <span className="mono meter-val">{activeNode.thermalLoad}%</span>
-            </div>
-            <Progress
-              value={activeNode.thermalLoad}
-              tone={downlink ? activeNode.thermalTone : 'neutral'}
-            />
-          </div>
-
-          <div className="downlink-row">
-            <div className="downlink-copy">
-              <span className="mono">遥测下行链路</span>
-              <span className="downlink-hint">
-                {downlink ? 'S-BAND 实时遥测下传中' : '已切换至星上本地缓存模式'}
-              </span>
-            </div>
-            <div className="downlink-control">
-              <span className="mono downlink-state">{downlink ? 'ACTIVE' : 'HOLD'}</span>
-              <Switch
-                checked={downlink}
-                onChange={(event) => setDownlink(event.target.checked)}
-                aria-label="遥测下行链路"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    </section>
-  )
-}
-
-/* 发丝线规格矩阵：Tabs + Table */
-
-function SpecsMatrix() {
-  const [tab, setTab] = useState(0)
-  const current = SPEC_TABLES[tab]
-
-  return (
-    <section className="sec wrap" id="specs">
-      <div className="sec-head">
-        <p className="eyebrow">SPECIFICATION MATRIX · 系统规格矩阵</p>
-        <h2>舱段结构与载荷接口基准。</h2>
-        <p className="lede">
-          所有舱段共享统一的配电总线、主动热控冷却回路与机械包络公差，通过下方标签切换查看结构参数或载荷接口标准。
-        </p>
-      </div>
-
-      <div className="specs-controls">
-        <Tabs items={SPEC_TABS} value={tab} onChange={setTab} />
-      </div>
-
-      <div className="table-scroll bracket">
-        <Table head={current.head} body={current.body} />
-      </div>
-
-      <div className="specs-alert">
-        <Alert tone="info">
-          所有在轨舱段均遵循 IDSS 国际对接标准与 MIL-STD-461G 电磁兼容基准，实验载荷需于发射窗口前 45 日完成热真空联试。
-        </Alert>
-      </div>
-    </section>
-  )
-}
-
-/* 载荷舱位预约终端 */
-
-function ReserveTerminal() {
-  const [email, setEmail] = useState('')
-  const [payloadCode, setPayloadCode] = useState('')
-  const [agreed, setAgreed] = useState(true)
-  const [errorMsg, setErrorMsg] = useState<string | null>(null)
-  const [submittedCode, setSubmittedCode] = useState<string | null>(null)
-  const [toast, setToast] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!toast) return
-    const timer = setTimeout(() => setToast(null), 3200)
-    return () => clearTimeout(timer)
-  }, [toast])
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const trimmed = email.trim()
-    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setErrorMsg('请输入有效的科研机构或载荷团队联系邮箱。')
-      setSubmittedCode(null)
-      return
-    }
-    if (!agreed) {
-      setErrorMsg('请先确认载荷符合近地轨道出气与电磁兼容规范。')
-      setSubmittedCode(null)
-      return
-    }
-
-    setErrorMsg(null)
-    const refId = payloadCode.trim() ? payloadCode.trim().toUpperCase() : 'SW-2027-048'
-    setSubmittedCode(refId)
-    setToast(`载荷申报已登记 · 预审编号 ${refId}`)
-  }
-
-  return (
-    <section className="sec wrap" id="reserve">
-      <div className="reserve-panel bracket">
-        <div className="reserve-copy">
-          <p className="eyebrow">PAYLOAD MANIFEST · 载荷申报终端</p>
-          <h2>2027 Q1 发射窗口开放申报。</h2>
-          <p className="lede">
-            当前批次开放 4 个常压实验机位与 1 个光学外挂窗口。提交科研机构邮箱后，工程组将回传接口控制文档（ICD）与质量配额表。
-          </p>
-          <dl className="manifest-specs">
-            <div>
-              <dt className="mono">目标运行轨道</dt>
-              <dd className="mono">LEO 408 KM · 51.6°</dd>
-            </div>
-            <div>
-              <dt className="mono">常规任务周期</dt>
-              <dd className="mono">30 日 / 90 日可选</dd>
-            </div>
-            <div>
-              <dt className="mono">标准机位包络</dt>
-              <dd className="mono">482 × 440 × 600 mm</dd>
-            </div>
-          </dl>
-        </div>
-
-        <form className="reserve-form" onSubmit={handleSubmit} noValidate>
-          <Field
-            label="科研机构联系邮箱"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="payload@orbital-lab.org"
-            error={errorMsg && errorMsg.includes('邮箱') ? errorMsg : undefined}
-            helper="仅用于下发接口控制文档与发射窗口排期通知"
-          />
-          <Field
-            label="载荷代号与意向舱段"
-            type="text"
-            value={payloadCode}
-            onChange={(event) => setPayloadCode(event.target.value)}
-            placeholder="SW-EXP-04 · NODE-01 核心实验舱"
-            helper="选填，留空则由飞控系统自动生成预审编号"
-          />
-          <Check
-            type="checkbox"
-            checked={agreed}
-            onChange={(event) => setAgreed(event.target.checked)}
-          >
-            我已确认实验载荷符合 408 KM 轨道出气与电磁兼容规范
-          </Check>
-
-          {errorMsg && !errorMsg.includes('邮箱') && (
-            <Alert tone="danger">{errorMsg}</Alert>
-          )}
-
-          {submittedCode && (
-            <Alert tone="success">
-              申报已进入预审队列（编号 {submittedCode}），接口控制文档将发送至 {email.trim()}。
-            </Alert>
-          )}
-
-          <div className="reserve-actions">
-            <Button type="submit">提交载荷申报</Button>
-            <span className="mono doc-rev">ICD-REV-4.2 · 2027 Q1</span>
-          </div>
-        </form>
-
-        {toast && <Toast className="app-toast">{toast}</Toast>}
-      </div>
-    </section>
-  )
-}
-
-/* 飞控页脚 */
-
-function Footer() {
-  return (
-    <footer className="footer wrap">
-      <div className="foot-brand">
-        <a className="brand" href="#">
-          <OrbitReticle />
-          <span className="brand-title">朔望一号</span>
-        </a>
-        <p className="mono foot-code">SHUOWANG-1 · LEO 408 KM · 51.6° · 92.7 MIN</p>
-        <p className="foot-note">本页为航天飞控终端风格示例，轨道与舱段参数均为设定值。</p>
-      </div>
-      <div className="foot-side">
-        <ul className="foot-links">
-          {LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
-        <p className="foot-copy">© 2026 朔望轨道实验系统</p>
-      </div>
-    </footer>
   )
 }

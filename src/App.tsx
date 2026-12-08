@@ -11,6 +11,46 @@ import {
 import { createPortal } from 'react-dom'
 import { styles, type Style } from './registry'
 import { Board } from './specimen/Board'
+import type { ThemeMode } from './tokens'
+import { FullscreenProvider } from './ui'
+
+const THEME_LABELS: Record<ThemeMode, string> = {
+  light: '浅色系',
+  dark: '深色系',
+}
+
+const THEME_GROUPS: { mode: ThemeMode; label: string }[] = [
+  { mode: 'light', label: '浅色系' },
+  { mode: 'dark', label: '深色系' },
+]
+
+/** 复制文本到剪贴板：在非安全上下文或权限受限时自动回退到离屏 textarea */
+async function copyToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return true
+    } catch {
+      // 非 HTTPS / 权限拒绝时继续走降级方案
+    }
+  }
+  if (typeof document === 'undefined' || !document.body) return false
+  const textarea = document.createElement('textarea')
+  textarea.value = text
+  textarea.setAttribute('readonly', '')
+  textarea.style.cssText = 'position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;'
+  document.body.appendChild(textarea)
+  try {
+    textarea.focus({ preventScroll: true })
+    textarea.select()
+    textarea.setSelectionRange(0, text.length)
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    document.body.removeChild(textarea)
+  }
+}
 
 /** 缩略预览按这个宽度排版，再整体缩放进面板；成品示例的桌面版式在 1280 下成立 */
 const PREVIEW_WIDTH = 1280
@@ -49,13 +89,14 @@ export default function App() {
     document.title = `${style.meta.name} · frontend-designs`
   }, [style])
 
-  /* 页面底色交给 body：根节点之外露出的画布（回弹、portal）也是当前风格的底色 */
+  /* 页面底色与系统 color-scheme 交给根节点 */
   useLayoutEffect(() => {
     document.body.style.background = style.meta.color.bg
+    document.documentElement.style.colorScheme = style.meta.theme
   }, [style])
 
   return (
-    <div className="shell-app" data-surface style={style.vars as CSSProperties}>
+    <div className="shell-app" data-surface data-theme={style.meta.theme} style={style.vars as CSSProperties}>
       {/* 换风格时整棵重挂，上一套风格演示里点过的状态不会残留 */}
       <main className="shell-main" key={style.slug}>
         <Description style={style} />
@@ -106,7 +147,10 @@ function Description({ style }: { style: Style }) {
   const { meta } = style
   return (
     <section className="shell-desc">
-      <p className="shell-eyebrow t-label">{meta.en}</p>
+      <div className="shell-eyebrow-row">
+        <p className="shell-eyebrow t-label">{meta.en}</p>
+        <span className="shell-theme-tag t-caption">{THEME_LABELS[meta.theme]}</span>
+      </div>
       <h1 className="t-display">{meta.name}</h1>
       <p className="shell-summary t-lede">{meta.summary}</p>
       <dl className="shell-dials">
@@ -129,11 +173,23 @@ function Description({ style }: { style: Style }) {
 
 /** DESIGN.md 原文：默认收起，要交给别人时一键复制 */
 function DesignDoc({ style }: { style: Style }) {
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const timerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+    }
+  }, [])
 
   const copy = async () => {
-    await navigator.clipboard.writeText(style.raw)
-    setCopied(true)
+    const ok = await copyToClipboard(style.raw)
+    setCopyState(ok ? 'copied' : 'failed')
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => {
+      setCopyState('idle')
+      timerRef.current = null
+    }, 2000)
   }
 
   return (
@@ -145,11 +201,12 @@ function DesignDoc({ style }: { style: Style }) {
           type="button"
           className="shell-btn"
           onClick={(event) => {
+            event.preventDefault()
             event.stopPropagation()
             void copy()
           }}
         >
-          {copied ? '已复制' : '复制全文'}
+          {copyState === 'copied' ? '已复制' : copyState === 'failed' ? '复制失败' : '复制全文'}
         </button>
       </summary>
       <pre>{style.raw}</pre>
@@ -194,27 +251,42 @@ function StylePicker({ current }: { current: Style }) {
   }, [open])
 
   return createPortal(
-    <div ref={root} className="shell-picker" data-surface style={current.vars as CSSProperties}>
+    <div ref={root} className="shell-picker" data-surface data-theme={current.meta.theme} style={current.vars as CSSProperties}>
       {open && (
         <nav className="shell-picker-panel" aria-label="风格">
-          {styles.map((item) => (
-            <a
-              key={item.slug}
-              ref={item.slug === current.slug ? active : undefined}
-              className={item.slug === current.slug ? 'shell-option is-active' : 'shell-option'}
-              href={`#/${item.slug}`}
-              aria-current={item.slug === current.slug ? 'page' : undefined}
-            >
-              <Swatches style={item} />
-              <span className="shell-name">{item.meta.name}</span>
-              <span className="shell-en">{item.meta.en}</span>
-            </a>
-          ))}
+          {THEME_GROUPS.map(({ mode, label }) => {
+            const items = styles.filter((item) => item.meta.theme === mode)
+            if (items.length === 0) return null
+            return (
+              <section key={mode} className="shell-picker-group" aria-label={label}>
+                <header className="shell-picker-group-head">
+                  <span className="t-label">{label}</span>
+                  <span className="t-caption">{items.length}</span>
+                </header>
+                <div className="shell-picker-group-grid">
+                  {items.map((item) => (
+                    <a
+                      key={item.slug}
+                      ref={item.slug === current.slug ? active : undefined}
+                      className={item.slug === current.slug ? 'shell-option is-active' : 'shell-option'}
+                      href={`#/${item.slug}`}
+                      aria-current={item.slug === current.slug ? 'page' : undefined}
+                    >
+                      <Swatches style={item} />
+                      <span className="shell-name">{item.meta.name}</span>
+                      <span className="shell-en">{item.meta.en}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )
+          })}
         </nav>
       )}
       <button ref={trigger} type="button" className="shell-picker-trigger" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Swatches style={current} />
         <span className="shell-name">{current.meta.name}</span>
+        <span className="shell-picker-mode t-caption">{THEME_LABELS[current.meta.theme]}</span>
         <svg
           className="shell-chevron"
           viewBox="0 0 24 24"
@@ -281,13 +353,15 @@ function Preview({ style }: { style: Style }) {
   )
 }
 
-/** 全屏预览：整页按原尺寸渲染，Esc 或按钮退出 */
+/** 全屏预览：直接铺满视口，退出按钮融入各成品示例的顶部导航栏，也可按 Esc 退出 */
 function Fullscreen({ style, onClose }: { style: Style; onClose: () => void }) {
   const { Example } = style
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    containerRef.current?.focus({ preventScroll: true })
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
@@ -300,22 +374,20 @@ function Fullscreen({ style, onClose }: { style: Style; onClose: () => void }) {
 
   return createPortal(
     <div
+      ref={containerRef}
+      tabIndex={-1}
       className="shell-lightbox"
       role="dialog"
       aria-modal="true"
       aria-label={`${style.meta.name} 成品示例`}
       data-surface
+      data-theme={style.meta.theme}
       style={style.vars as CSSProperties}
+      onClick={onAnchorClick}
     >
-      <header className="shell-lightbox-bar">
-        <span>{`${style.meta.name} · 成品示例`}</span>
-        <button type="button" className="shell-btn" onClick={onClose} autoFocus>
-          退出全屏
-        </button>
-      </header>
-      <div className="shell-lightbox-page" onClick={onAnchorClick}>
+      <FullscreenProvider onExit={onClose}>
         <Example />
-      </div>
+      </FullscreenProvider>
     </div>,
     document.body,
   )

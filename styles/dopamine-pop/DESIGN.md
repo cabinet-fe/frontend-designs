@@ -2,6 +2,7 @@
 name: 热烈多巴胺
 en: Dopamine Pop
 summary: 高饱和撞色、锐利墨线描边与实体偏移影，像一张会互动的当代平面海报。
+theme: light
 order: 5
 dial:
   density: 7

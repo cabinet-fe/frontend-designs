@@ -2,6 +2,7 @@
 name: 瑞士国际主义
 en: Swiss International
 summary: 网格、无衬线、信号红。以精确的模数与排版秩序构筑空间。
+theme: light
 order: 2
 dial:
   density: 5

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './example.css'
-import { Button, Card, Chip, Menu, Progress, Tabs } from '../../src/ui'
+import { Button, Card, Chip, Menu, Progress, Tabs, FullscreenExit } from '../../src/ui'
 
 interface MomentEntry {
   id: 'tea' | 'rain' | 'dusk'
@@ -239,6 +239,7 @@ export default function Example() {
               记下此刻
             </Button>
           </Menu>
+          <FullscreenExit />
         </nav>
       </header>
 

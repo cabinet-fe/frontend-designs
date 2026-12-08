@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Table, Tabs, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Table, Tabs, Toast, FullscreenExit } from '../../src/ui'
 
 const NAV_LINKS = [
   { href: '#terminal', label: '自检终端' },
@@ -244,6 +244,7 @@ function SiteNav() {
             空投申报
           </Button>
         </Menu>
+        <FullscreenExit />
       </nav>
     </header>
   )

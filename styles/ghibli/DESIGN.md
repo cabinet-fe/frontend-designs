@@ -2,6 +2,7 @@
 name: 吉卜力
 en: Ghibli
 summary: 夏天的风穿过稻田。云很低，光很软，什么都会好起来。
+theme: light
 order: 10
 dial:
   density: 3

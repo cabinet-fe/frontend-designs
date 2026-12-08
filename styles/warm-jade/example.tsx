@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './example.css'
-import { Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast } from '../../src/ui'
+import { Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast, FullscreenExit } from '../../src/ui'
 
 type JadeId = 'mutton' | 'spinach' | 'caramel' | 'ink'
 
@@ -190,6 +190,7 @@ function TopBar() {
             预约看料
           </Button>
         </Menu>
+        <FullscreenExit />
       </nav>
     </header>
   )

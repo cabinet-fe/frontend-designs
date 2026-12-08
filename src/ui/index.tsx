@@ -4,6 +4,8 @@
  * 样式在 ui.css，各风格共用的页面底座在 base.css；字阶用 t-* 辅助类（t-caption、t-label…）。
  */
 import {
+  createContext,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -18,6 +20,41 @@ import './base.css'
 import './ui.css'
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ')
+
+const FullscreenExitContext = createContext<(() => void) | null>(null)
+
+/** 全屏预览上下文：只在全屏挂载时提供退出回调，缩略预览中保持 null */
+export function FullscreenProvider({ onExit, children }: { onExit: () => void; children: ReactNode }) {
+  return <FullscreenExitContext.Provider value={onExit}>{children}</FullscreenExitContext.Provider>
+}
+
+/** 融入成品示例导航的退出全屏按钮：非全屏时不渲染 */
+export function FullscreenExit({
+  variant = 'secondary',
+  label = '退出全屏',
+  className,
+}: {
+  variant?: 'primary' | 'secondary' | 'tonal' | 'inverse' | 'ghost'
+  label?: string
+  className?: string
+}) {
+  const onExit = useContext(FullscreenExitContext)
+  if (!onExit) return null
+  return (
+    <button
+      type="button"
+      className={cx('ui-btn', `is-${variant}`, 'is-sm', 'ui-fullscreen-exit', className)}
+      onClick={onExit}
+      aria-label={label}
+      title={label}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+      </svg>
+      <span className="ui-fullscreen-exit-label">{label}</span>
+    </button>
+  )
+}
 
 /* 按钮：给了 href 就渲染成链接 */
 type ButtonProps = {

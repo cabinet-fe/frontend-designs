@@ -2,6 +2,7 @@
 name: 怀旧老电影
 en: Old Film
 summary: 银盐相纸与 35mm 柯达暗红，Criterion 出版物秩序里的胶片修复美学。
+theme: light
 order: 7
 dial:
   density: 4

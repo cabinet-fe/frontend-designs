@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './example.css'
-import { Alert, Avatar, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Tabs, Toast } from '../../src/ui'
+import { Alert, Avatar, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Tabs, Toast, FullscreenExit } from '../../src/ui'
 
 const LINKS = [
   { href: '#color-suite', label: '调色台' },
@@ -198,6 +198,7 @@ function SiteNav() {
             预订影票
           </Button>
         </Menu>
+        <FullscreenExit />
       </nav>
     </header>
   )

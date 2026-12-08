@@ -14,6 +14,7 @@ import {
   Table,
   Tabs,
   Toast,
+  FullscreenExit,
 } from '../../src/ui'
 
 type StageId = 'magenta' | 'cobalt' | 'lime'
@@ -294,6 +295,7 @@ function SiteNav() {
             预约入场
           </Button>
         </Menu>
+        <FullscreenExit />
       </nav>
     </header>
   )

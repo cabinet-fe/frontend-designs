@@ -1,44 +1,49 @@
 ---
 name: 新中式水墨
 en: Ink Wash
-summary: 熟宣铺卷，宋刻清骨，四时节气与墨晕留白相生。
+summary: 玉版生宣留白，墨分五色晕染山水气脉，朱砂闲章仅寸方压角。
+theme: light
 order: 9
 dial:
   density: 2
   variance: 6
   motion: 3
 color:
-  bg: '#F4F1EA'
-  surface: '#FAF8F2'
-  surface-muted: '#EBE6DC'
-  surface-strong: '#DED8CB'
-  text: '#1B1916'
-  text-muted: '#575248'
-  text-faint: '#888175'
-  border: '#CFC8B8'
-  primary: '#A63322'
-  on-primary: '#FAF8F2'
-  primary-hover: '#B8412F'
-  primary-soft: '#F3DFDA'
-  on-primary-soft: '#6B1C11'
-  accent-soft: '#DCE3DC'
-  on-accent-soft: '#24382B'
-  success: '#3B5E47'
-  danger: '#9E2F20'
-  danger-soft: '#F4DCD8'
-  on-danger-soft: '#661A10'
-  inverse: '#1B1916'
-  on-inverse: '#F4F1EA'
-  ink-mist: 'rgb(27 25 22 / 0.06)'
-  ink-deep: 'rgb(27 25 22 / 0.14)'
-  celadon-mist: 'rgb(59 94 71 / 0.08)'
-  celadon-deep: 'rgb(59 94 71 / 0.16)'
-  ochre-mist: 'rgb(158 106 58 / 0.09)'
-  ochre-deep: 'rgb(158 106 58 / 0.17)'
-  indigo-mist: 'rgb(44 62 76 / 0.09)'
-  indigo-deep: 'rgb(44 62 76 / 0.17)'
-  paper-sheen: 'rgb(250 248 242 / 0.82)'
-  seal-ring: 'rgb(250 248 242 / 0.85)'
+  bg: '#F4F6F4'
+  surface: '#FAFBF9'
+  surface-muted: '#E9ECE9'
+  surface-strong: '#DBE0DC'
+  text: '#15191B'
+  text-muted: '#4B555B'
+  text-faint: '#7D878C'
+  border: '#C4CBC6'
+  primary: '#1F2B30'
+  on-primary: '#FAFBF9'
+  primary-hover: '#324249'
+  primary-soft: '#DFE5E7'
+  on-primary-soft: '#1A2429'
+  accent-soft: '#D6E1DF'
+  on-accent-soft: '#1E3534'
+  success: '#2E5B4C'
+  danger: '#962E22'
+  danger-soft: '#F0DFDC'
+  on-danger-soft: '#631B13'
+  inverse: '#15191B'
+  on-inverse: '#F4F6F4'
+  seal: '#9E3225'
+  on-seal: '#FAFBF9'
+  ink-mist: 'rgb(21 25 27 / 0.08)'
+  ink-mid: 'rgb(21 25 27 / 0.16)'
+  ink-deep: 'rgb(21 25 27 / 0.28)'
+  ink-char: 'rgb(21 25 27 / 0.42)'
+  celadon-mist: 'rgb(46 91 76 / 0.08)'
+  celadon-deep: 'rgb(46 91 76 / 0.17)'
+  ochre-mist: 'rgb(138 102 62 / 0.08)'
+  ochre-deep: 'rgb(138 102 62 / 0.16)'
+  indigo-mist: 'rgb(31 43 48 / 0.10)'
+  indigo-deep: 'rgb(31 43 48 / 0.20)'
+  paper-sheen: 'rgb(250 251 249 / 0.84)'
+  seal-ring: 'rgb(250 251 249 / 0.85)'
 font:
   display: "'Noto Serif SC Variable', 'Shippori Mincho B1', 'Cormorant Garamond Variable', serif"
   body: "'Noto Serif SC Variable', 'Cormorant Garamond Variable', 'Songti SC', serif"
@@ -100,9 +105,9 @@ motion:
 
 ## 1. 氛围与气质
 
-一张铺开在案头的熟宣手卷。宋版刻本的清刚骨架居中，笔锋墨韵在其间缓缓晕散。整卷真正落墨不过三成，余下七成留给宣纸呼吸——留白不是空缺，而是气脉流动的空间。全卷唯一的重彩是一枚朱砂印泥，钤在题签或诗笺右下角，一页的目光便有了着落。
+一张铺开在案头的玉版生宣手卷。整个界面以「墨分五色」（焦、浓、重、淡、清）建立视觉秩序：冷青灰的宣纸底留出七分呼吸，浓淡不一的山水墨晕在其间缓缓渗开，宋版刻本的清刚文字骨力居中。朱砂不再喧宾夺主涂满按钮，而是严守古代书画规矩，仅作寸方闲章钤印压角。
 
-关键词：熟宣、宋明清骨、留白、层叠墨晕、淡石青、朱砂印、手卷、四时节气。
+关键词：玉版生宣、墨分五色、山水留白、烟岚淡青、朱砂闲章、宋刻清骨。
 
 | 刻度 | 取值 | 在这里的意思 |
 | :-- | :-- | :-- |
@@ -116,48 +121,50 @@ motion:
 
 ## 2. 色彩
 
-以熟宣白与松烟焦墨为底，朱砂作唯一交互重彩，淡石青作画意底色，另附四时节气晕染微色供纯 CSS 墨晕层消费。
+以生宣白与五色墨阶为绝对骨架——松烟浓墨担纲交互主色，烟岚淡青作气韵微色，朱砂仅保留为独立闲章专色，绝不铺陈大面积红底或红钮。
 
-**纸与墨（中性色）**
-
-| token | 名字 | 色值 | 用途 |
-| :-- | :-- | :-- | :-- |
-| `color.bg` | 熟宣白 | `#F4F1EA` | 全页画布底色，微暖而不漂白 |
-| `color.surface` | 素笺纸 | `#FAF8F2` | 册页、笺面、输入框与菜单底色，比画布轻亮半档 |
-| `color.surface-muted` | 淡墨底 | `#EBE6DC` | 悬停底、表头与次级凹槽 |
-| `color.surface-strong` | 重墨灰 | `#DED8CB` | 填充型容器、折角背面与控制轨道 |
-| `color.border` | 淡墨栏线 | `#CFC8B8` | 宋版界栏、发丝分隔线 |
-| `color.text` | 松烟焦墨 | `#1B1916` | 主标题、正文与核心碑刻文字，对熟宣白 15.55:1 |
-| `color.text-muted` | 灰墨 | `#575248` | 眉标、题注、诗人出处，对熟宣白 6.88:1 |
-| `color.text-faint` | 淡烟 | `#888175` | 占位符与装饰性微字（仅作非阅读装饰） |
-
-**朱砂（唯一交互强调色）**
+**纸与墨五色（中性与主色阶）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.primary` | 朱砂印泥 | `#A63322` | 朱砂方印、主按钮、焦点环与选中线，对熟宣白 5.97:1 |
-| `color.on-primary` | 宣纸白 | `#FAF8F2` | 朱砂底上的反白字与白文印刻，对比度 6.34:1 |
-| `color.primary-hover` | 朱砂提亮 | `#B8412F` | 主按钮悬停微提亮 |
-| `color.primary-soft` | 淡朱 | `#F3DFDA` | 柔和提示容器与选中微底 |
-| `color.on-primary-soft` | 深朱 | `#6B1C11` | 淡朱底上的可读深字，对比度 9.10:1 |
+| `color.bg` | 玉版生宣 | `#F4F6F4` | 全页画布底色，清微带青而不发黄死旧 |
+| `color.surface` | 素宣笺 | `#FAFBF9` | 册页、笺面、输入框与菜单底色，比画布轻亮半档 |
+| `color.surface-muted` | 清墨底 | `#E9ECE9` | 悬停底、表头与次级凹槽 |
+| `color.surface-strong` | 淡墨灰 | `#DBE0DC` | 填充型容器、折角背面与控制轨道 |
+| `color.border` | 墨丝界栏 | `#C4CBC6` | 宋版界栏、发丝分隔线 |
+| `color.text` | 焦墨 | `#15191B` | 主标题、正文与核心碑刻文字，对宣纸白 15.8:1 |
+| `color.text-muted` | 重墨 | `#4B555B` | 眉标、题注、诗人出处，对宣纸白 7.0:1 |
+| `color.text-faint` | 清灰墨 | `#7D878C` | 占位符与装饰性微字（仅作非阅读装饰） |
 
-**淡石青与状态色**
+**松烟浓墨（唯一交互主色）**
 
 | token | 名字 | 色值 | 用途 |
 | :-- | :-- | :-- | :-- |
-| `color.accent-soft` | 淡石青 | `#DCE3DC` | 春意画框底染、Highlight 标签与书目徽记底 |
-| `color.on-accent-soft` | 深松青 | `#24382B` | 淡石青上的文字，对比度 9.59:1 |
-| `color.success` | 竹青 | `#3B5E47` | 钤印成功、藏笺落款状态提示 |
-| `color.danger` | 赭红 | `#9E2F20` | 校验错误字色，比朱砂略沉 |
-| `color.danger-soft` | 赭粉 | `#F4DCD8` | 错误提示条底色 |
-| `color.on-danger-soft` | 深赭 | `#661A10` | 赭粉底上的错误文字，对比度 9.35:1 |
-| `color.inverse` | 焦墨漆底 | `#1B1916` | 页脚卷尾书志与 Toast 浮条底色 |
-| `color.on-inverse` | 熟宣反白 | `#F4F1EA` | 焦墨底上的反白文字，对比度 15.55:1 |
+| `color.primary` | 松烟浓墨 | `#1F2B30` | 主按钮、选中节气牌记、焦点环与选中线，对宣纸白 12.9:1 |
+| `color.on-primary` | 宣纸反白 | `#FAFBF9` | 浓墨底上的反白文字，对比度 13.7:1 |
+| `color.primary-hover` | 研墨提亮 | `#324249` | 主按钮悬停微提亮 |
+| `color.primary-soft` | 淡墨晕 | `#DFE5E7` | 柔和提示容器与选中微底 |
+| `color.on-primary-soft` | 墨黑 | `#1A2429` | 淡墨晕底上的深字，对比度 12.4:1 |
+
+**烟岚青、闲章朱砂与状态色**
+
+| token | 名字 | 色值 | 用途 |
+| :-- | :-- | :-- | :-- |
+| `color.accent-soft` | 远山烟岚 | `#D6E1DF` | Highlight 标签、山岚微底与书目徽记底 |
+| `color.on-accent-soft` | 深松烟青 | `#1E3534` | 烟岚底上的文字，对比度 9.8:1 |
+| `color.seal` | 朱砂闲章 | `#9E3225` | 严限用于 24–36px 方印印章，禁止用于常规按钮与交互色 |
+| `color.on-seal` | 印泥白文 | `#FAFBF9` | 朱砂印章内的白文篆字 |
+| `color.success` | 竹青 | `#2E5B4C` | 钤印成功、藏笺落款状态提示 |
+| `color.danger` | 赭石 | `#962E22` | 校验错误字色 |
+| `color.danger-soft` | 淡赭 | `#F0DFDC` | 错误提示条底色 |
+| `color.on-danger-soft` | 深赭 | `#631B13` | 淡赭底上的错误文字 |
+| `color.inverse` | 焦墨漆底 | `#15191B` | 页脚卷尾书志与 Toast 浮条底色 |
+| `color.on-inverse` | 宣纸反白 | `#F4F6F4` | 焦墨底上的反白文字 |
 
 **纯 CSS 宣纸墨晕专用微色**（禁止做实心文本块，只用于径向渐变叠加）：
-`ink-mist`、`ink-deep`、`celadon-mist`、`celadon-deep`、`ochre-mist`、`ochre-deep`、`indigo-mist`、`indigo-deep`、`paper-sheen`、`seal-ring`。
+`ink-mist`、`ink-mid`、`ink-deep`、`ink-char`、`celadon-mist`、`celadon-deep`、`ochre-mist`、`ochre-deep`、`indigo-mist`、`indigo-deep`、`paper-sheen`、`seal-ring`。
 
-**禁用颜色**：纯黑 `#000000`、纯白 `#FFFFFF`、霓虹荧光色、紫蓝渐变、俗艳大红配亮金的「国潮」配色。
+**禁用颜色**：纯黑 `#000000`、纯白 `#FFFFFF`、大面积朱砂红按钮、大面积艳粉软底、霓虹荧光色。
 
 ## 3. 排版
 
@@ -185,8 +192,8 @@ motion:
 
 只挑选契合「山居诗笺」气质的基础组件，拒绝强塞无关的后台表格、开关或骨架屏。
 
-- **按钮 (`Button`)**：主按钮为朱砂方印质感（`48px` 高，`2px` 圆角），悬停提亮至 `primary-hover`，按下微缩 `scale(0.98)`。`ghost` 次按钮改造为上下双墨线形式，贴合宋版界栏。
-- **节气牌记切换组**：四枚节气按钮（`春分`、`夏至`、`秋分`、`冬至`）构成核心交互中枢，高度 `48px`，未选时呈素宣细栏框，选中后呈朱砂底白字并带内嵌白框印记。
+- **按钮 (`Button`)**：主按钮为松烟浓墨质感（`48px` 高，`2px` 圆角），悬停提亮至 `primary-hover`，按下微缩 `scale(0.98)`。`ghost` 次按钮改造为上下双墨线形式，贴合宋版界栏。
+- **节气牌记切换组**：四枚节气按钮（`春分`、`夏至`、`秋分`、`冬至`）构成核心交互中枢，高度 `48px`，未选时呈素宣细栏框，选中后呈浓墨底白字并带宣纸内嵌细框。
 - **笺纸册页 (`Card`)**：采用 `surface` 素笺纸底与 `1px` 淡墨界栏，右上角折角细节模拟手翻书页；悬停时纸色微深半档，卡片不漂浮、不抬升。
 - **提示条 (`Alert`) & 标签 (`Chip`)**：`Chip` 改造为宋刻牌记边框样式；`Alert` 用于「钤印藏笺」后的落款反馈，以竹青点或淡朱点作安静回应。
 - **输入框 (`Field`) & 复选 (`Check`)**：信笺底线式输入框，用于访客自定义斋号题签，实时映射至印鉴落款；绝不堆砌假邮箱订阅表单。

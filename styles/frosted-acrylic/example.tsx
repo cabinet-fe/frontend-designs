@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Tabs, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Tabs, Toast, FullscreenExit } from '../../src/ui'
 
 type RoomKey = 'living' | 'bedroom' | 'study'
 type BrightnessLevel = 30 | 68 | 95
@@ -509,6 +509,7 @@ function SiteNav() {
             申请内测
           </Button>
         </Menu>
+        <FullscreenExit />
       </nav>
     </header>
   )

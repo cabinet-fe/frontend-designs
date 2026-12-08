@@ -2,6 +2,7 @@
 name: 磨砂亚克力
 en: Frosted Acrylic
 summary: 光穿过冷雾光学亚克力，在层叠高光边缘间安静折射。
+theme: light
 order: 13
 dial:
   density: 4

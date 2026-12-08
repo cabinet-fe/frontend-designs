@@ -1,7 +1,8 @@
 ---
-name: 治愈暖调
-en: Healing Warm
+name: 午后暖纸
+en: Warm Paper
 summary: 冬日午后的一段室内阳光。温柔、纸感、不催促。
+theme: light
 order: 1
 dial:
   density: 3
@@ -86,7 +87,7 @@ motion:
   ease: cubic-bezier(0.22, 1, 0.36, 1)
 ---
 
-# 治愈暖调 · Healing Warm
+# 午后暖纸 · Warm Paper
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
 

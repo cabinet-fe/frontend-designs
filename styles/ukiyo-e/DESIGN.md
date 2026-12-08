@@ -2,6 +2,7 @@
 name: 浮世绘
 en: Ukiyo-e
 summary: 江户木版锦绘套印：松烟墨线框骨、贝洛蓝与朱赤专色，楮纸错版硬影。
+theme: light
 order: 14
 dial:
   density: 5

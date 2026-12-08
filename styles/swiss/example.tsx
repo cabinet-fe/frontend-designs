@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Button, Check, Field, Menu, Switch, Tabs } from '../../src/ui'
+import { Alert, Button, Check, Field, Menu, Switch, Tabs, FullscreenExit } from '../../src/ui'
 
 interface RectSpec {
   x: number
@@ -591,6 +591,7 @@ function SiteNav({ gridVisible, onToggleGrid }: { gridVisible: boolean; onToggle
               </a>
             ))}
           </Menu>
+          <FullscreenExit />
         </div>
       </nav>
     </header>

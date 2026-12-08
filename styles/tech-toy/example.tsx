@@ -1,650 +1,491 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import './example.css'
 import {
   Alert,
   Button,
   Card,
+  Check,
   Chip,
+  Field,
+  FullscreenExit,
   Menu,
   Progress,
   Switch,
   Table,
-  Tabs,
+  Toast,
 } from '../../src/ui'
 
-type EngineId = 'sub' | 'fm' | 'noise'
-
-interface EngineConfig {
-  id: EngineId
-  label: string
+interface ColorwaySpec {
+  id: 'signal' | 'stealth' | 'volt'
+  name: string
   code: string
-  param: string
-  freq: number
-  wave: 'sine' | 'square' | 'sawtooth'
+  finish: string
+  stockLeft: number
+  totalStock: number
+  fabricSpec: string
+  hardwareSpec: string
 }
 
-const ENGINES: EngineConfig[] = [
-  { id: 'sub', label: 'SUB-BASS', code: 'ENG-01', param: 'LPF 420Hz', freq: 92, wave: 'sine' },
-  { id: 'fm', label: 'FM-BELL', code: 'ENG-02', param: 'IDX 3.40', freq: 330, wave: 'square' },
-  { id: 'noise', label: 'TAPE-NOISE', code: 'ENG-03', param: 'SAT -6dB', freq: 185, wave: 'sawtooth' },
+const COLORWAYS: ColorwaySpec[] = [
+  {
+    id: 'signal',
+    name: '信号绿 // SIGNAL',
+    code: 'KL-09-SIG',
+    finish: 'Cordura 500D 抗撕裂尼龙 + 阳极绿铝扣',
+    stockLeft: 38,
+    totalStock: 120,
+    fabricSpec: '28,000 mm 防水压',
+    hardwareSpec: 'Fidlock V-Buckle 磁吸快拆',
+  },
+  {
+    id: 'stealth',
+    name: '隐匿碳黑 // STEALTH',
+    code: 'KL-09-BLK',
+    finish: 'Dyneema 复合压胶层 + 哑光碳纤维壳',
+    stockLeft: 14,
+    totalStock: 80,
+    fabricSpec: '32,000 mm 全压胶密封',
+    hardwareSpec: 'CNC 7075 钛黑插扣',
+  },
+  {
+    id: 'volt',
+    name: '伏特黄绿 // VOLT',
+    code: 'KL-09-VLT',
+    finish: 'X-Pac VX21 菱形格层压布 + 高反光织带',
+    stockLeft: 64,
+    totalStock: 150,
+    fabricSpec: '22,000 mm 轻量防泼水',
+    hardwareSpec: '高可视夜光丝印编织带',
+  },
 ]
 
-const LINKS = [
-  { href: '#hardware', label: '硬件机身' },
-  { href: '#specs', label: '工程规格' },
-  { href: '#editions', label: '版本矩阵' },
-]
-
-const INITIAL_STEPS = [true, false, true, false, true, true, false, true]
-
-const BARS: [number, number][] = [
-  [0, 3], [5, 1], [8, 2], [12, 1], [15, 3], [20, 1], [23, 2], [27, 1],
-  [30, 1], [33, 3], [38, 1], [41, 2], [45, 1], [48, 1], [51, 3], [56, 1],
-  [59, 2], [63, 1], [66, 3], [71, 1], [74, 1], [77, 2], [81, 1], [84, 3],
-  [89, 1], [92, 2], [96, 1], [99, 1], [102, 3], [107, 1], [110, 2], [114, 1],
-  [117, 3], [122, 1], [125, 2], [129, 3],
-]
-
-/** 轻量 Web Audio 触发器，仅在用户操作时发声 */
-function triggerSynthTick(
-  ctxRef: React.MutableRefObject<AudioContext | null>,
-  engine: EngineConfig,
-  stepIndex: number,
-) {
-  try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-    if (!AudioCtx) return
-    if (!ctxRef.current) ctxRef.current = new AudioCtx()
-    const ctx = ctxRef.current
-    if (ctx.state === 'suspended') void ctx.resume()
-
-    const now = ctx.currentTime
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    const ratio = [1, 1.125, 1.25, 1, 1.5, 1.25, 1.33, 1.125][stepIndex] ?? 1
-    osc.type = engine.wave
-    osc.frequency.setValueAtTime(engine.freq * ratio, now)
-    if (engine.id === 'sub') {
-      osc.frequency.exponentialRampToValueAtTime(52, now + 0.14)
-    }
-
-    gain.gain.setValueAtTime(0.08, now)
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16)
-
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.start(now)
-    osc.stop(now + 0.17)
-  } catch {
-    // 静默回退，无音频上下文时不阻断交互
-  }
+interface GearDrop {
+  sku: string
+  title: string
+  category: string
+  price: string
+  spec: string
+  sizes: string[]
+  featured?: boolean
 }
+
+const DROPS: GearDrop[] = [
+  {
+    sku: 'DROP-09 // 01',
+    title: 'M-01 机能胸挂便携合成器包',
+    category: 'CARRY SYSTEM',
+    price: '¥1,480',
+    spec: '三点式快拆织带 · 内置 EVA 抗震仪舱 · YKK AquaGuard 拉链',
+    sizes: ['OS', 'PRO-XL'],
+    featured: true,
+  },
+  {
+    sku: 'DROP-09 // 02',
+    title: 'SHELL-04 三层压胶城市突击冲锋壳',
+    category: 'OUTERWEAR',
+    price: '¥2,890',
+    spec: '腋下双开散热拉链 · 内置背负肩带 · 全接缝压胶封条',
+    sizes: ['M', 'L', 'XL'],
+  },
+  {
+    sku: 'DROP-09 // 03',
+    title: 'UNIT-07 铝壳口袋音频采样器',
+    category: 'HARDWARE',
+    price: '¥2,150',
+    spec: '6061 阳极黑铝外壳 · 16 阶机械微动按键 · 18h 续航',
+    sizes: ['64GB', '128GB'],
+  },
+  {
+    sku: 'DROP-09 // 04',
+    title: 'STRAP-02 磁吸快拆织带机能腰带',
+    category: 'ACCESSORY',
+    price: '¥560',
+    spec: '38mm 高密度尼龙织带 · 单手盲操磁吸锁扣',
+    sizes: ['S/M', 'L/XL'],
+  },
+]
+
+const LAB_METRICS_NORMAL = [
+  ['X-Pac VX21 层压层', '210D 防撕裂尼龙', '22,000 mm', '通过 40,000 次', 'IN-STOCK'],
+  ['Cordura 500D 军规底布', '高韧聚酰胺纤维', '28,000 mm', '通过 85,000 次', 'IN-STOCK'],
+  ['Dyneema 复合装甲层', 'UHMWPE 聚乙烯膜', '32,000 mm', '通过 120,000 次', 'LIMITED'],
+  ['Fidlock V-Buckle 锁扣', '玻璃纤维增强 PA66', '抗拉 95 kg', '盐雾 500h 无锈', 'VERIFIED'],
+]
+
+const LAB_METRICS_EXTREME = [
+  ['X-Pac VX21 (-20°C 冷折)', '零下弯折 10,000 次', '无脱层裂纹', '保留率 96%', 'PASS'],
+  ['Cordura 500D (强磨损)', '粗砾岩石摩擦测试', '抗撕裂 180 N', '保留率 99%', 'PASS'],
+  ['Dyneema (暴雨浸水)', '100 mm/h 连续淋雨 6h', '零渗水压痕', '干重增重 <1%', 'PASS'],
+  ['Fidlock (泥沙负载)', '细沙浸润后盲操扣合', '锁止力 88 kg', '自清沙槽正常', 'PASS'],
+]
+
+const NAV_LINKS = [
+  { href: '#rig', label: '涂装检视' },
+  { href: '#drops', label: '限量发售' },
+  { href: '#lab', label: '面料矩阵' },
+  { href: '#raffle', label: '抽签登记' },
+]
 
 export default function Example() {
+  const [colorwayIndex, setColorwayIndex] = useState(0)
+  const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({
+    'DROP-09 // 01': 'OS',
+    'DROP-09 // 02': 'L',
+    'DROP-09 // 03': '128GB',
+    'DROP-09 // 04': 'L/XL',
+  })
+  const [bag, setBag] = useState<string[]>(['DROP-09 // 01'])
+  const [extremeLab, setExtremeLab] = useState(false)
+  const [codename, setCodename] = useState('')
+  const [channel, setChannel] = useState<'app' | 'pickup'>('app')
+  const [agreeTerms, setAgreeTerms] = useState(true)
+  const [error, setError] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  const activeColor = COLORWAYS[colorwayIndex]
+  const stockRatio = Math.round((activeColor.stockLeft / activeColor.totalStock) * 100)
+
+  const toggleBag = (sku: string) => {
+    setBag((prev) => (prev.includes(sku) ? prev.filter((item) => item !== sku) : [...prev, sku]))
+  }
+
+  const handleRaffleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    if (!codename.trim()) {
+      setError('请输入你的通行代号或会员 ID（例如 KL-8842）')
+      setSubmitted(false)
+      return
+    }
+    if (!agreeTerms) {
+      setError('需勾选确认每人每批号限购一件规则')
+      setSubmitted(false)
+      return
+    }
+    setError('')
+    setSubmitted(true)
+  }
+
   return (
     <article data-surface data-style="tech-toy">
-      <SiteNav />
+      <div className="spec-tape" aria-hidden="true">
+        <div className="wrap spec-tape-inner">
+          <span>KINETIC LAB // DIVISION 09</span>
+          <span>RIPSTOP ARCHIVE · BATCH 2026-W49</span>
+          <span>SIGNAL GREEN EDITION</span>
+        </div>
+      </div>
+
+      <header className="nav-wrap">
+        <nav className="nav wrap" aria-label="主导航">
+          <a className="brand" href="#rig">
+            <span className="brand-dot" aria-hidden="true" />
+            <span className="brand-title">黑匣机能局</span>
+            <span className="brand-code">KL-09</span>
+          </a>
+
+          <ul className="nav-links">
+            {NAV_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="nav-right">
+            <Button href="#raffle" small className="nav-cta">
+              清单 ({bag.length})
+            </Button>
+            <Menu className="menu" label="菜单" icon={<ChevronIcon />}>
+              {NAV_LINKS.map(({ href, label }) => (
+                <a key={href} className="menu-link" href={href}>
+                  {label}
+                </a>
+              ))}
+              <Button href="#raffle" small className="menu-cta">
+                清单 ({bag.length})
+              </Button>
+            </Menu>
+            <FullscreenExit />
+          </div>
+        </nav>
+      </header>
+
       <main>
-        <Hero />
-        <SpecsBento />
-        <Editions />
+        <section className="hero wrap" id="rig">
+          <div className="hero-copy">
+            <div className="hero-tags">
+              <Chip variant="selected">DROP 09 · NIGHT OPS</Chip>
+              <Chip variant="highlight">水压 28,000 MM</Chip>
+            </div>
+            <h1>
+              黑夜机能
+              <br />
+              硬体武装
+            </h1>
+            <p className="t-lede hero-lede">
+              把防撕裂军规面料、磁吸快拆织带与便携音频硬体装进同一套暗黑系统。没有多余花哨装饰，只有经得起街头与山野撕扯的实体参数。
+            </p>
+            <div className="hero-actions">
+              <Button href="#drops">检视本季单品</Button>
+              <Button variant="secondary" href="#raffle">
+                提交限量抽签
+              </Button>
+            </div>
+            <dl className="hero-kpis">
+              <div>
+                <dt>批号编码</dt>
+                <dd>{activeColor.code}</dd>
+              </div>
+              <div>
+                <dt>锁扣规格</dt>
+                <dd>{activeColor.hardwareSpec}</dd>
+              </div>
+              <div>
+                <dt>余量状态</dt>
+                <dd>
+                  {activeColor.stockLeft} / {activeColor.totalStock} PCS
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="rig-stage" data-finish={activeColor.id}>
+            <div className="rig-head">
+              <span className="t-label">HARDWARE RIG // 交互式涂装检视</span>
+              <span className="rig-live">
+                <i aria-hidden="true" />
+                LIVE SPEC
+              </span>
+            </div>
+
+            <div className="rig-body">
+              <div className="rig-straps" aria-hidden="true">
+                <span className="strap-buckle">FIDLOCK // 95KG</span>
+              </div>
+              <div className="rig-chassis">
+                <div className="chassis-top">
+                  <span className="chassis-serial">{activeColor.code}</span>
+                  <span className="chassis-leds" aria-hidden="true">
+                    <i className="is-on" />
+                    <i className="is-on" />
+                    <i />
+                  </span>
+                </div>
+                <div className="chassis-screen">
+                  <div className="waveform" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div className="screen-readout">
+                    <span>{activeColor.fabricSpec}</span>
+                    <span>BATCH 09</span>
+                  </div>
+                </div>
+                <div className="chassis-pad">
+                  <span>SYNC</span>
+                  <span>ARM</span>
+                  <span>MOD-A</span>
+                  <span>MOD-B</span>
+                </div>
+              </div>
+              <div className="wash-label">
+                <div className="barcode" aria-hidden="true" />
+                <span>{activeColor.finish}</span>
+              </div>
+            </div>
+
+            <div className="rig-controls">
+              <div className="finish-tabs" role="group" aria-label="切换机能涂装">
+                {COLORWAYS.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={idx === colorwayIndex ? 'finish-btn is-active' : 'finish-btn'}
+                    onClick={() => setColorwayIndex(idx)}
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+              <div className="rig-stock">
+                <div className="rig-stock-head">
+                  <span className="t-caption">当前配额余量</span>
+                  <span className="t-label">{stockRatio}%</span>
+                </div>
+                <Progress value={stockRatio} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section wrap" id="drops">
+          <header className="sec-head">
+            <div>
+              <p className="eyebrow">CATALOG // DROP 09</p>
+              <h2>本季机能单品矩阵</h2>
+            </div>
+            <p className="t-caption sec-desc">选择规格尺码并锁入你的抽签清单，每个批号均附带独立镭射洗水标。</p>
+          </header>
+
+          <div className="bento-grid">
+            {DROPS.map((drop) => {
+              const inBag = bag.includes(drop.sku)
+              const activeSize = selectedSizes[drop.sku]
+              return (
+                <Card key={drop.sku} className={drop.featured ? 'drop-card is-featured' : 'drop-card'}>
+                  <div className="drop-meta">
+                    <span className="t-label">{drop.sku}</span>
+                    <Chip variant={inBag ? 'selected' : 'default'}>{drop.category}</Chip>
+                  </div>
+                  <div className="drop-title-row">
+                    <h3>{drop.title}</h3>
+                    <span className="drop-price">{drop.price}</span>
+                  </div>
+                  <p className="t-caption drop-spec">{drop.spec}</p>
+                  <div className="drop-footer">
+                    <div className="size-row" role="group" aria-label={`${drop.title} 规格`}>
+                      {drop.sizes.map((size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          className={activeSize === size ? 'size-btn is-active' : 'size-btn'}
+                          onClick={() => setSelectedSizes((prev) => ({ ...prev, [drop.sku]: size }))}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                    <Button small variant={inBag ? 'tonal' : 'primary'} onClick={() => toggleBag(drop.sku)}>
+                      {inBag ? '已锁入清单' : '加入清单'}
+                    </Button>
+                  </div>
+                </Card>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="section wrap" id="lab">
+          <header className="sec-head">
+            <div>
+              <p className="eyebrow">MATERIAL LAB // TELEMETRY</p>
+              <h2>面料与五金实验室参数</h2>
+            </div>
+            <label className="lab-toggle">
+              <Switch checked={extremeLab} onChange={(e) => setExtremeLab(e.target.checked)} aria-label="切换极端工况数据" />
+              <span className="t-label">{extremeLab ? '极端恶劣工况测试中' : '标准出厂耐候指标'}</span>
+            </label>
+          </header>
+
+          <Card className="lab-card">
+            <div className="table-scroll">
+              <Table
+                head={
+                  extremeLab
+                    ? ['测试样本', '模拟极限环境', '破坏阈值', '性能留存', '评级']
+                    : ['材质名称', '纤维结构', '静水压 / 承重', '耐磨循环', '状态']
+                }
+                body={extremeLab ? LAB_METRICS_EXTREME : LAB_METRICS_NORMAL}
+              />
+            </div>
+          </Card>
+        </section>
+
+        <section className="section wrap" id="raffle">
+          <div className="raffle-grid">
+            <div className="raffle-info">
+              <p className="eyebrow">REGISTRATION // ACCESS</p>
+              <h2>锁定 DROP 09 抽签席位</h2>
+              <p className="t-lede raffle-lede">
+                已选择 {bag.length} 件单品进入待抽签队列。系统将在 12 月 14 日 20:00 同步发放中签序列码。
+              </p>
+              <div className="bag-pills">
+                {bag.length === 0 ? (
+                  <Chip>清单暂空 · 请先从上方单品加入</Chip>
+                ) : (
+                  bag.map((sku) => (
+                    <Chip key={sku} variant="highlight">
+                      {sku} · {selectedSizes[sku]}
+                    </Chip>
+                  ))
+                )}
+              </div>
+              <Alert tone="info">所有单品均带独立序列铜牌，中签后 24 小时内未核销将顺延至候补队列。</Alert>
+            </div>
+
+            <Card className="raffle-card">
+              <form className="raffle-form" onSubmit={handleRaffleSubmit} noValidate>
+                <Field
+                  label="通行代号 / 会员 ID"
+                  placeholder="例如：KL-8842 或个人代号"
+                  value={codename}
+                  onChange={(e) => setCodename(e.target.value)}
+                  error={error && !codename.trim() ? error : undefined}
+                  helper="仅用于生成防重复抽签凭证"
+                />
+
+                <div className="channel-row">
+                  <Check
+                    type="radio"
+                    name="channel"
+                    checked={channel === 'app'}
+                    onChange={() => setChannel('app')}
+                  >
+                    线上密匙核销直邮
+                  </Check>
+                  <Check
+                    type="radio"
+                    name="channel"
+                    checked={channel === 'pickup'}
+                    onChange={() => setChannel('pickup')}
+                  >
+                    上海巨鹿路黑匣自提
+                  </Check>
+                </div>
+
+                <Check type="checkbox" checked={agreeTerms} onChange={(e) => setAgreeTerms(e.target.checked)}>
+                  确认每人每批号限申购一件，禁止脚本批量刷单
+                </Check>
+
+                {error && codename.trim() && <Alert tone="danger">{error}</Alert>}
+
+                <Button type="submit">生成抽签凭证 ({bag.length})</Button>
+
+                {submitted && (
+                  <Toast className="raffle-toast">
+                    凭证已签发：{codename.toUpperCase()} · 通道 {channel === 'app' ? '线上核销' : '线下自提'} · 已锁定 {bag.length} 件装备
+                  </Toast>
+                )}
+              </form>
+            </Card>
+          </div>
+        </section>
       </main>
-      <Footer />
+
+      <footer className="footer wrap">
+        <div className="footer-left">
+          <span className="t-label">KINETIC LAB // DIVISION 09</span>
+          <span className="t-caption">暗夜防撕裂机能装备与便携硬体实验所 · 2026</span>
+        </div>
+        <div className="footer-tags">
+          <Chip>CORDURA 500D</Chip>
+          <Chip variant="selected">SIGNAL GREEN</Chip>
+        </div>
+      </footer>
     </article>
   )
 }
 
-/* 精密几何矢量：极简 UI 图标、OLED 数学波形与条形码 */
-
-function Chevron() {
+function ChevronIcon() {
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M4 6l4 4 4-4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
     </svg>
-  )
-}
-
-function Barcode() {
-  return (
-    <svg className="barcode" viewBox="0 0 132 36" aria-hidden="true">
-      <g fill="currentColor">
-        {BARS.map(([x, w]) => (
-          <rect key={x} x={x} y={0} width={w} height={36} />
-        ))}
-      </g>
-    </svg>
-  )
-}
-
-function OledWaveform({
-  engine,
-  playing,
-  playhead,
-}: {
-  engine: EngineId
-  playing: boolean
-  playhead: number
-}) {
-  const phase = playing ? (playhead % 4) * 14 : 0
-  let path = ''
-
-  if (engine === 'sub') {
-    const pts: string[] = []
-    for (let x = 0; x <= 280; x += 7) {
-      const y = 34 + Math.sin(((x + phase * 3) / 280) * Math.PI * 4) * 20
-      pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`)
-    }
-    path = pts.join(' ')
-  } else if (engine === 'fm') {
-    const pts: string[] = []
-    for (let x = 0; x <= 280; x += 20) {
-      const high = ((x / 20 + Math.floor(phase / 14)) % 2 === 0) ? 14 : 54
-      const prev = ((x / 20 + Math.floor(phase / 14)) % 2 === 0) ? 54 : 14
-      if (x === 0) pts.push(`M0 ${high}`)
-      else pts.push(`L${x} ${prev} L${x} ${high}`)
-    }
-    pts.push('L280 34')
-    path = pts.join(' ')
-  } else {
-    const pts: string[] = []
-    for (let x = 0; x <= 280; x += 14) {
-      const mod = ((x / 14 + playhead) % 5)
-      const amp = mod === 0 ? 22 : mod === 2 ? 16 : 9
-      const dir = (x / 14) % 2 === 0 ? -1 : 1
-      const y = 34 + dir * amp
-      pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y}`)
-    }
-    path = pts.join(' ')
-  }
-
-  return (
-    <svg className="oled-scope" viewBox="0 0 280 68" aria-hidden="true">
-      <line x1="0" y1="34" x2="280" y2="34" className="oled-axis" />
-      <line x1="70" y1="0" x2="70" y2="68" className="oled-grid" />
-      <line x1="140" y1="0" x2="140" y2="68" className="oled-grid" />
-      <line x1="210" y1="0" x2="210" y2="68" className="oled-grid" />
-      <path d={path} className="oled-wave" />
-    </svg>
-  )
-}
-
-/* 顶栏 */
-
-function SiteNav() {
-  return (
-    <header className="nav-wrap">
-      <nav className="nav wrap" aria-label="主导航">
-        <a className="brand" href="#hardware">
-          <span className="brand-plate">
-            <span className="brand-dot" aria-hidden="true" />
-            MOD-07
-          </span>
-          <span className="brand-sub">FIELD SYNTH</span>
-        </a>
-        <ul className="nav-links">
-          {LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
-        <Button href="#editions" small className="nav-cta">
-          选购机体
-        </Button>
-        <Menu className="menu" label="菜单" icon={<Chevron />}>
-          {LINKS.map(({ href, label }) => (
-            <a key={href} className="menu-link" href={href}>
-              {label}
-            </a>
-          ))}
-          <Button href="#editions" small className="menu-cta">
-            选购机体
-          </Button>
-        </Menu>
-      </nav>
-    </header>
-  )
-}
-
-/* Hero：左侧硬核工业排版 + 右侧真实可交互 MOD-07 合成器机身 */
-
-function Hero() {
-  const [engineId, setEngineId] = useState<EngineId>('sub')
-  const [steps, setSteps] = useState<boolean[]>(INITIAL_STEPS)
-  const [playing, setPlaying] = useState(false)
-  const [playhead, setPlayhead] = useState(0)
-  const [bpm, setBpm] = useState(124)
-
-  const audioCtxRef = useRef<AudioContext | null>(null)
-  const engine = ENGINES.find((e) => e.id === engineId) ?? ENGINES[0]
-  const activeCount = steps.filter(Boolean).length
-
-  useEffect(() => {
-    if (!playing) return
-    const intervalMs = Math.round(60000 / bpm / 2)
-    const timer = setInterval(() => {
-      setPlayhead((prev) => {
-        const next = (prev + 1) % 8
-        if (steps[next]) {
-          triggerSynthTick(audioCtxRef, engine, next)
-        }
-        return next
-      })
-    }, intervalMs)
-    return () => clearInterval(timer)
-  }, [playing, bpm, steps, engine])
-
-  const handleToggleStep = (idx: number) => {
-    setSteps((prev) => {
-      const next = prev.map((on, i) => (i === idx ? !on : on))
-      if (next[idx]) triggerSynthTick(audioCtxRef, engine, idx)
-      return next
-    })
-  }
-
-  const handleTogglePlay = () => {
-    setPlaying((prev) => {
-      const next = !prev
-      if (next && steps[playhead]) {
-        triggerSynthTick(audioCtxRef, engine, playhead)
-      }
-      return next
-    })
-  }
-
-  return (
-    <section className="hero wrap" id="hardware">
-      <div className="hero-copy">
-        <p className="eyebrow">CNC ANODIZED CHASSIS · 6061-T6 航空铝</p>
-        <h1>
-          MOD-07
-          <span className="hero-subhead">掌上模块化声音仪器。</span>
-        </h1>
-        <p className="lede">
-          整块阳极氧化铝 CNC 铣削成形，整机仅重 340 克。双引擎合成器、8 步进实时音序与 24-bit 音频链路，全部收进随身尺寸。
-        </p>
-        <div className="hero-specs">
-          <Chip variant="highlight">340G 整机重</Chip>
-          <Chip>48KHZ / 24-BIT</Chip>
-          <Chip>18H 续航</Chip>
-          <Chip>USB-C AUDIO</Chip>
-        </div>
-        <div className="hero-actions">
-          <Button onClick={handleTogglePlay}>
-            {playing ? '停止试听序列' : '启动机身试听'}
-          </Button>
-          <Button variant="secondary" href="#editions">
-            版本与接口矩阵
-          </Button>
-        </div>
-      </div>
-
-      {/* 右侧：纯 CSS + 精密几何构建的 MOD-07 合成器机身 */}
-      <div className="synth-chassis" role="region" aria-label="MOD-07 掌上合成器交互面板">
-        <span className="screw screw-tl" aria-hidden="true" />
-        <span className="screw screw-tr" aria-hidden="true" />
-        <span className="screw screw-bl" aria-hidden="true" />
-        <span className="screw screw-br" aria-hidden="true" />
-
-        {/* 丝印刻度标尺头 */}
-        <div className="chassis-ruler">
-          <span className="mono">MOD-07 // REV.B</span>
-          <div className="ruler-ticks" aria-hidden="true">
-            <span>00</span>
-            <span>10</span>
-            <span>20</span>
-            <span>30</span>
-            <span>40</span>
-          </div>
-        </div>
-
-        {/* 嵌入式深黑 OLED 显示屏 */}
-        <div className="oled-bezel">
-          <div className="oled-screen">
-            <div className="oled-top">
-              <span className="oled-tag">{engine.code} · {engine.label}</span>
-              <span className={`oled-state ${playing ? 'is-running' : ''}`}>
-                <i className="oled-dot" aria-hidden="true" />
-                {playing ? 'RUN' : 'HOLD'}
-              </span>
-            </div>
-
-            <OledWaveform engine={engineId} playing={playing} playhead={playhead} />
-
-            <div className="oled-bottom">
-              <span className="oled-param">{engine.param}</span>
-              <div className="oled-mini-seq" aria-hidden="true">
-                {steps.map((on, i) => (
-                  <span
-                    key={i}
-                    className={`mini-bar ${on ? 'is-on' : ''} ${playing && playhead === i ? 'is-head' : ''}`}
-                  />
-                ))}
-              </div>
-              <span className="oled-readout">
-                ACT {activeCount}/8 · {bpm} BPM
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* 中部控制排：3 枚音色模式机械键 + PLAY/STOP + BPM 步进 */}
-        <div className="synth-controls">
-          <div className="mode-bank" role="group" aria-label="音色引擎切换">
-            {ENGINES.map((item) => {
-              const selected = item.id === engineId
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`hw-key ${selected ? 'is-selected' : ''}`}
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setEngineId(item.id)
-                    triggerSynthTick(audioCtxRef, item, playhead)
-                  }}
-                >
-                  <span className="hw-led" aria-hidden="true" />
-                  <span className="hw-key-label">{item.label}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          <div className="transport-bank">
-            <button
-              type="button"
-              className={`hw-play ${playing ? 'is-playing' : ''}`}
-              aria-pressed={playing}
-              onClick={handleTogglePlay}
-            >
-              <span className="hw-play-dot" aria-hidden="true" />
-              <span>{playing ? 'STOP' : 'PLAY'}</span>
-            </button>
-
-            <div className="bpm-stepper" role="group" aria-label="BPM 速度调节">
-              <button
-                type="button"
-                className="bpm-btn"
-                aria-label="降低 BPM"
-                onClick={() => setBpm((v) => Math.max(70, v - 4))}
-              >
-                -
-              </button>
-              <span className="bpm-val">{bpm}</span>
-              <button
-                type="button"
-                className="bpm-btn"
-                aria-label="提高 BPM"
-                onClick={() => setBpm((v) => Math.min(160, v + 4))}
-              >
-                +
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* 下部：左下角点阵扬声器孔阵 + 8 步进音序器鼓垫矩阵 */}
-        <div className="synth-deck">
-          <div className="speaker-bay" aria-hidden="true">
-            <div className="speaker-grille" />
-            <div className="speaker-meta">
-              <span className="mono">SPK 1.5W</span>
-              <span className="mono">8Ω MONO</span>
-            </div>
-          </div>
-
-          <div className="step-matrix" role="group" aria-label="8 步进音序器鼓垫">
-            {steps.map((on, i) => {
-              const isHead = playing && playhead === i
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  className={`step-pad ${on ? 'is-active' : ''} ${isHead ? 'is-head' : ''}`}
-                  aria-pressed={on}
-                  aria-label={`步进 0${i + 1} ${on ? '已开启' : '已关闭'}`}
-                  onClick={() => handleToggleStep(i)}
-                >
-                  <span className="step-led" aria-hidden="true" />
-                  <span className="step-num">0{i + 1}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* 第二部分：工程规格非对称 Bento 矩阵 */
-
-function SpecsBento() {
-  const [quantize, setQuantize] = useState(true)
-  const [clockOut, setClockOut] = useState(false)
-
-  return (
-    <section className="sec wrap" id="specs">
-      <div className="sec-head">
-        <p className="eyebrow">ARCHITECTURE · 硬件架构</p>
-        <h2>为随身编曲校准每一克重量。</h2>
-        <p className="lede">
-          取消易损旋钮与外露排线，全部操作集中在低行程机械微动与抗刮 OLED 玻璃盖板内。
-        </p>
-      </div>
-
-      <div className="bento-grid">
-        {/* 7 栏：壳体与按键工程 */}
-        <Card hover className="bento-card bento-chassis">
-          <div className="bento-head">
-            <span className="mono">01 / CHASSIS &amp; KEYBED</span>
-            <Chip>±0.05MM CNC</Chip>
-          </div>
-          <h3>6061-T6 航空铝一体铣削壳体</h3>
-          <p className="bento-desc">
-            整块铝锭经五轴 CNC 掏空后做微珠喷砂阳极氧化，键床采用低行程 POM 轴心微动，提供干脆明确的段落回弹，避免口袋误触。
-          </p>
-          <div className="bento-metrics">
-            <div className="metric-row">
-              <div className="metric-label mono">
-                <span>铝合金结构件质量配比</span>
-                <span>64%</span>
-              </div>
-              <Progress value={64} tone="primary" />
-            </div>
-            <div className="metric-row">
-              <div className="metric-label mono">
-                <span>高密度电芯与声学腔占比</span>
-                <span>36%</span>
-              </div>
-              <Progress value={36} tone="neutral" />
-            </div>
-          </div>
-        </Card>
-
-        {/* 5 栏：反色深舱信号链路 */}
-        <Card className="bento-card bento-signal">
-          <div className="bento-head">
-            <span className="mono signal-code">02 / SIGNAL PATH</span>
-            <span className="signal-badge mono">24-BIT</span>
-          </div>
-          <h3>无损数字音频链路</h3>
-          <dl className="spec-list">
-            <div>
-              <dt>采样规格</dt>
-              <dd>48 kHz / 24-bit</dd>
-            </div>
-            <div>
-              <dt>动态范围</dt>
-              <dd>112 dB (A-Weighted)</dd>
-            </div>
-            <div>
-              <dt>耳机推力</dt>
-              <dd>32 Ω / 85 mW</dd>
-            </div>
-            <div>
-              <dt>内置存储</dt>
-              <dd>128 MB 闪存采样库</dd>
-            </div>
-          </dl>
-        </Card>
-
-        {/* 5 栏：实时步进与同步开关 */}
-        <Card hover className="bento-card bento-sync">
-          <div className="bento-head">
-            <span className="mono">03 / CLOCK &amp; SYNC</span>
-          </div>
-          <h3>步进量化与硬件时钟</h3>
-          <div className="switch-stack">
-            <div className="switch-item">
-              <div>
-                <span className="switch-title">1/16 实时步进量化</span>
-                <span className="switch-sub mono">QUANTIZE GRID LOCK</span>
-              </div>
-              <Switch
-                checked={quantize}
-                onChange={(e) => setQuantize(e.target.checked)}
-                aria-label="1/16 实时步进量化"
-              />
-            </div>
-            <div className="switch-item">
-              <div>
-                <span className="switch-title">TRS 脉冲时钟输出</span>
-                <span className="switch-sub mono">2 PPQN SYNC OUT</span>
-              </div>
-              <Switch
-                checked={clockOut}
-                onChange={(e) => setClockOut(e.target.checked)}
-                aria-label="TRS 脉冲时钟输出"
-              />
-            </div>
-          </div>
-          <Alert tone={clockOut ? 'success' : 'info'}>
-            {quantize ? '步进吸附已开启，' : '自由录制模式（未量化），'}
-            {clockOut ? 'TRS 同步端口正在输出主时钟脉冲。' : '同步端口处于高阻监听待命。'}
-          </Alert>
-        </Card>
-
-        {/* 7 栏：示警黄工程铭牌卡 */}
-        <Card className="bento-card bento-power">
-          <div className="bento-head">
-            <span className="mono">04 / FIELD POWER &amp; I/O</span>
-            <span className="power-tag mono">18H BATTERY</span>
-          </div>
-          <h3>全天候离线续航与物理接口</h3>
-          <p className="bento-desc">
-            内置 2100mAh 锂聚合物电芯，支持 USB-C 一线直连供电、固件刷写与双向数字音频传输，摆脱外置声卡束缚。
-          </p>
-          <div className="power-bars">
-            <div className="metric-row">
-              <div className="metric-label mono">
-                <span>连续离电演奏续航</span>
-                <span>18 HRS</span>
-              </div>
-              <Progress value={88} tone="accent" />
-            </div>
-            <div className="metric-row">
-              <div className="metric-label mono">
-                <span>USB-C PD 30 分钟快充</span>
-                <span>75%</span>
-              </div>
-              <Progress value={75} tone="primary" />
-            </div>
-          </div>
-          <div className="io-chips">
-            <Chip>3.5MM LINE OUT</Chip>
-            <Chip>SYNC IN / OUT</Chip>
-            <Chip>MIDI TRS-A</Chip>
-            <Chip>USB-C AUDIO</Chip>
-          </div>
-        </Card>
-      </div>
-    </section>
-  )
-}
-
-/* 第三部分：Tabs 联动版本与附件对比表 */
-
-const VERSION_HEAD = ['工程指标', 'MOD-07 CORE', 'MOD-07 FIELD', 'MOD-07 STUDIO']
-const VERSION_BODY = [
-  ['壳体工艺', '微珠阳极铝灰', '原色拉丝航空铝', '阳极铝灰 + 碳黑双机'],
-  ['合成引擎', '双引擎 + 8 步进', '双引擎 + 16 步进', '双机同步 32 步进'],
-  ['内置采样容量', '64 MB', '128 MB', '128 MB × 2'],
-  ['出厂预置库', '4 组原厂音色包', '8 组定制工业采样', '12 组全套母带音色'],
-  ['机身尺寸 / 重量', '142 × 98 × 14 mm / 340 g', '142 × 98 × 14 mm / 340 g', '双机联控含硬壳收纳'],
-  ['建议零售价', '¥1,499', '¥1,899', '¥3,299'],
-]
-
-const ACCESSORY_HEAD = ['接口 / 附件', '规格定义', 'CORE 标配', 'FIELD / STUDIO']
-const ACCESSORY_BODY = [
-  ['USB-C 编织线', '480Mbps 音频直传 / PD 供电', '标配 ×1', '标配 ×2（含弯头）'],
-  ['TRS 3.5mm 音频线', '镀金三段式立体声屏蔽线', '选配', '标配 ×1'],
-  ['SYNC 同步分线器', '1 分 2 脉冲时钟分配线', '选配', 'STUDIO 标配'],
-  ['EVA 压模保护壳', '防震防水拉链便携箱', '选配', 'FIELD / STUDIO 标配'],
-  ['出厂校准卡', '序列号独立声学频响实测单', '标配 ×1', '标配 ×1'],
-]
-
-function Editions() {
-  const [tab, setTab] = useState(0)
-
-  return (
-    <section className="sec wrap" id="editions">
-      <div className="editions-header">
-        <div className="sec-head">
-          <p className="eyebrow">SPECIFICATIONS · 版本矩阵</p>
-          <h2>按编制选择你的桌面或随身单元。</h2>
-        </div>
-        <Tabs items={['机型版本对比', '物理接口与附件清单']} value={tab} onChange={setTab} />
-      </div>
-
-      <div className="table-scroll">
-        {tab === 0 ? (
-          <Table head={VERSION_HEAD} body={VERSION_BODY} />
-        ) : (
-          <Table head={ACCESSORY_HEAD} body={ACCESSORY_BODY} />
-        )}
-      </div>
-    </section>
-  )
-}
-
-/* 页脚：精密条形码与出厂批号 */
-
-function Footer() {
-  return (
-    <footer className="footer wrap">
-      <div className="foot-brand">
-        <div className="foot-mark-row">
-          <span className="brand-plate">
-            <span className="brand-dot" aria-hidden="true" />
-            MOD-07
-          </span>
-          <span className="mono foot-sn">SN: MOD07-2026-B04</span>
-        </div>
-        <Barcode />
-        <p className="mono foot-spec">
-          DESIGNED IN LAB-07 · 6061-T6 ALUMINUM · CE / FCC / ROHS COMPLIANT
-        </p>
-      </div>
-
-      <div className="foot-side">
-        <ul className="foot-links">
-          {LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
-        <p className="foot-copy">© 2026 LAB-07 音频仪器实验室 · 物理旋钮之外的另一种精度。</p>
-      </div>
-    </footer>
   )
 }

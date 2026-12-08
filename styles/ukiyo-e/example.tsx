@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast, FullscreenExit } from '../../src/ui'
 
 type EditionId = 'aizuri' | 'akazuri' | 'sumizuri'
 
@@ -319,6 +319,7 @@ function Masthead() {
             预约席次
           </Button>
         </Menu>
+        <FullscreenExit />
       </div>
     </header>
   )

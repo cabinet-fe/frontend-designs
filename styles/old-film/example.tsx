@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Table, Tabs, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Switch, Table, Tabs, Toast, FullscreenExit } from '../../src/ui'
 
 interface RestoredFilm {
   id: string
@@ -208,7 +208,8 @@ export default function Example() {
               领取票根
             </Button>
           </Menu>
-        </nav>
+        <FullscreenExit />
+      </nav>
       </header>
 
       <main>

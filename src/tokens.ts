@@ -9,10 +9,14 @@ export interface TypeToken {
   tracking?: number | string
 }
 
+export type ThemeMode = 'light' | 'dark'
+
 export interface DesignTokens {
   name: string
   en: string
   summary: string
+  /** 主题色系：深色系 / 浅色系 */
+  theme: ThemeMode
   /** 风格选择器里的展示顺序；不写则排在末尾 */
   order?: number
   /** 品味刻度，0–10 */
@@ -54,7 +58,7 @@ export type TokenGroup = keyof typeof REQUIRED
 const FRONT_MATTER = /^---\n([\s\S]*?)\n---(?:\n|$)/
 
 /** front matter 里描述风格本身的键，不参与拍平成 CSS 变量 */
-const META_KEYS = ['name', 'en', 'summary', 'order']
+const META_KEYS = ['name', 'en', 'summary', 'theme', 'order']
 
 /** 解析 DESIGN.md：front matter 是结构化 token */
 export function parseDesign(raw: string): DesignTokens {
@@ -106,15 +110,20 @@ function rgb(color: string): [number, number, number] | null {
   return channels.map((value) => Math.min(1, Math.max(0, value))) as [number, number, number]
 }
 
+/** 计算相对亮度（0–1）；无法解析时返回 null */
+export function relativeLuminance(color: string): number | null {
+  const channels = rgb(color)
+  if (!channels) return null
+  return channels
+    .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
+}
+
 /** WCAG 对比度；任一颜色无法解析时返回 null */
 export function contrast(foreground: string, background: string): number | null {
-  const front = rgb(foreground)
-  const back = rgb(background)
-  if (!front || !back) return null
-  const luminance = (channels: number[]) =>
-    channels
-      .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
-      .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
-  const [high, low] = [luminance(front), luminance(back)].sort((a, b) => b - a)
+  const lumFront = relativeLuminance(foreground)
+  const lumBack = relativeLuminance(background)
+  if (lumFront === null || lumBack === null) return null
+  const [high, low] = [lumFront, lumBack].sort((a, b) => b - a)
   return (high + 0.05) / (low + 0.05)
 }

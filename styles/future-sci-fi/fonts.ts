@@ -1,7 +1,8 @@
-// 未来科幻用到的字体包，自托管，不依赖字体 CDN
-// 标题与正文 Geist / Space Grotesk，标签与读数 Geist Mono / JetBrains Mono；中文落到思源黑体可变字重
-import '@fontsource-variable/geist'
-import '@fontsource-variable/space-grotesk'
-import '@fontsource-variable/geist-mono'
+// 未来科幻（全息投影 × 黑客终端 × 蓝绿光学）自托管字体包，不依赖字体 CDN
+import '@fontsource-variable/oxanium'
+import '@fontsource/chakra-petch/500.css'
+import '@fontsource/chakra-petch/600.css'
+import '@fontsource/chakra-petch/700.css'
 import '@fontsource-variable/jetbrains-mono'
+import '@fontsource/share-tech-mono/400.css'
 import '@fontsource-variable/noto-sans-sc'

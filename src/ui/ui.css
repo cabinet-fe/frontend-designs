@@ -94,6 +94,30 @@
   padding-inline: calc(var(--control-padding-x) * 0.8);
 }
 
+/* 融入各风格顶部导航的退出全屏按钮 */
+.ui-fullscreen-exit {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.ui-fullscreen-exit svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 639px) {
+  .ui-fullscreen-exit {
+    padding-inline: 10px;
+  }
+
+  .ui-fullscreen-exit-label {
+    display: none;
+  }
+}
+
 .ui-btn.is-primary {
   background: var(--color-primary);
   color: var(--color-on-primary);

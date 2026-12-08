@@ -1,6 +1,6 @@
 /**
  * 新建一套风格：生成一套能直接通过 bun run check 的骨架，之后只改内容。
- * 用法：bun run new <slug> [--name 中文名] [--en English Name] [--summary 一句话定位]
+ * 用法：bun run new <slug> [--name 中文名] [--en English Name] [--summary 一句话定位] [--theme light|dark]
  */
 import { readdirSync } from 'node:fs'
 import { parseDesign } from '../src/tokens'
@@ -8,7 +8,9 @@ import { parseDesign } from '../src/tokens'
 const args = process.argv.slice(2)
 const slug = args[0]
 if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
-  console.error('用法：bun run new <slug> [--name 中文名] [--en English Name] [--summary 一句话定位]\nslug 用小写字母、数字和连字符')
+  console.error(
+    '用法：bun run new <slug> [--name 中文名] [--en English Name] [--summary 一句话定位] [--theme light|dark]\nslug 用小写字母、数字和连字符',
+  )
   process.exit(1)
 }
 
@@ -20,6 +22,11 @@ const option = (name: string, fallback: string) => {
 const name = option('name', slug)
 const en = option('en', slug)
 const summary = option('summary', '一句话说清这套风格的气质。')
+const theme = option('theme', 'light')
+if (theme !== 'light' && theme !== 'dark') {
+  console.error('--theme 必须为 light 或 dark')
+  process.exit(1)
+}
 
 if (readdirSync('styles').includes(slug)) {
   console.error(`styles/${slug} 已存在`)
@@ -35,16 +42,30 @@ const orders = await Promise.all(
 )
 const order = Math.max(0, ...orders) + 1
 
-const design = `---
-name: ${name}
-en: ${en}
-summary: ${summary}
-order: ${order}
-dial:
-  density: 5
-  variance: 5
-  motion: 5
-color:
+const darkColors = `color:
+  bg: '#121316'
+  surface: '#1A1C21'
+  surface-muted: '#22252C'
+  surface-strong: '#2C3039'
+  border: '#3B404C'
+  text: '#F2F3F5'
+  text-muted: '#A3A9B5'
+  text-faint: '#6B7280'
+  primary: '#5C8DF6'
+  on-primary: '#0B1222'
+  primary-hover: '#76A0FA'
+  primary-soft: '#1B2845'
+  on-primary-soft: '#BFD4FF'
+  accent-soft: '#2B2415'
+  on-accent-soft: '#F0D497'
+  success: '#4EA874'
+  danger: '#E35B52'
+  danger-soft: '#3A1715'
+  on-danger-soft: '#F7B7B2'
+  inverse: '#F2F3F5'
+  on-inverse: '#121316'`
+
+const lightColors = `color:
   bg: '#FAFAF8'
   surface: '#FFFFFF'
   surface-muted: '#F1F0EC'
@@ -65,7 +86,19 @@ color:
   danger-soft: '#FBE5E2'
   on-danger-soft: '#7A1B13'
   inverse: '#1B1A17'
-  on-inverse: '#FAFAF8'
+  on-inverse: '#FAFAF8'`
+
+const design = `---
+name: ${name}
+en: ${en}
+summary: ${summary}
+theme: ${theme}
+order: ${order}
+dial:
+  density: 5
+  variance: 5
+  motion: 5
+${theme === 'dark' ? darkColors : lightColors}
 font:
   display: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif
   body: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif
@@ -151,7 +184,7 @@ Hero 的固定站位、标题写几句、行动号召放几个。版心宽度、
 `
 
 const example = `import './example.css'
-import { Button, Card, Chip, Field } from '../../src/ui'
+import { Button, Card, Chip, Field, FullscreenExit } from '../../src/ui'
 
 const LINKS = [
   { href: '#features', label: '功能' },
@@ -176,6 +209,7 @@ export default function Example() {
           <Button href="#cta" small>
             主操作
           </Button>
+          <FullscreenExit />
         </nav>
       </header>
 

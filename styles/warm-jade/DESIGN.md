@@ -2,6 +2,7 @@
 name: 温润玉石
 en: Warm Jade
 summary: 一块握久了的玉。不凉，不亮，光被吃进去再温和透出来。
+theme: light
 order: 15
 dial:
   density: 3

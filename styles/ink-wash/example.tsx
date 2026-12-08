@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Field, Menu } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, FullscreenExit } from '../../src/ui'
 
 type SeasonId = 'spring' | 'summer' | 'autumn' | 'winter'
 
@@ -111,8 +111,8 @@ const RULES = [
   },
   {
     num: '肆',
-    title: '朱砂压角',
-    detail: '全卷仅以朱砂一色为印泥与主控焦点，读至会心处钤印落款，收入案头诗册。',
+    title: '墨分五色',
+    detail: '焦、浓、重、淡、清五层墨阶托起画框与按钮，朱砂仅作方寸闲章钤印压角，不喧宾夺主。',
   },
 ]
 
@@ -228,6 +228,8 @@ function SiteNav({ onDrawFolio }: { onDrawFolio: () => void }) {
             取一笺
           </Button>
         </Menu>
+
+        <FullscreenExit />
       </nav>
     </header>
   )
@@ -267,9 +269,11 @@ function Hero({ season, sealedCount }: { season: SeasonFolio; sealedCount: numbe
       </div>
 
       <div className="hero-art" data-season={season.id}>
-        <div className="folio-frame" role="img" aria-label="纯 CSS 宣纸墨晕意象画框：层叠淡墨、石青晕染与朱砂几何印章">
+        <div className="folio-frame" role="img" aria-label="纯 CSS 宣纸水墨画框：层叠焦墨远山、烟岚晕染与方寸朱砂闲章">
           <div className="wash-canvas" aria-hidden="true">
             <span className="wash-blob wash-far" />
+            <span className="wash-mountain wash-ridge-back" />
+            <span className="wash-mountain wash-ridge-front" />
             <span className="wash-blob wash-mid" />
             <span className="wash-blob wash-tone" />
             <span className="wash-watermark">山</span>

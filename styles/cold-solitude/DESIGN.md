@@ -2,6 +2,7 @@
 name: 清冷疏离
 en: Cold Solitude
 summary: 冬雾降临海岸美术馆，混凝土墙面只余光缝、细线与静默回声。
+theme: light
 order: 4
 dial:
   density: 2

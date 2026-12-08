@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import './example.css'
-import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Table, Toast } from '../../src/ui'
+import { Alert, Button, Card, Check, Chip, Field, Menu, Progress, Table, Toast, FullscreenExit } from '../../src/ui'
 
 type LightMomentId = 'mist' | 'overcast' | 'bluehour'
 
@@ -212,6 +212,7 @@ function SiteNav() {
             预约入场
           </Button>
         </Menu>
+        <FullscreenExit />
       </nav>
     </header>
   )

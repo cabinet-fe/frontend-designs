@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './example.css'
-import { Alert, Avatar, Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast } from '../../src/ui'
+import { Alert, Avatar, Button, Card, Check, Chip, Field, Menu, Progress, Table, Tabs, Toast, FullscreenExit } from '../../src/ui'
 
 type SeasonKey = 'spring' | 'summer' | 'autumn' | 'winter'
 
@@ -449,6 +449,7 @@ function SiteNav({ season }: { season: SeasonData }) {
             留一间房
           </Button>
         </Menu>
+        <FullscreenExit />
       </nav>
     </header>
   )

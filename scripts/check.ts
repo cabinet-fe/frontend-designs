@@ -3,7 +3,7 @@
  * 用法：bun run check
  */
 import { readdirSync } from 'node:fs'
-import { REQUIRED, contrast, parseDesign, type DesignTokens, type TokenGroup } from '../src/tokens'
+import { REQUIRED, contrast, parseDesign, relativeLuminance, type DesignTokens, type TokenGroup } from '../src/tokens'
 
 /** 必须达到 WCAG AA（4.5:1）的前景 / 背景配对：正文与主色对画布，on-* 对各自的底色 */
 const CONTRAST_PAIRS: [foreground: string, background: string][] = [
@@ -39,10 +39,24 @@ for (const slug of readdirSync('styles')) {
     if (!(await Bun.file(`styles/${slug}/${file}`).exists())) failures.push(`${slug}: 缺少 ${file}`)
   }
 
-  /* 成品示例的根元素必须带 data-surface 与自己的 data-style，否则样式会串到别的风格或漏进样板 */
+  /* 成品示例的根元素必须带 data-surface 与自己的 data-style，且须融入 FullscreenExit */
   const example = await Bun.file(`styles/${slug}/example.tsx`).text()
   if (!example.includes('data-surface')) failures.push(`${slug}: example.tsx 的根元素缺少 data-surface`)
   if (!example.includes(`data-style="${slug}"`)) failures.push(`${slug}: example.tsx 的根元素缺少 data-style="${slug}"`)
+  if (!example.includes('FullscreenExit')) failures.push(`${slug}: example.tsx 缺少 <FullscreenExit /> 退出全屏组件`)
+
+  if (meta.theme !== 'light' && meta.theme !== 'dark') {
+    failures.push(`${slug}: 缺少有效的 theme（必须为 light 或 dark）`)
+  } else {
+    const bgLuminance = relativeLuminance(meta.color.bg)
+    if (bgLuminance !== null) {
+      if (meta.theme === 'light' && bgLuminance < 0.35) {
+        failures.push(`${slug}: theme 为 light，但 color.bg (${meta.color.bg}) 亮度仅 ${bgLuminance.toFixed(3)}（应 >= 0.35）`)
+      } else if (meta.theme === 'dark' && bgLuminance > 0.25) {
+        failures.push(`${slug}: theme 为 dark，但 color.bg (${meta.color.bg}) 亮度达 ${bgLuminance.toFixed(3)}（应 <= 0.25）`)
+      }
+    }
+  }
 
   if (meta.order !== undefined && !Number.isInteger(meta.order)) failures.push(`${slug}: order 必须是整数`)
 
