@@ -1,0 +1,651 @@
+/*
+ * 装饰艺术 · 成品示例
+ * 只写这个页面专属的版式与几何装饰；按钮、标签、卡片、输入框等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='art-deco'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ */
+[data-style='art-deco'] {
+  --gutter: clamp(var(--space-md), 4vw, 64px);
+
+  /* 极淡的同心弧底纹，只在页面四角出现 */
+  background-image:
+    radial-gradient(circle at 0 0, var(--color-peacock) 0 2px, transparent 3px),
+    radial-gradient(circle at 100% 100%, var(--color-peacock) 0 2px, transparent 3px);
+  background-size: 48px 48px;
+  background-position: top left, bottom right;
+  background-repeat: no-repeat;
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1120px);
+    margin-inline: auto;
+  }
+
+  & .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.8em;
+    color: var(--color-primary);
+    font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--font-label);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* 期与季分两段，各占一行时不带分隔点 */
+  & .eyebrow span + span::before {
+    content: '·';
+    margin-right: 0.8em;
+  }
+
+  & .brand {
+    display: grid;
+    gap: 2px;
+    min-height: 44px;
+    align-content: center;
+    text-align: center;
+  }
+
+  & .brand-en {
+    font: 400 var(--type-h3-size) / 1 var(--font-display);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  & .brand-cn {
+    font: var(--type-label-weight) 12px / 1 var(--font-label);
+    letter-spacing: 0.32em;
+    color: var(--color-text-muted);
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    min-height: 72px;
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+    letter-spacing: 0.2em;
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+  }
+
+  & .menu {
+    display: none;
+  }
+
+  /* Hero：一张对称的海报 */
+  & .hero {
+    padding-block: var(--space-2xl) var(--space-xl);
+    display: grid;
+    justify-items: center;
+  }
+
+  & .hero-frame {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    width: min(100%, 880px);
+    padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+    text-align: center;
+    border: var(--border-width) solid var(--color-primary);
+  }
+
+  /* 入场：自下 8px 淡入，由中间（标题）向两侧依次浮现（§7） */
+  & .hero-frame > * {
+    animation: art-deco-rise var(--motion-slow) var(--motion-ease) both;
+  }
+
+  & .hero-frame > :nth-child(2),
+  & .hero-frame > :nth-child(4) {
+    animation-delay: var(--motion-fast);
+  }
+
+  & .hero-frame > :nth-child(1),
+  & .hero-frame > :nth-child(5) {
+    animation-delay: calc(var(--motion-fast) * 2);
+  }
+
+  & .hero-frame::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: var(--border-width) solid var(--color-gold);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* 四角的菱形饰件 */
+  & .hero-frame::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    background:
+      linear-gradient(45deg, transparent calc(50% - 4px), var(--color-primary) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)) top left / 14px 14px no-repeat,
+      linear-gradient(45deg, transparent calc(50% - 4px), var(--color-primary) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)) top right / 14px 14px no-repeat,
+      linear-gradient(45deg, transparent calc(50% - 4px), var(--color-primary) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)) bottom left / 14px 14px no-repeat,
+      linear-gradient(45deg, transparent calc(50% - 4px), var(--color-primary) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)) bottom right / 14px 14px no-repeat;
+  }
+
+  & .sunburst {
+    width: min(100%, 480px);
+    height: auto;
+    stroke: var(--color-primary);
+    stroke-width: var(--border-width);
+    opacity: 0.7;
+  }
+
+  & .hero-frame h1 {
+    color: var(--color-text);
+    margin-top: var(--space-sm);
+  }
+
+  & .hero-frame .t-lede {
+    max-width: 30em;
+    color: var(--color-text-muted);
+  }
+
+  & .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+  }
+
+  /* 居中对称的分割线：两端渐隐，中间一枚菱形 */
+  & .divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-block: var(--space-sm);
+  }
+
+  & .divider i {
+    flex: 1;
+    height: var(--border-width);
+    background: linear-gradient(90deg, transparent, var(--color-primary));
+  }
+
+  & .divider i:last-child {
+    background: linear-gradient(90deg, var(--color-primary), transparent);
+  }
+
+  & .divider span {
+    width: 8px;
+    height: 8px;
+    border: var(--border-width) solid var(--color-primary);
+    transform: rotate(45deg);
+  }
+
+  /* 区块 */
+  & .block {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl);
+  }
+
+  /* 悬停时卡片的内圈金线向内收 1px（§7） */
+  & .ui-card {
+    transition: box-shadow var(--motion-base) var(--motion-ease);
+  }
+
+  & .ui-card:hover {
+    box-shadow:
+      inset 0 0 0 4px var(--color-bg),
+      inset 0 0 0 5px var(--color-primary);
+  }
+
+  & .sec-head {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+
+  & .sec-head .t-caption {
+    color: var(--color-text-muted);
+  }
+
+  /* 演出单 */
+  & .ui-tabs {
+    justify-content: center;
+    gap: var(--space-xl);
+    border-bottom-color: var(--color-border);
+  }
+
+  & .ui-tabs button {
+    font-family: var(--font-label);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    min-height: 44px;
+  }
+
+  & .ui-tabs button.is-active {
+    border-bottom-color: var(--color-primary);
+  }
+
+  & .programme {
+    width: min(100%, 880px);
+    padding: var(--space-sm) var(--space-lg);
+  }
+
+  & .programme .ui-table th {
+    padding-block: var(--space-sm);
+    background: transparent;
+    color: var(--color-primary);
+    border-bottom: var(--border-width) solid var(--color-primary);
+    font-family: var(--font-label);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  & .programme .ui-table td {
+    padding-block: var(--space-md);
+    border-bottom: var(--border-width) solid var(--color-border);
+    font: var(--type-body-weight) var(--type-body-size) / 1.5 var(--font-body);
+  }
+
+  & .programme .ui-table td:first-child {
+    color: var(--color-primary);
+    font-family: var(--font-label);
+    letter-spacing: 0.08em;
+  }
+
+  & .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+  }
+
+  & .ui-chip {
+    border: var(--border-width) solid var(--color-border);
+    background: transparent;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  & .ui-chip.is-selected {
+    border-color: var(--color-primary);
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  & .ui-chip.is-highlight {
+    border-color: transparent;
+    background: var(--color-accent-soft);
+    color: var(--color-on-accent-soft);
+  }
+
+  /* 座区：三张等高等宽、左右镜像的卡 */
+  & .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+    width: 100%;
+  }
+
+  & .tier {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    text-align: center;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  /* 阶梯山形：对称的三级阶梯，只用 1px 金线勾，填充不超过 8%；描边不随横向拉伸变粗 */
+  & .tier-top {
+    display: block;
+    width: 100%;
+    height: 22px;
+    margin-bottom: var(--space-sm);
+    fill: var(--color-primary);
+    fill-opacity: 0.08;
+    stroke: var(--color-primary);
+    stroke-width: var(--border-width);
+  }
+
+  & .tier h3 {
+    letter-spacing: 0.2em;
+  }
+
+  & .price {
+    color: var(--color-primary);
+    font: 400 32px / 1 var(--font-display);
+    letter-spacing: 0.08em;
+  }
+
+  & .tier .t-caption {
+    color: var(--color-text-muted);
+  }
+
+  & .tier-foot {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: center;
+    margin-top: var(--space-sm);
+    padding-top: var(--space-md);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .tier-foot .ui-progress {
+    width: 100%;
+    height: 4px;
+  }
+
+  /* 酒廊：左右对称双栏 */
+  & .lounge {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+    width: 100%;
+    align-items: center;
+  }
+
+  & .lounge-copy {
+    display: grid;
+    gap: var(--space-md);
+    text-align: right;
+    justify-items: end;
+  }
+
+  & .lounge-copy p {
+    color: var(--color-text-muted);
+    max-width: 28em;
+  }
+
+  & .hours {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    width: min(100%, 360px);
+  }
+
+  & .hours > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-xs);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .hours dt {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1.6 var(--font-label);
+    letter-spacing: 0.12em;
+  }
+
+  & .hours dd {
+    margin: 0;
+    color: var(--color-primary);
+    font: var(--type-label-weight) var(--type-label-size) / 1.6 var(--font-label);
+    letter-spacing: 0.08em;
+  }
+
+  & .lounge-card {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    text-align: left;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  & .lounge-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    color: var(--color-text);
+  }
+
+  & .lounge-card .ui-alert {
+    border-radius: 0;
+    border-color: var(--color-border);
+    background: transparent;
+  }
+
+  /* 预订：居中的双线框表单 */
+  & .reserve {
+    width: min(100%, 640px);
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  & .reserve form {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  & .reserve .ui-input {
+    background: transparent;
+    text-align: center;
+    border-color: var(--color-border);
+  }
+
+  & .reserve .ui-field-label,
+  & .reserve .ui-field-helper {
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* 开关是方角的「金框 + 实心滑块」：关为金线框，开为金底深块 */
+  & .ui-switch-track {
+    inset-block: 8px;
+    border: var(--border-width) solid var(--color-primary);
+    background: transparent;
+  }
+
+  & .ui-switch-track::after {
+    background: var(--color-primary);
+  }
+
+  & .ui-switch input:checked + .ui-switch-track::after {
+    background: var(--color-on-primary);
+    transform: translateX(21px);
+  }
+
+  & .reserve .ui-btn {
+    justify-self: center;
+    min-width: 200px;
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    padding-block: var(--space-xl) var(--space-2xl);
+    text-align: center;
+  }
+
+  & .footer .brand-en {
+    font-size: 24px;
+  }
+
+  & .footer .brand-cn {
+    color: var(--color-text);
+  }
+
+  & .footer .t-caption {
+    color: var(--color-text-faint);
+  }
+
+  /* 触控目标 ≥ 44px */
+  & .ui-switch,
+  & .ui-menu-panel a {
+    min-height: 44px;
+  }
+
+  & .ui-switch {
+    align-items: center;
+  }
+
+  & .ui-menu-panel a {
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.16em;
+  }
+
+  & .ui-menu-panel {
+    border-radius: 0;
+  }
+
+  /* 触控目标 ≥ 44px：宽度也要算，两三个字的链接不能只有文字那么窄 */
+  & .nav-links a,
+  & .ui-tabs button,
+  & .ui-menu-panel a,
+  & .ui-menu-trigger {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  & .ui-tabs button,
+  & .ui-menu-panel a {
+    padding-inline: var(--space-sm);
+  }
+
+  @media (max-width: 1023px) {
+    & .tiers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & .tier:last-child {
+      grid-column: 1 / -1;
+    }
+
+    & .lounge {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    & .lounge-copy {
+      text-align: center;
+      justify-items: center;
+    }
+  }
+
+  @media (max-width: 767px) {
+    & .nav {
+      gap: var(--space-sm);
+      min-height: 64px;
+    }
+
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    /* 导航只剩标题、退出全屏与菜单，后两者靠右；菜单图标贴齐版心右缘 */
+    & .ui-fullscreen-exit {
+      margin-left: auto;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .ui-menu-trigger {
+      padding-inline-end: 0;
+    }
+
+    & .hero,
+    & .block {
+      padding-block: var(--space-xl);
+    }
+
+    & .hero-frame {
+      padding-inline: var(--space-lg);
+    }
+
+    & .hero-frame h1 {
+      font-size: 44px;
+      line-height: 1.1;
+    }
+
+    /* 眉题排不下时拆成两行：期一行，季一行 */
+    & .hero-frame .eyebrow {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    & .hero-frame .eyebrow span + span::before {
+      content: none;
+    }
+
+    /* 演出单收成三列：厅位让位给剧目；日期只在空格处折行，剧目与开场时间不折 */
+    & .programme .ui-table th,
+    & .programme .ui-table td {
+      padding-inline: var(--space-sm);
+    }
+
+    & .programme .ui-table th,
+    & .programme .ui-table tr > :nth-child(2),
+    & .programme .ui-table tr > :last-child {
+      white-space: nowrap;
+    }
+
+    & .programme .ui-table td:first-child {
+      word-break: keep-all;
+    }
+
+    & .programme .ui-table tr > :nth-child(3) {
+      display: none;
+    }
+
+    & .tiers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .tier:last-child {
+      grid-column: auto;
+    }
+
+    & .actions .ui-btn,
+    & .reserve .ui-btn {
+      width: 100%;
+    }
+  }
+}
+
+/* 入场动效的关键帧；keyframes 是全局名字，带风格前缀避免与其它示例冲突 */
+@keyframes art-deco-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

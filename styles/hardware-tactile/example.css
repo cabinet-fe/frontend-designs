@@ -1,0 +1,664 @@
+/* 电源指示灯的呼吸：这套风格唯一的常驻微循环 */
+@keyframes hardware-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/*
+ * 硬件面板 · 成品示例
+ * 只写这个页面专属的版式与面板插画；按钮、标签、卡片、输入框等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='hardware-tactile'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ */
+[data-style='hardware-tactile'] {
+  --gutter: clamp(20px, 4vw, 64px);
+
+  /* 磨砂塑壳的细噪点 */
+  background-image: radial-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 0.5px, transparent 0.8px);
+  background-size: 6px 6px;
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  /* 丝印小字 */
+  & .silk {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--font-label);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .silk-lg {
+    color: var(--color-primary);
+    font: 700 13px / 1.4 var(--font-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* 导航：壳体顶栏 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-shell);
+    border-bottom: var(--border-width) solid var(--color-border);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    min-height: 64px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    font: var(--type-h3-weight) 20px / 1 var(--font-display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* 面板螺钉 */
+  & .screw {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background:
+      linear-gradient(45deg, transparent 44%, var(--color-text-muted) 44% 56%, transparent 56%),
+      radial-gradient(circle, var(--color-surface) 0 40%, var(--color-border) 41%);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-surface) 70%, transparent);
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  & .menu {
+    display: none;
+  }
+
+  /* Hero：面板 + 文案 */
+  & .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+    align-items: center;
+    padding-block: var(--space-2xl);
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  & .hero-copy h1 {
+    font-stretch: 112.5%;
+    max-width: 10em;
+  }
+
+  & .hero-copy .t-lede {
+    color: var(--color-text-muted);
+    max-width: 26em;
+  }
+
+  & .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & .dot {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1 var(--type-caption-font);
+    letter-spacing: 0.08em;
+  }
+
+  & .dot::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-shell);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .dot.is-signal::before {
+    background: var(--color-signal);
+    border-color: var(--color-signal);
+  }
+
+  & .dot.is-mustard::before {
+    background: var(--color-mustard);
+    border-color: var(--color-mustard);
+  }
+
+  /* 面板本体 */
+  & .panel {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--color-shell);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-surface) 85%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--color-text) 10%, transparent),
+      0 2px 0 var(--color-border),
+      0 16px 32px -16px color-mix(in srgb, var(--color-text) 35%, transparent);
+  }
+
+  & .panel-top,
+  & .panel-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .panel-top .silk:last-child {
+    margin-left: auto;
+  }
+
+  & .model {
+    font: 700 var(--type-h3-size) / 1 var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* 电源指示灯：唯一的常驻微循环 */
+  & .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 0 2px var(--color-well);
+    animation: hardware-breathe 2s ease-in-out infinite;
+  }
+
+  & .module {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--color-well);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-text) 18%, transparent);
+  }
+
+  /* 旋钮与推子按槽位均布：面板多宽都不在右侧留一大片空槽 */
+  & .knobs,
+  & .faders {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: var(--space-md);
+  }
+
+  /* 旋钮：圆 + 指针 + 刻度 */
+  & .knob {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--color-surface), var(--color-surface-muted) 70%);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow:
+      inset 0 2px 0 color-mix(in srgb, var(--color-surface) 80%, transparent),
+      0 3px 0 var(--color-border),
+      0 6px 10px -4px color-mix(in srgb, var(--color-text) 40%, transparent);
+    transform: rotate(var(--angle));
+  }
+
+  & .knob i {
+    width: 3px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--color-signal);
+  }
+
+  /* 推子：竖槽 + 滑块 */
+  & .fader {
+    position: relative;
+    width: 12px;
+    height: 88px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-strong);
+    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-text) 30%, transparent);
+  }
+
+  & .fader i {
+    position: absolute;
+    left: 50%;
+    bottom: var(--v);
+    width: 36px;
+    height: 14px;
+    translate: -50% 50%;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(var(--color-surface), var(--color-surface-muted));
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: 0 2px 0 var(--color-border);
+  }
+
+  /* 带灯按键 */
+  & .pads {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  & .pad {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-surface) 85%, transparent),
+      0 2px 0 var(--color-border);
+  }
+
+  & .pad.is-lit {
+    background: var(--color-signal);
+    border-color: var(--color-signal);
+  }
+
+  & .panel-foot {
+    padding-top: var(--space-sm);
+    padding-bottom: 0;
+    border-bottom: 0;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .jack,
+  & .port {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-text);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-surface) 30%, transparent), 0 0 0 3px var(--color-surface-muted);
+  }
+
+  & .port {
+    width: 26px;
+    height: 12px;
+    border-radius: var(--radius-control);
+  }
+
+  /* 区块 */
+  & .block {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  & .block-head {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .modules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  & .mod {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-lg);
+  }
+
+  & .mod p {
+    color: var(--color-text-muted);
+    min-height: 3em;
+  }
+
+  /* 电平表刻度，模块卡与固件下载共用 */
+  & .mod .ui-progress,
+  & .release .ui-progress {
+    background: repeating-linear-gradient(90deg, var(--color-surface-strong) 0 6px, transparent 6px 8px);
+  }
+
+  & .mod .ui-progress {
+    height: 8px;
+    border-radius: 2px;
+    margin-top: var(--space-xs);
+  }
+
+  & .mod .ui-progress > i {
+    border-radius: 0;
+  }
+
+  /* 规格 */
+  & .specs {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  & .specs-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .specs-copy p {
+    color: var(--color-text-muted);
+    max-width: 22em;
+  }
+
+  & .specs-table {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* 规格表：项目与参数是丝印标签，不折行；只有「说明」可以折 */
+  & .specs-table .ui-table tr > * {
+    white-space: nowrap;
+  }
+
+  & .specs-table .ui-table tr > :last-child {
+    white-space: normal;
+  }
+
+  /* 数值列右对齐 */
+  & .specs-table .ui-table tr > :nth-child(2) {
+    text-align: right;
+  }
+
+  & .specs-table .ui-table th {
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .specs-table .ui-table td {
+    font-family: var(--font-label);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  & .specs-table .ui-table td:first-child {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  & .specs-table .ui-table td:last-child {
+    color: var(--color-text-muted);
+  }
+
+  & .ui-tabs button {
+    min-height: 44px;
+    font-size: var(--type-caption-size);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  /* 固件 */
+  & .firmware {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+    align-items: center;
+    padding: var(--space-lg);
+    border-radius: var(--radius-card);
+    background: var(--color-shell);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-surface) 85%, transparent);
+  }
+
+  & .firmware > div {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  & .firmware p {
+    color: var(--color-text-muted);
+    max-width: 30em;
+  }
+
+  & .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  & .ui-chip {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  & .ui-chip.is-selected {
+    background: var(--color-accent-soft);
+    color: var(--color-on-accent-soft);
+    border-color: transparent;
+  }
+
+  & .release {
+    justify-items: center;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--color-well);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-text) 18%, transparent);
+  }
+
+  & .release .ui-progress {
+    width: 100%;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  & .release .silk {
+    font-size: var(--type-caption-size);
+  }
+
+  /* 预订 */
+  & .order {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+
+  & .order > div {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+
+  & .order p {
+    color: var(--color-text-muted);
+    max-width: 22em;
+  }
+
+  & .order form {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  & .order-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    color: var(--color-text-muted);
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-xl);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  /* 触控目标 ≥ 44px */
+  & .ui-switch,
+  & .ui-menu-panel a {
+    min-height: 44px;
+  }
+
+  & .ui-switch {
+    align-items: center;
+  }
+
+  & .ui-switch-track {
+    inset-block: 8px;
+    border-radius: var(--radius-field);
+  }
+
+  & .ui-switch-track::after {
+    border-radius: 2px;
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .ui-switch input:checked + .ui-switch-track {
+    background: var(--color-signal);
+  }
+
+  & .ui-menu-panel a {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  & .ui-input {
+    background: var(--color-well);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-text) 14%, transparent);
+  }
+
+  /* 触控目标 ≥ 44px：宽度也要算，两三个字的链接不能只有文字那么窄 */
+  & .nav-links a,
+  & .ui-tabs button,
+  & .ui-menu-panel a,
+  & .ui-menu-trigger {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  & .ui-tabs button,
+  & .ui-menu-panel a {
+    padding-inline: var(--space-sm);
+  }
+
+  @media (max-width: 1023px) {
+    & .hero,
+    & .specs,
+    & .firmware,
+    & .order {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .modules {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .mod p {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    & .nav {
+      gap: var(--space-sm);
+    }
+
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    /* 导航只剩标题、退出全屏与菜单，后两者靠右；菜单图标贴齐版心右缘 */
+    & .ui-fullscreen-exit {
+      margin-left: auto;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .ui-menu-trigger {
+      padding-inline-end: 0;
+    }
+
+    & .hero,
+    & .block {
+      padding-block: var(--space-xl);
+    }
+
+    & .panel {
+      padding: var(--space-md);
+    }
+
+    & .knob {
+      width: 48px;
+      height: 48px;
+    }
+
+    & .knob i {
+      height: 16px;
+    }
+
+    & .fader {
+      height: 64px;
+    }
+
+    & .order,
+    & .firmware {
+      padding: var(--space-lg);
+    }
+
+    & .specs-table .ui-table th,
+    & .specs-table .ui-table td {
+      padding-inline: var(--space-sm);
+    }
+
+    & .actions .ui-btn,
+    & .order .ui-btn {
+      width: 100%;
+    }
+  }
+}

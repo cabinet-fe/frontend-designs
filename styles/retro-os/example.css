@@ -1,0 +1,515 @@
+/*
+ * 复古桌面 · 成品示例
+ * 只写这个页面专属的版式与像素插画；按钮、标签、卡片、输入框等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='retro-os'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ */
+[data-style='retro-os'] {
+  --gutter: clamp(12px, 3vw, 48px);
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1040px);
+    margin-inline: auto;
+  }
+
+  & .eyebrow {
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1.2 var(--font-label);
+    letter-spacing: 0.04em;
+  }
+
+  /* 菜单栏 */
+  & .menubar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-height: 48px;
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-sm);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: 700 var(--type-label-size) / 1 var(--font-label);
+  }
+
+  & .bar-links {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  & .bar-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-sm);
+  }
+
+  & .bar-links a:hover {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  & .clock {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: var(--space-sm);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .ui-fullscreen-exit {
+    font-family: var(--font-label);
+    font-size: var(--type-label-size);
+    box-shadow: none;
+  }
+
+  & .menu {
+    display: none;
+  }
+
+  & .ui-menu-trigger {
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    font-size: var(--type-label-size);
+  }
+
+  /* 桌面：2px 棋盘抖动底纹 */
+  & .desk {
+    background-image: repeating-conic-gradient(var(--color-dither) 0 25%, transparent 0 50%);
+    background-size: 4px 4px;
+    padding-block: var(--space-2xl) var(--space-2xl);
+    background-color: var(--color-bg);
+  }
+
+  /* 窗口 */
+  & .win {
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  & .win-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: 5px var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border);
+    background-image: repeating-linear-gradient(90deg, var(--color-stripe) 0 2px, transparent 2px 4px);
+    background-size: 100% 6px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* 标题坐在横纹中间的空白里 */
+  & .win-title {
+    padding: 0 var(--space-sm);
+    background: var(--color-surface);
+    font: 700 16px / 1.2 var(--font-display);
+    white-space: nowrap;
+  }
+
+  & .win-box {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  & .win-body {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  /* 主窗口 */
+  & .win-main .win-bar {
+    padding-block: 8px;
+  }
+
+  & .win-main .win-title {
+    font-size: 20px;
+  }
+
+  & .main-body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+
+  & .main-body > div:first-child {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  & .main-body h1 {
+    max-width: 12em;
+  }
+
+  & .main-body .t-lede {
+    max-width: 26em;
+  }
+
+  & .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .self-portrait {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: center;
+    padding: var(--space-md);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface-muted);
+  }
+
+  & .self-portrait .px-icon {
+    width: 128px;
+    height: 128px;
+    color: var(--color-text);
+  }
+
+  & .self-portrait .t-caption {
+    text-align: center;
+  }
+
+  /* 窗口行 */
+  & .win-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+    align-items: start;
+    margin-top: var(--space-lg);
+  }
+
+  & .win-row .win:last-child {
+    translate: 0 var(--space-md);
+  }
+
+  /* 像素图标 */
+  & .px-icon {
+    flex: none;
+    display: block;
+    width: 32px;
+    height: auto;
+    color: var(--color-text);
+  }
+
+  /* 工具列表：像文件一样排 */
+  & .ui-tabs button {
+    min-height: 44px;
+    font-family: var(--font-label);
+    font-size: var(--type-label-size);
+  }
+
+  & .files {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .file {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+    align-items: center;
+    padding: var(--space-sm);
+    border: var(--border-width) solid transparent;
+  }
+
+  & .file:hover {
+    border-color: var(--color-border);
+    background: var(--color-surface-muted);
+  }
+
+  & .file-name {
+    font: 700 17px / 1.2 var(--font-display);
+  }
+
+  & .file-note {
+    grid-column: 2 / -1;
+    color: var(--color-text-muted);
+    font: var(--type-body-weight) 14px / 1.5 var(--font-body);
+  }
+
+  & .file .ui-chip {
+    grid-row: 1;
+    grid-column: 3;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-text);
+    font-family: var(--font-label);
+    font-size: 18px;
+    height: auto;
+    padding: 0 6px;
+  }
+
+  /* 更新日志 */
+  & .ui-table th {
+    background: var(--color-surface-muted);
+    border-bottom: var(--border-width) solid var(--color-border);
+    color: var(--color-text);
+    font-family: var(--font-label);
+    font-size: var(--type-label-size);
+    letter-spacing: 0.02em;
+    padding-inline: var(--space-sm);
+  }
+
+  & .ui-table td {
+    border-bottom: 1px solid var(--color-text);
+    color: var(--color-text);
+    font: var(--type-body-weight) var(--type-body-size) / 1.5 var(--font-body);
+    padding-inline: var(--space-sm);
+  }
+
+  & .ui-table td:first-child {
+    font-family: var(--font-label);
+    font-size: var(--type-label-size);
+  }
+
+  /* 版本号与工具名都是标签，不折行 */
+  & .ui-table th,
+  & .ui-table tr > :nth-child(-n + 2) {
+    white-space: nowrap;
+  }
+
+  & .storage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-xs) var(--space-sm);
+  }
+
+  & .storage .t-caption {
+    grid-row: span 3;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-label);
+    font-size: 18px;
+    color: var(--color-text-muted);
+  }
+
+  & .ui-progress {
+    height: 12px;
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  & .ui-progress > i {
+    background-image: repeating-linear-gradient(135deg, var(--color-primary) 0 2px, transparent 2px 4px);
+    background-color: var(--color-surface);
+  }
+
+  & .ui-progress.is-neutral > i {
+    background-image: repeating-linear-gradient(90deg, var(--color-text-muted) 0 2px, transparent 2px 4px);
+  }
+
+  /* 弹窗式提示：加硬阴影；底色与描边语义交给 ui 的 is-info / is-danger */
+  & .ui-alert {
+    box-shadow: var(--shadow-card);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  & .ui-alert-dot {
+    border-radius: 0;
+  }
+
+  /* 留言板 */
+  & .opts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  & .opt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+  }
+
+  /* 开关：滑块收进 44px 高的触控区里，轨道 28px 居中 */
+  & .ui-switch-track {
+    inset-block: 8px;
+  }
+
+  /* 复选框的勾是像素勾：14 × 10 的两格宽点阵对勾（§4） */
+  & .ui-check-box::after {
+    width: 14px;
+    height: 10px;
+    margin: 0;
+    border: 0;
+    background: var(--color-on-primary);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5'%3E%3Cpath d='M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM3 3h1v1H3zM1 4h2v1H1zM0 3h1v1H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  & .ui-check input:checked + .ui-check-box::after {
+    transform: none;
+  }
+
+  & #guest .ui-btn {
+    justify-self: start;
+  }
+
+  & .ui-toast {
+    border: var(--border-width) solid var(--color-border);
+    justify-self: start;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-label);
+    font-size: var(--type-label-size);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* 系统信息 */
+  & .sys {
+    display: grid;
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .sys > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--color-text);
+  }
+
+  & .sys > div:last-child {
+    border-bottom: 0;
+  }
+
+  & .sys dt {
+    color: var(--color-text-muted);
+    font: var(--type-body-weight) var(--type-body-size) / 1.4 var(--font-body);
+  }
+
+  & .sys dd {
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+  }
+
+  /* 状态栏 */
+  & .status {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  & .status-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-lg);
+    min-height: 40px;
+    align-items: center;
+    font: var(--type-label-weight) var(--type-label-size) / 1.2 var(--font-label);
+  }
+
+  /* 触控目标 ≥ 44px */
+  & .ui-check,
+  & .ui-switch,
+  & .ui-menu-panel a {
+    min-height: 44px;
+  }
+
+  & .ui-menu-panel a {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-label);
+    font-size: var(--type-label-size);
+  }
+
+  /* 触控目标 ≥ 44px：宽度也要算，两三个字的链接不能只有文字那么窄 */
+  & .bar-links a,
+  & .ui-tabs button,
+  & .ui-menu-panel a,
+  & .ui-menu-trigger {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  & .ui-tabs button,
+  & .ui-menu-panel a {
+    padding-inline: var(--space-sm);
+  }
+
+  @media (max-width: 900px) {
+    & .win-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .win-row .win:last-child {
+      translate: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    & .bar {
+      gap: var(--space-xs);
+    }
+
+    & .bar-links,
+    & .clock {
+      display: none;
+    }
+
+    /* 导航只剩标题、退出全屏与菜单，后两者靠右 */
+    & .ui-fullscreen-exit {
+      margin-left: auto;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .desk {
+      padding-block: var(--space-lg);
+    }
+
+    & .win-body,
+    & .main-body {
+      padding: var(--space-md);
+    }
+
+    /* 主窗口放不下两栏：自画像移到文案下方 */
+    & .main-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    & .self-portrait {
+      justify-self: start;
+    }
+
+    & .actions .ui-btn,
+    & #guest .ui-btn {
+      width: 100%;
+    }
+
+    & .file {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    & .file .ui-chip {
+      display: none;
+    }
+  }
+}

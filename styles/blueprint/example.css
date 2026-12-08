@@ -1,0 +1,611 @@
+/*
+ * 建筑蓝图 · 成品示例
+ * 只写这个页面专属的版式与图纸插画；按钮、标签、卡片、输入框等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='blueprint'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ */
+[data-style='blueprint'] {
+  --gutter: clamp(20px, 4vw, var(--space-2xl));
+  --grid: var(--space-lg);
+
+  /* 晒图纸网格：24px 细格压在 120px 粗格上 */
+  background-image:
+    linear-gradient(var(--effect-grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--effect-grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--effect-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--effect-grid-line) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    var(--grid) var(--grid),
+    var(--grid) var(--grid);
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1200px);
+    margin-inline: auto;
+  }
+
+  & .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-on-accent-soft);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  & .eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-line);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    min-height: 64px;
+  }
+
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    font: var(--type-h3-weight) var(--type-h3-size) / 1 var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  & .brand-mark {
+    width: 18px;
+    height: 18px;
+    border: var(--border-width) solid var(--color-primary);
+    background:
+      linear-gradient(var(--color-primary) 0 0) left top / 6px 1px no-repeat,
+      linear-gradient(var(--color-primary) 0 0) left top / 1px 6px no-repeat;
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  & .menu {
+    display: none;
+  }
+
+  /* 图签栏 */
+  & .titleblock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--color-line);
+    border: var(--border-width) solid var(--color-line);
+  }
+
+  & .titleblock > div {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    background: var(--color-bg);
+  }
+
+  & .tb-key {
+    color: var(--color-text-faint);
+    font: 500 11px / 1 var(--font-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  & .tb-val {
+    color: var(--color-text);
+    font: var(--type-body-weight) var(--type-body-size) / 1.4 var(--font-body);
+  }
+
+  /* Hero：图稿 + 说明 */
+  & .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl) var(--space-lg);
+    align-items: start;
+    padding-block: var(--space-2xl);
+  }
+
+  & .hero .titleblock {
+    grid-column: 1 / -1;
+  }
+
+  & .hero-copy {
+    display: grid;
+    gap: var(--space-lg);
+    align-content: start;
+  }
+
+  & .hero-copy h1 {
+    font-stretch: 87.5%;
+    max-width: 12em;
+  }
+
+  & .hero-copy .t-lede {
+    color: var(--color-text-muted);
+    max-width: 30em;
+  }
+
+  & .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  & .facts {
+    display: grid;
+    /* 第三格放比例范围，等宽数字最长，格子也最宽 */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 1px;
+    background: var(--color-line);
+    border: var(--border-width) solid var(--color-line);
+    margin: 0;
+  }
+
+  & .facts > div {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg);
+  }
+
+  & .facts dt {
+    color: var(--color-text-faint);
+    font: 500 11px / 1 var(--font-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  & .facts dd {
+    margin: 0;
+    color: var(--color-on-accent-soft);
+    font: 500 20px / 1.2 var(--font-label);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* 图框 */
+  & .sheet {
+    margin: 0;
+    padding: var(--space-md);
+    border: var(--border-width) solid var(--color-line);
+    background: var(--color-bg);
+  }
+
+  & .plan {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--color-text);
+  }
+
+  & .plan .wall {
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: square;
+  }
+
+  & .plan .aux {
+    stroke: var(--color-line);
+    stroke-width: 1;
+  }
+
+  & .plan .window {
+    stroke: var(--color-text);
+    stroke-width: 1;
+  }
+
+  & .plan .axis circle {
+    fill: var(--color-bg);
+    stroke: var(--color-text);
+    stroke-width: 1;
+  }
+
+  & .plan .axis text,
+  & .plan .room text {
+    fill: var(--color-text-muted);
+    font-family: var(--font-label);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  & .plan .dim {
+    stroke: var(--color-on-accent-soft);
+    stroke-width: 1;
+  }
+
+  & .plan .dim text {
+    fill: var(--color-on-accent-soft);
+    font-family: var(--font-label);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  & .sheet-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: var(--border-width) dashed var(--color-line);
+    color: var(--color-text-muted);
+    font: 400 11px / 1 var(--font-label);
+    letter-spacing: var(--type-label-tracking);
+  }
+
+  & .scalebar {
+    display: flex;
+    border: var(--border-width) solid var(--color-text);
+  }
+
+  & .scalebar i {
+    display: block;
+    width: 32px;
+    height: 6px;
+  }
+
+  & .scalebar i:nth-child(odd) {
+    background: var(--color-text);
+  }
+
+  & .north {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    color: var(--color-text);
+  }
+
+  & .north svg {
+    width: 10px;
+    height: 14px;
+  }
+
+  /* 区块 */
+  & .block {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl);
+    border-top: var(--border-width) solid var(--color-line);
+  }
+
+  & .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  & .sec-no {
+    color: var(--color-text-faint);
+    font: 400 var(--type-label-size) / 1.4 var(--font-label);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .set-note {
+    color: var(--color-text-muted);
+    max-width: 40em;
+  }
+
+  & .set-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-md);
+    max-width: 560px;
+  }
+
+  & .set-bar .t-caption {
+    letter-spacing: 0.06em;
+  }
+
+  & .drawings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  & .dwg {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  & .dwg svg {
+    width: 100%;
+    height: auto;
+    stroke: var(--color-text);
+    stroke-width: 1;
+  }
+
+  & .dwg svg .accent {
+    stroke: var(--color-on-accent-soft);
+  }
+
+  & .dwg-title {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: var(--border-width) solid var(--color-line);
+    color: var(--color-text-muted);
+    font: var(--type-label-weight) var(--type-label-size) / 1.5 var(--font-label);
+    letter-spacing: 0.04em;
+  }
+
+  /* 项目索引 */
+  & .index-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  & .index-table {
+    padding: var(--space-sm);
+  }
+
+  & .index-table .ui-table th,
+  & .index-table .ui-table td {
+    white-space: nowrap;
+  }
+
+  & .index-table .ui-table th {
+    background: var(--color-surface-strong);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .index-table .ui-table td:first-child {
+    color: var(--color-on-accent-soft);
+    font-family: var(--font-label);
+    letter-spacing: 0.04em;
+  }
+
+  /* 比例列也是标注，按 §3 一律等宽 */
+  & .index-table .ui-table td:nth-child(4) {
+    font-family: var(--font-label);
+    letter-spacing: 0.04em;
+  }
+
+  & .index-aside {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+
+  & .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  /* 预约看图 */
+  & .inquiry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+
+  & .inquiry-copy {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+
+  & .inquiry-copy p {
+    color: var(--color-text-muted);
+    max-width: 26em;
+  }
+
+  & .inquiry-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-md);
+    align-items: center;
+  }
+
+  & .inquiry-form .ui-field {
+    grid-column: 1 / -1;
+  }
+
+  & .switch-note {
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) var(--type-caption-size) / 1.5 var(--font-label);
+  }
+
+  & .inquiry-form .ui-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  /* 白描线：次按钮与输入框的线用白，比卡片的中蓝图框更实 */
+  & .ui-btn.is-secondary {
+    background: transparent;
+    border-color: var(--color-text);
+  }
+
+  & .ui-btn.is-secondary:hover {
+    background: var(--color-surface);
+  }
+
+  & .ui-input {
+    border-color: var(--color-text);
+  }
+
+  & .ui-input:hover {
+    border-color: var(--color-primary-hover);
+  }
+
+  /* §4：出图进度是 4px 细线，底座默认 6px */
+  & .ui-progress {
+    height: 4px;
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-xl);
+    border-top: var(--border-width) solid var(--color-line);
+    color: var(--color-text-muted);
+    font: 400 var(--type-label-size) / 1.6 var(--font-label);
+    letter-spacing: 0.06em;
+  }
+
+  /* 触控目标 ≥ 44px */
+  & .ui-tabs button,
+  & .ui-switch,
+  & .ui-menu-panel a {
+    min-height: 44px;
+  }
+
+  & .ui-switch-track {
+    inset-block: var(--space-sm);
+  }
+
+  & .ui-menu-panel a {
+    display: flex;
+    align-items: center;
+  }
+
+  & .ui-tabs button {
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .ui-chip {
+    letter-spacing: 0.06em;
+  }
+
+  /* 触控目标 ≥ 44px：宽度也要算，两三个字的链接不能只有文字那么窄 */
+  & .nav-links a,
+  & .ui-tabs button,
+  & .ui-menu-panel a,
+  & .ui-menu-trigger {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  & .ui-tabs button,
+  & .ui-menu-panel a {
+    padding-inline: var(--space-sm);
+  }
+
+  @media (max-width: 1023px) {
+    & .hero,
+    & .index-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .titleblock {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & .inquiry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+  }
+
+  @media (max-width: 767px) {
+    & .nav {
+      gap: var(--space-sm);
+    }
+
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    /* 导航只剩标题、退出全屏与菜单，后两者靠右；菜单图标贴齐版心右缘 */
+    & .ui-fullscreen-exit {
+      margin-left: auto;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .ui-menu-trigger {
+      padding-inline-end: 0;
+    }
+
+    & .hero,
+    & .block {
+      padding-block: var(--space-xl);
+    }
+
+    & .drawings {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .titleblock {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* 图签数值缩小一档，「1:20–1:200」这种长数值才排得进一格 */
+    & .facts > div {
+      padding-inline: var(--space-sm);
+    }
+
+    & .facts dd {
+      font-size: 13px;
+    }
+
+    /* 项目索引收成三列：地点与比例让给图号、项目、阶段 */
+    & .index-table .ui-table tr > :nth-child(3),
+    & .index-table .ui-table tr > :nth-child(4) {
+      display: none;
+    }
+
+    & .inquiry {
+      padding: var(--space-lg);
+    }
+
+    & .sec-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+  }
+}

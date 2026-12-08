@@ -1,0 +1,659 @@
+/*
+ * 孔版印刷 · 成品示例
+ * 只写这个页面专属的版式与叠印插画；按钮、标签、卡片、输入框等基础组件在 src/ui 里。
+ * 规则嵌套在 [data-style='risograph'] 下，与其它风格隔离；
+ * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
+ */
+[data-style='risograph'] {
+  --gutter: clamp(16px, 3.5vw, 56px);
+
+  & .wrap {
+    width: min(100% - 2 * var(--gutter), 1160px);
+    margin-inline: auto;
+  }
+
+  & .tag {
+    color: var(--color-primary);
+    font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--font-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* 品牌：深粉字压一道蓝色错位 */
+  & .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    min-height: 44px;
+    color: var(--color-primary);
+    font: var(--type-display-weight) 26px / 1 var(--font-display);
+    letter-spacing: var(--type-display-tracking);
+    text-shadow: 2px 2px 0 var(--color-spot-blue);
+  }
+
+  & .brand span {
+    color: var(--color-text);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+    letter-spacing: 0.06em;
+    text-shadow: none;
+  }
+
+  /* 导航 */
+  & .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    min-height: 72px;
+  }
+
+  & .nav-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-inline: auto;
+  }
+
+  & .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text);
+    font: var(--type-label-weight) var(--type-label-size) / 1 var(--font-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  & .nav-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  & .menu {
+    display: none;
+  }
+
+  /* Hero：一张带双层错位边的海报 */
+  & .hero {
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+
+  & .poster {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: 560px;
+    padding: var(--space-xl);
+    overflow: hidden;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    box-shadow:
+      6px 6px 0 0 var(--color-spot-pink),
+      12px 12px 0 0 var(--color-spot-blue);
+  }
+
+  /* 叠印：粉圆与蓝方叠出第三色，网点压在底部 */
+  & .overprint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  & .ink {
+    position: absolute;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+
+  & .ink-pink {
+    top: -8%;
+    right: -6%;
+    width: 52%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-spot-pink);
+  }
+
+  & .ink-blue {
+    top: 22%;
+    right: 22%;
+    width: 34%;
+    aspect-ratio: 1;
+    translate: 8px -6px;
+    background: var(--color-spot-blue);
+  }
+
+  & .halftone {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42%;
+    background-image: radial-gradient(var(--color-spot-blue) 1.2px, transparent 1.4px);
+    background-size: 7px 7px;
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(transparent, var(--color-border) 70%);
+  }
+
+  & .poster-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-md);
+    max-width: 34em;
+  }
+
+  & .poster-copy h1 {
+    font-size: clamp(48px, 8.4vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    text-shadow: 3px 3px 0 var(--color-spot-pink);
+  }
+
+  & .poster-copy .t-lede {
+    max-width: 26em;
+    color: var(--color-text-muted);
+  }
+
+  & .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  /* 套准标记 */
+  & .regmark {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background:
+      linear-gradient(var(--color-border) 0 0) center / 100% 2px no-repeat,
+      linear-gradient(var(--color-border) 0 0) center / 2px 100% no-repeat;
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  & .rm-tl {
+    top: var(--space-md);
+    left: var(--space-md);
+  }
+
+  & .rm-br {
+    right: var(--space-md);
+    bottom: var(--space-md);
+  }
+
+  /* 区块 */
+  & .block {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl);
+  }
+
+  & .block-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  /* 只选第一块（标签 + 标题），别把同级的标签页容器也选进来 */
+  & .block-head > :first-child {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  & .ui-tabs {
+    border-bottom-color: var(--color-border);
+  }
+
+  & .ui-tabs button {
+    min-height: 44px;
+    min-width: 44px;
+    font-family: var(--font-label);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  & .ui-tabs button.is-active {
+    border-bottom-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  /* 展商卡：粉色错位边来自 shadow.card */
+  & .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
+  }
+
+  & .exhibitor {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+  }
+
+  & .exhibitor:nth-child(3n + 2) {
+    background: var(--color-accent-soft);
+  }
+
+  & .exhibitor:nth-child(3n) {
+    background: var(--color-primary-soft);
+  }
+
+  & .no {
+    justify-self: start;
+    padding: 2px 6px;
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--font-label);
+    letter-spacing: 0.06em;
+  }
+
+  & .exhibitor h3 {
+    font-size: 24px;
+  }
+
+  & .exhibitor p {
+    color: var(--color-text-muted);
+  }
+
+  & .day {
+    color: var(--color-text);
+    font: var(--type-label-weight) 12px / 1.4 var(--font-label);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+    border-top: 2px solid var(--color-border);
+    padding-top: var(--space-xs);
+  }
+
+  & .ui-chip {
+    justify-self: start;
+    height: auto;
+    padding: 2px var(--space-sm);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-border);
+    color: var(--color-text);
+    font: var(--type-label-weight) 12px / 1.5 var(--font-label);
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase;
+  }
+
+  & .ui-chip.is-selected {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+  }
+
+  & .ui-chip.is-highlight {
+    background: var(--color-accent-soft);
+    color: var(--color-on-accent-soft);
+    box-shadow: inset 0 0 0 2px var(--color-on-accent-soft);
+  }
+
+  /* 场次 */
+  & .sessions {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  & .sessions-copy {
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  & .sessions-copy p:not(.tag) {
+    color: var(--color-text-muted);
+    max-width: 24em;
+  }
+
+  & .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  & .ui-alert {
+    background: var(--color-accent-soft);
+    border-color: var(--color-border);
+    color: var(--color-text);
+    box-shadow: 4px 4px 0 0 var(--color-spot-blue);
+  }
+
+  & .sessions-table {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-surface);
+  }
+
+  & .sessions-table .ui-table th,
+  & .sessions-table .ui-table td {
+    white-space: nowrap;
+  }
+
+  & .ui-table th {
+    background: var(--color-accent-soft);
+    color: var(--color-on-accent-soft);
+    font-family: var(--font-label);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: var(--border-width) solid var(--color-border);
+    border-radius: 0;
+  }
+
+  & .ui-table td {
+    border-bottom: var(--border-width) solid var(--color-border);
+    color: var(--color-text);
+    font: var(--type-body-weight) 15px / 1.5 var(--font-body);
+  }
+
+  & .ui-table td:first-child,
+  & .ui-table td:last-child {
+    font-family: var(--font-label);
+    font-weight: 700;
+  }
+
+  & .bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  & .bar .t-caption {
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  & .ui-progress {
+    height: 14px;
+    background: var(--color-surface-muted);
+    box-shadow: inset 0 0 0 2px var(--color-border);
+  }
+
+  & .ui-progress > i {
+    background-image: radial-gradient(var(--color-on-primary) 1px, transparent 1.2px);
+    background-size: 4px 4px;
+  }
+
+  /* 票务 */
+  & .tickets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-primary-soft);
+    box-shadow:
+      6px 6px 0 0 var(--color-spot-pink),
+      12px 12px 0 0 var(--color-spot-blue);
+  }
+
+  & .tickets-copy {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+
+  & .tickets-copy p:not(.tag) {
+    color: var(--color-text-muted);
+    max-width: 22em;
+  }
+
+  & .tickets form {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  & .opts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  & .opt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    color: var(--color-text-muted);
+  }
+
+  & .tickets .ui-btn {
+    justify-self: start;
+  }
+
+  /* 版权页 */
+  & .colophon {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+    border-top: var(--border-width) solid var(--color-border);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  & .colophon > p:nth-child(2) {
+    color: var(--color-text-muted);
+    max-width: 44em;
+  }
+
+  & .swatches {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  & .sw {
+    display: block;
+    width: 28px;
+    height: 28px;
+    mix-blend-mode: multiply;
+  }
+
+  & .sw-pink {
+    background: var(--color-spot-pink);
+  }
+
+  & .sw-blue {
+    background: var(--color-spot-blue);
+  }
+
+  /* 第三色是真的叠出来的：粉块错位压在蓝底上，multiply 出第三色 */
+  & .sw-mix {
+    position: relative;
+    background: var(--color-spot-blue);
+  }
+
+  & .sw-mix::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(2px, -2px);
+    background: var(--color-spot-pink);
+    mix-blend-mode: multiply;
+  }
+
+  /* 页脚 */
+  & .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-xl);
+  }
+
+  & .footer .brand {
+    font-size: 22px;
+  }
+
+  & .footer .t-caption {
+    color: var(--color-text-muted);
+  }
+
+  /* 触控目标 ≥ 44px */
+  & .ui-check,
+  & .ui-switch,
+  & .ui-menu-panel a {
+    min-height: 44px;
+  }
+
+  & .ui-switch-track {
+    inset-block: 8px;
+  }
+
+  & .ui-menu-panel a {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-label);
+    text-transform: uppercase;
+  }
+
+  /* 触控目标 ≥ 44px：宽度也要算，两三个字的链接不能只有文字那么窄 */
+  & .nav-links a,
+  & .ui-menu-panel a,
+  & .ui-menu-trigger {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  & .ui-tabs button,
+  & .ui-menu-panel a {
+    padding-inline: var(--space-sm);
+  }
+
+  @media (max-width: 1023px) {
+    & .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & .sessions,
+    & .tickets {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    & .nav {
+      gap: var(--space-sm);
+      min-height: 64px;
+    }
+
+    & .nav-links,
+    & .nav-cta {
+      display: none;
+    }
+
+    /* 导航只剩标题、退出全屏与菜单，后两者靠右；菜单图标贴齐版心右缘 */
+    & .ui-fullscreen-exit {
+      margin-left: auto;
+    }
+
+    & .menu {
+      display: block;
+    }
+
+    & .ui-menu-trigger {
+      padding-inline-end: 0;
+    }
+
+    /* 海报改为上下叠压：叠印图形占顶部一条，文案从图形下方开始，互不压字 */
+    & .poster {
+      min-height: 0;
+      padding: 188px var(--space-lg) calc(var(--space-lg) * 2);
+      box-shadow:
+        4px 4px 0 0 var(--color-spot-pink),
+        8px 8px 0 0 var(--color-spot-blue);
+    }
+
+    & .ink-pink {
+      top: -44px;
+      right: -36px;
+      width: 216px;
+    }
+
+    & .ink-blue {
+      top: 64px;
+      right: 72px;
+      width: 104px;
+      translate: 6px -4px;
+    }
+
+    /* 网点带也收进顶部图形区，且向下渐隐，不压下方文案 */
+    & .halftone {
+      top: 0;
+      bottom: auto;
+      height: 188px;
+      mask-image: linear-gradient(var(--color-border), transparent 70%);
+    }
+
+    & .poster-copy h1 {
+      text-shadow: 2px 2px 0 var(--color-spot-pink);
+    }
+
+    /* 场次表收成三列：地点让给时间、活动、名额 */
+    & .sessions-table .ui-table tr > :nth-child(3) {
+      display: none;
+    }
+
+    & .sessions-table .ui-table th,
+    & .sessions-table .ui-table td {
+      padding-inline: var(--space-sm);
+    }
+
+    & .block {
+      padding-block: var(--space-xl);
+    }
+
+    & .block-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    & .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .tickets {
+      padding: var(--space-lg);
+    }
+
+    & .colophon {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+
+    & .actions .ui-btn,
+    & .tickets .ui-btn {
+      width: 100%;
+    }
+  }
+}
