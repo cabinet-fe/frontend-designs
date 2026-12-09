@@ -1,0 +1,42 @@
+# 把展示站发布到 GitHub Pages：<https://cabinet-fe.github.io/frontend-designs/>
+name: 部署展示站
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只有一个部署在进行：正在跑的不打断，排队时只留最新的一个
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v7
+      - name: 配置 Pages
+        uses: actions/configure-pages@v6
+      - name: 安装 Bun
+        uses: oven-sh/setup-bun@v2
+      - name: 安装依赖
+        run: bun install --frozen-lockfile
+      - name: 构建
+        run: bun run build
+      - name: 上传产物
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - name: 部署
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -19,9 +19,14 @@ bun run check    # 校验所有风格：文件齐全、必需 token 齐全、关
 bun run build
 ```
 
+## 部署
+
+推到 `main` 后由 GitHub Actions 自动发布到 GitHub Pages：<https://cabinet-fe.github.io/frontend-designs/>，流程写在 `.github/workflows/pages.yml`。站点在子路径下，所以 `vite.config.ts` 里把 `base` 设成了 `/frontend-designs/`，本地 `bun run dev` 的地址也带这一段。
+
 ## 目录
 
 ```
+.github/workflows/pages.yml   部署到 GitHub Pages
 styles/<slug>/   一套风格
   DESIGN.md      token + 规则；order 决定风格选择器里的顺序
   example.tsx    成品示例，默认导出页面组件，根元素带 data-surface 与 data-style="<slug>"
