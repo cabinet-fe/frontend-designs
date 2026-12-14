@@ -59,6 +59,8 @@ const darkColors = `color:
   accent-soft: '#2B2415'
   on-accent-soft: '#F0D497'
   success: '#4EA874'
+  warning: '#E7AB56'
+  info: '#84ACDF'
   danger: '#E35B52'
   danger-soft: '#3A1715'
   on-danger-soft: '#F7B7B2'
@@ -82,6 +84,8 @@ const lightColors = `color:
   accent-soft: '#FBEED2'
   on-accent-soft: '#6A4A05'
   success: '#2F7A4D'
+  warning: '#88580E'
+  info: '#345489'
   danger: '#B02A20'
   danger-soft: '#FBE5E2'
   on-danger-soft: '#7A1B13'
@@ -89,9 +93,9 @@ const lightColors = `color:
   on-inverse: '#FAFAF8'`
 
 const design = `---
-name: ${name}
-en: ${en}
-summary: ${summary}
+name: ${JSON.stringify(name)}
+en: ${JSON.stringify(en)}
+summary: ${JSON.stringify(summary)}
 theme: ${theme}
 order: ${order}
 dial:
@@ -130,7 +134,7 @@ border:
   width: 1px
 control:
   height: 44px
-  height-sm: 36px
+  height-sm: 44px
   padding-x: 20px
   press: scale(0.98)
   focus-width: 2px
@@ -184,202 +188,44 @@ Hero 的固定站位、标题写几句、行动号召放几个。版心宽度、
 `
 
 const example = `import './example.css'
-import { Button, Card, Chip, Field, FullscreenExit } from '../../src/ui'
-
-const LINKS = [
-  { href: '#features', label: '功能' },
-  { href: '#cta', label: '联系' },
-]
+import { FullscreenExit } from '../../src/ui'
 
 export default function Example() {
   return (
     <article data-surface data-style="${slug}">
-      <header className="nav-wrap">
-        <nav className="nav wrap">
-          <a className="brand" href="#">
-            品牌名
-          </a>
-          <ul className="nav-links">
-            {LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <a href={href}>{label}</a>
-              </li>
-            ))}
-          </ul>
-          <Button href="#cta" small>
-            主操作
-          </Button>
-          <FullscreenExit />
-        </nav>
-      </header>
-
-      <main>
-        <section className="hero wrap">
-          <p className="eyebrow">一句话眉标</p>
-          <h1>用一句话说清这是什么。</h1>
-          <p className="t-lede">导语：再补一句它替谁省了什么事。</p>
-          <Button href="#cta">主操作</Button>
-        </section>
-
-        <section className="features wrap" id="features">
-          <h2>三个理由。</h2>
-          <div className="features-grid">
-            {['第一条', '第二条', '第三条'].map((title) => (
-              <Card key={title} className="feature">
-                <h3>{title}</h3>
-                <p className="t-caption">这里写一句具体的说明，不用套话。</p>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="cta wrap" id="cta">
-          <div className="cta-card">
-            <h2>最后一句。</h2>
-            <p>想要的人留下称呼。</p>
-            <form className="cta-form" onSubmit={(event) => event.preventDefault()}>
-              <Field label="称呼" placeholder="怎么称呼你" />
-              <Button type="submit">提交</Button>
-            </form>
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer wrap">
-        <span>© 2026 品牌名</span>
-        <Chip>占位标签</Chip>
-      </footer>
+      <nav>
+        <span className="t-label">{${JSON.stringify(en)}}</span>
+        <FullscreenExit />
+      </nav>
+      <section>
+        <h1>{${JSON.stringify(name)}}</h1>
+        <p className="t-lede">{${JSON.stringify(summary)}}</p>
+      </section>
     </article>
   )
 }
 `
 
-const css = `/*
- * ${name} · 成品示例
- * 只写这个页面专属的版式与插画；按钮、标签、卡片、输入框等基础组件在 src/ui 里。
- * 规则嵌套在 [data-style='${slug}'] 下，与其它风格隔离；
- * 颜色、字体、间距、动效全部取自 DESIGN.md 派生的 CSS 变量。
- */
-[data-style='${slug}'] {
-  --gutter: clamp(20px, 4vw, 64px);
+const css = `[data-style='${slug}'] {
+  container-type: inline-size;
 
-  & .wrap {
-    width: min(100% - 2 * var(--gutter), 1120px);
+  & > nav, & > section {
+    width: min(100% - 2 * var(--space-md), 1120px);
     margin-inline: auto;
   }
 
-  & .eyebrow {
-    color: var(--color-text-muted);
-    font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--type-label-font);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  /* 导航 */
-  & .nav-wrap {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--color-bg);
-    border-bottom: var(--border-width) solid var(--color-border);
-  }
-
-  & .nav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xl);
-    height: 72px;
-  }
-
-  & .brand {
-    font: var(--type-h3-weight) 22px / 1 var(--type-display-font);
-  }
-
-  & .nav-links {
-    display: flex;
-    gap: var(--space-lg);
-    margin-inline: auto;
-    font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
-  }
-
-  & .nav-links a {
-    color: var(--color-text-muted);
-  }
-
-  /* Hero */
-  & .hero {
-    display: grid;
-    gap: var(--space-lg);
-    justify-items: start;
-    padding-block: var(--space-2xl);
-  }
-
-  & .hero h1 {
-    max-width: 16em;
-  }
-
-  & .hero .t-lede {
-    max-width: 34em;
-    color: var(--color-text-muted);
-  }
-
-  /* 功能 */
-  & .features {
-    display: grid;
-    gap: var(--space-xl);
-    padding-block: var(--space-2xl);
-  }
-
-  & .features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-lg);
-  }
-
-  & .feature {
-    display: grid;
-    gap: var(--space-sm);
-    padding: var(--space-lg);
-  }
-
-  /* 行动区 */
-  & .cta {
-    padding-block: var(--space-2xl);
-  }
-
-  & .cta-card {
-    display: grid;
-    gap: var(--space-lg);
-    padding: var(--space-xl);
-    background: var(--color-primary-soft);
-    border-radius: var(--radius-card);
-  }
-
-  & .cta-form {
-    display: grid;
-    gap: var(--space-md);
-    max-width: 420px;
-  }
-
-  /* 页脚 */
-  & .footer {
+  & > nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
-    padding-block: var(--space-xl);
-    border-top: var(--border-width) solid var(--color-border);
-    color: var(--color-text-muted);
+    min-height: 72px;
+    border-bottom: var(--border-width) solid var(--color-border);
   }
 
-  @media (max-width: 767px) {
-    & .nav-links {
-      display: none;
-    }
-
-    & .features-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  & > section {
+    display: grid;
+    gap: var(--space-md);
+    padding-block: var(--space-2xl);
   }
 }
 `
@@ -395,6 +241,6 @@ console.log(
     `1. 改 styles/${slug}/DESIGN.md 的 token 与规则`,
     `2. 要字体时：bun add @fontsource-variable/xxx，再新建 styles/${slug}/fonts.ts import 它（可选文件）`,
     `3. 改 styles/${slug}/example.tsx 与 example.css 搭成品示例`,
-    '4. bun run check',
+    `4. bun run check ${slug}，通过后执行 bun run design ${slug} 检查交付稿`,
   ].join('\n'),
 )

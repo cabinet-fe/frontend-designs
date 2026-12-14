@@ -11,7 +11,12 @@
 - 气质、配色、字体、版式、动效只能从这套风格自己的概念推出来。
 - 不要打开 `styles/` 下别的风格抄 token、抄规则、抄示例结构；`styles/*` 只用来确认「文件长什么样」这类机械事实。
 - 机制问题读 `README.md`、`scripts/`、`src/`，不要靠别的风格反推。
-- 先看风格选择器里的名称与定位，确保新风格和已有的十几套拉开距离。
+- 用 `bun run design` 查看选择器中的名称和定位，确保新风格与已有风格拉开距离。
+
+## 交付风格
+
+- 有文件访问权限的 Agent 先读 `bun run design <slug> brief`，通过 `bun run design <slug> css` 直接导出变量。纯聊天交付用默认的 `bun run design <slug>`。第 5、8、9 节会自动进入交付稿。
+- 对接 Ultra UI 用 `bun run design <slug> ultra`，按 `series` 选基座并只传 `overrides`，核对字体与状态色。详细用法见 README。不要手改 `dist/`。
 
 ## 风格样板是固定模板，不要自己写
 
@@ -30,7 +35,7 @@
 2. 改 `styles/<slug>/DESIGN.md`：front matter 的 token（声明 `theme: light|dark`，必需键见 `src/tokens.ts` 的 `REQUIRED`，展示顺序写 `order`）+ 九节规则正文（不要留占位提纲）。
 3. 搭 `styles/<slug>/example.tsx` / `example.css`：页面用 `src/ui` 的基础组件（Button Field Check Switch Card Chip Alert Toast Avatar Table Progress Skeleton Nav Tabs Empty Menu FullscreenExit）；专属样式全部嵌套在 `[data-style='<slug>']` 下，只取 CSS 变量；根元素必须同时带 `data-surface` 与 `data-style="<slug>"`，并在顶部导航融入 `<FullscreenExit />`。
 4. 要字体：`bun add @fontsource-variable/xxx`，再写 `styles/<slug>/fonts.ts` import 它（不依赖字体 CDN）。
-5. `bun run check` 与 `bun run build` 都要过。
+5. 迭代时用 `bun run check <slug>`，交付前 `bun run check` 与 `bun run build` 都要过。
 
 ## 交付前自检
 

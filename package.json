@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build --logLevel warn && bun scripts/design.ts --build",
     "preview": "vite preview",
     "check": "bun scripts/check.ts",
+    "design": "bun scripts/design.ts",
     "new": "bun scripts/new.ts"
   },
   "dependencies": {

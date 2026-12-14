@@ -1,19 +1,13 @@
-import type { ComponentType } from 'react'
-import { cssVars, parseDesign, type DesignTokens } from './tokens'
+import { lazy, type ComponentType } from 'react'
+import { readStyle } from './delivery'
 
 const docs = import.meta.glob<string>('../styles/*/DESIGN.md', { query: '?raw', import: 'default', eager: true })
-// 成品示例自己 import 专属的 example.css，这里只收组件
-const examples = import.meta.glob<ComponentType>('../styles/*/example.tsx', { import: 'default', eager: true })
-// 字体包：styles/<slug>/fonts.ts 是可选文件，写了就在这里自动载入，示例不用自己 import
-const fontPacks = import.meta.glob('../styles/*/fonts.ts', { eager: true })
-void fontPacks
+// 切换时才加载对应示例和字体样式，目录与复制功能无需等待它们。
+const examples = import.meta.glob<{ default: ComponentType }>('../styles/*/example.tsx')
+const fontPacks = import.meta.glob('../styles/*/fonts.ts')
+const fonts = import.meta.glob<string>('../styles/*/fonts.ts', { query: '?raw', import: 'default', eager: true })
 
-export interface Style {
-  slug: string
-  meta: DesignTokens
-  raw: string
-  /** 由 DESIGN.md 的 front matter 拍平而来，挂在整页根节点上 */
-  vars: Record<string, string>
+export interface Style extends ReturnType<typeof readStyle> {
   /** 成品示例，根元素带 data-surface 与 data-style="<slug>" */
   Example: ComponentType
 }
@@ -22,13 +16,13 @@ export interface Style {
 export const styles: Style[] = Object.entries(docs)
   .map(([path, raw]) => {
     const slug = path.split('/').at(-2)!
-    const meta = parseDesign(raw)
+    const fontPath = `../styles/${slug}/fonts.ts`
     return {
-      slug,
-      meta,
-      raw,
-      vars: cssVars(meta),
-      Example: examples[`../styles/${slug}/example.tsx`],
+      ...readStyle(slug, raw, fonts[fontPath]),
+      Example: lazy(async () => {
+        const [example] = await Promise.all([examples[`../styles/${slug}/example.tsx`](), fontPacks[fontPath]?.()])
+        return example
+      }),
     }
   })
   .sort((a, b) => (a.meta.order ?? Infinity) - (b.meta.order ?? Infinity) || a.slug.localeCompare(b.slug))

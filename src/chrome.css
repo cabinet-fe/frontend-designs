@@ -167,14 +167,70 @@ body {
   padding-top: var(--space-md);
 }
 
-.shell-doc summary {
+.shell-export {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm);
+}
+
+.shell-path {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  text-align: left;
   color: var(--color-text-muted);
   font: var(--type-label-weight) var(--type-label-size) / 1.4 var(--font-body);
-  cursor: pointer;
+}
+
+.shell-path::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+.shell-path[aria-expanded='true']::before {
+  transform: rotate(45deg);
+}
+
+.shell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.shell-actions .shell-btn {
+  flex: auto;
+  padding-inline: var(--space-md);
+}
+
+.shell-actions .shell-btn:first-child {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: transparent;
+}
+
+@media (max-width: 580px) {
+  .shell-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shell-actions .shell-btn {
+    padding-inline: var(--space-xs);
+  }
+
+  .shell-actions .shell-btn:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .shell-doc pre {
@@ -219,6 +275,8 @@ body {
 .shell-picker[data-surface] {
   position: fixed;
   left: 50%;
+  width: max-content;
+  max-width: 92vw;
   bottom: max(var(--space-md), env(safe-area-inset-bottom));
   z-index: 1100;
   display: grid;
@@ -302,6 +360,7 @@ body {
 }
 
 .shell-picker-mode {
+  white-space: nowrap;
   padding: 2px 8px;
   border-radius: var(--radius-control);
   background: var(--color-surface-strong);

@@ -1,4 +1,5 @@
 import {
+  Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -10,6 +11,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { styles, type Style } from './registry'
+import { deliver, type Format } from './delivery'
 import { Board } from './specimen/Board'
 import type { ThemeMode } from './tokens'
 import { FullscreenProvider } from './ui'
@@ -114,7 +116,9 @@ export default function App() {
           }
         >
           <div className="shell-panel">
-            <Preview style={style} />
+            <Suspense fallback={null}>
+              <Preview style={style} />
+            </Suspense>
           </div>
         </Block>
       </main>
@@ -171,46 +175,44 @@ function Description({ style }: { style: Style }) {
   )
 }
 
-/** DESIGN.md 原文：默认收起，要交给别人时一键复制 */
+const COPY_LABELS = {
+  agent: '复制给 Agent',
+  ultra: '复制 Ultra UI',
+  css: '复制 CSS',
+  json: '复制 JSON',
+  full: '复制全文',
+} satisfies Record<Exclude<Format, 'brief'>, string>
+
 function DesignDoc({ style }: { style: Style }) {
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
-  const timerRef = useRef<number | null>(null)
-
+  const [expanded, setExpanded] = useState(false)
+  const [result, setResult] = useState<{ format: Format; ok: boolean }>()
   useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
-    }
-  }, [])
+    if (!result) return
+    const timer = window.setTimeout(() => setResult(undefined), 2000)
+    return () => window.clearTimeout(timer)
+  }, [result])
 
-  const copy = async () => {
-    const ok = await copyToClipboard(style.raw)
-    setCopyState(ok ? 'copied' : 'failed')
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current)
-    timerRef.current = window.setTimeout(() => {
-      setCopyState('idle')
-      timerRef.current = null
-    }, 2000)
+  async function copy(format: Format) {
+    const ok = await copyToClipboard(deliver(style, format))
+    setResult({ format, ok })
   }
 
   return (
-    <details className="shell-doc">
-      <summary>
-        <span>{`styles/${style.slug}/DESIGN.md`}</span>
-        {/* 复制不该顺带把折叠面板开合一次 */}
-        <button
-          type="button"
-          className="shell-btn"
-          onClick={(event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            void copy()
-          }}
-        >
-          {copyState === 'copied' ? '已复制' : copyState === 'failed' ? '复制失败' : '复制全文'}
+    <div className="shell-doc">
+      <div className="shell-export">
+        <button className="shell-path" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {`styles/${style.slug}/DESIGN.md`}
         </button>
-      </summary>
-      <pre>{style.raw}</pre>
-    </details>
+        <div className="shell-actions" role="group" aria-label="复制风格">
+          {(Object.keys(COPY_LABELS) as (keyof typeof COPY_LABELS)[]).map((format) => (
+            <button key={format} type="button" className="shell-btn" aria-live="polite" onClick={() => copy(format)}>
+              {result?.format === format ? (result.ok ? '已复制' : '复制失败') : COPY_LABELS[format]}
+            </button>
+          ))}
+        </div>
+      </div>
+      {expanded && <pre>{style.raw}</pre>}
+    </div>
   )
 }
 
@@ -386,7 +388,9 @@ function Fullscreen({ style, onClose }: { style: Style; onClose: () => void }) {
       onClick={onAnchorClick}
     >
       <FullscreenProvider onExit={onClose}>
-        <Example />
+        <Suspense fallback={null}>
+          <Example />
+        </Suspense>
       </FullscreenProvider>
     </div>,
     document.body,
