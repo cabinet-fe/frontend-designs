@@ -36,7 +36,7 @@ color:
   jade-ink: '#45514B'
   jade-gold: '#C49A45'
 font:
-  display: "'Cormorant Garamond Variable', 'Shippori Mincho B1', 'Noto Serif SC Variable', serif"
+  display: "'Cormorant Garamond Variable', 'Noto Serif SC Variable', 'Songti SC', serif"
   body: "'Lora Variable', 'Noto Serif SC Variable', 'Songti SC', serif"
   label: "'Newsreader Variable', 'Noto Serif SC Variable', serif"
 type:
@@ -161,7 +161,7 @@ motion:
 
 全衬线馆藏级混排体系，以古雅西文衬线与宋明体中文衬托东方玉石的静谧秩序。
 
-- **展示与标题栈 `font.display`**：`'Cormorant Garamond Variable', 'Shippori Mincho B1', 'Noto Serif SC Variable', serif`。Cormorant Garamond 承担大字西文与序号（`01`–`04`），Shippori Mincho B1 与思源宋体承担中文主标题。`display` 为 `60px / 500 / 1.15`（`tracking: 0.02em`），`h1` 为 `40px / 1.22`，`h2` 为 `28px / 1.3`，`h3` 为 `20px / 1.4`。全角标点开启 `font-feature-settings: 'halt' 1` 收紧，长标题在标点处断行。
+- **展示与标题栈 `font.display`**：`'Cormorant Garamond Variable', 'Noto Serif SC Variable', 'Songti SC', serif`。Cormorant Garamond 承担大字西文与序号（`01`–`04`），思源宋体（`Noto Serif SC Variable`）统一承担全部简体中文主标题，避免日文字库缺字混排。`display` 为 `60px / 500 / 1.15`（`tracking: 0.02em`），`h1` 为 `40px / 1.22`，`h2` 为 `28px / 1.3`，`h3` 为 `20px / 1.4`。全角标点开启 `font-feature-settings: 'halt' 1` 收紧，长标题在标点处断行。
 - **正文与图录注释 `font.body`**：`'Lora Variable', 'Noto Serif SC Variable', 'Songti SC', serif`。`lede` 18px（行高 1.72），`body` 16px（行高 1.8），`caption` 14px（行高 1.65）。正文中矿物比重、折射率等数字开启 `font-variant-numeric: tabular-nums`。
 - **铭牌与标签 `font.label`**：`'Newsreader Variable', 'Noto Serif SC Variable', serif`。`label` 13px / 600 / 0.04em；`label-caps` 11px / 600 / 0.16em，配合斜体拉丁矿物学名（如 *Nephrite*），中文一律不倾斜。
 

@@ -33,18 +33,18 @@ color:
   stripe: '#000000'
   dither: '#8E8E8E'
 font:
-  display: "'Pixelify Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
-  body: "'Silkscreen', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
-  label: "'VT323', 'Noto Sans SC Variable', monospace"
+  display: "'Pixelify Sans Variable', 'Fusion Pixel 12px Proportional SC', sans-serif"
+  body: "'Fusion Pixel 12px Proportional SC', sans-serif"
+  label: "'Fusion Pixel 12px Monospaced SC', monospace"
 type:
-  display: { font: display, size: 48px, weight: 700, line: 52px }
-  h1: { font: display, size: 34px, weight: 700, line: 40px }
-  h2: { font: display, size: 24px, weight: 600, line: 30px }
+  display: { font: display, size: 48px, weight: 700, line: 56px }
+  h1: { font: display, size: 36px, weight: 700, line: 44px }
+  h2: { font: display, size: 24px, weight: 600, line: 32px }
   h3: { font: display, size: 18px, weight: 600, line: 24px }
-  lede: { font: body, size: 17px, weight: 400, line: 28px }
-  body: { font: body, size: 15px, weight: 400, line: 24px }
-  caption: { font: body, size: 13px, weight: 400, line: 20px }
-  label: { font: label, size: 20px, weight: 400, line: 20px }
+  lede: { font: body, size: 16px, weight: 400, line: 28px }
+  body: { font: body, size: 14px, weight: 400, line: 24px }
+  caption: { font: body, size: 12px, weight: 400, line: 20px }
+  label: { font: label, size: 14px, weight: 400, line: 20px }
 space:
   xs: 4px
   sm: 8px
@@ -63,7 +63,7 @@ border:
   width: 2px
 control:
   height: 44px
-  height-sm: 34px
+  height-sm: 44px
   padding-x: 16px
   press: translate(2px, 2px)
   focus-width: 2px
@@ -112,12 +112,11 @@ effect:
 
 ## 3. 字体排印
 
-- 标题用 Pixelify Sans Variable：像素风无衬线，字重 700，负责窗口标题、图标文字与大标题。
-- 正文用 Silkscreen：像素等宽感的小字，行高放宽到 1.6 以保证可读。
-- 标签与菜单用 VT323：终端式像素等宽，字号放到 20px 才清晰，负责菜单栏、状态栏、快捷键。
-- 字阶：display 48 / h1 34 / h2 24 / h3 18；标题行高 1.1，正文 15/24，导语 17/28。
-- 中文落到思源黑体，字号不小于 13px。
-- 禁用：衬线、圆体、任何带抗锯齿柔化感的字体。
+- 标题用 `Pixelify Sans Variable` 配 `Fusion Pixel 12px Proportional SC`（缝合像素 12px 简体比例体）：西文与汉字同为清晰锐利的像素字形，避免平滑现代黑体混入点阵桌面。
+- 正文用 `Fusion Pixel 12px Proportional SC`：覆盖完整简体中文与拉丁字符，14px/24px 行高宽松易读，不再出现全大写西文像素体配平滑黑体的割裂感。
+- 标签与菜单用 `Fusion Pixel 12px Monospaced SC`（缝合像素 12px 等宽体）：14px 即可清晰锐利，负责菜单栏、状态栏、按钮、表头与版本号，中英文比例自然统一。
+- 字阶：display 48 / h1 36 / h2 24 / h3 18；导语 16/28，正文 14/24，说明 12/20，标签 14/20。
+- 禁用：衬线、圆体、任何带抗锯齿柔化感的现代黑体。
 
 ## 4. 组件规范
 

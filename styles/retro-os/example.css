@@ -256,9 +256,9 @@
     border: var(--border-width) solid var(--color-border);
     color: var(--color-text);
     font-family: var(--font-label);
-    font-size: 18px;
+    font-size: 12px;
     height: auto;
-    padding: 0 6px;
+    padding: 2px 6px;
   }
 
   /* 更新日志 */
@@ -302,7 +302,7 @@
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     font-family: var(--font-label);
-    font-size: 18px;
+    font-size: 12px;
     color: var(--color-text-muted);
   }
 

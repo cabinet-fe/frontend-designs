@@ -37,7 +37,7 @@ color:
   tangerine: '#FF6B2B'
   on-tangerine: '#FFFFFF'
 font:
-  display: "'Syne Variable', 'Bricolage Grotesque Variable', 'Noto Sans SC Variable', sans-serif"
+  display: "'Bricolage Grotesque Variable', 'Noto Sans SC Variable', sans-serif"
   body: "'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
   label: "'IBM Plex Mono', 'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', monospace"
 type:
@@ -164,7 +164,7 @@ motion:
 
 建筑感极强的宽展几何显示字体配工业等宽标签，撑起平面海报的现代感。
 
-- **标题：`font.display`**：拉丁字符与大数字使用 `Syne Variable`（辅以 `Bricolage Grotesque Variable`），中文落在 `Noto Sans SC Variable`。`display` 达到 `70px / 800 / line-height: 0.98 / tracking: -0.03em`，大标题紧致有力，中英双语混排时像海报丝网标题一样成块压下。
+- **标题：`font.display`**：拉丁字符与大数字使用 `Bricolage Grotesque Variable`，中文落在 `Noto Sans SC Variable`。两者字面宽窄比例协调，`display` 达到 `70px / 800 / line-height: 0.98 / tracking: -0.03em`，中英双语混排时像海报丝网标题一样结实成块，不出现极扁宽西文与方正汉字的比例撕裂。
 - **正文：`font.body`**：`Plus Jakarta Sans Variable` 配 `Noto Sans SC Variable`，正文 `16px / 1.65`，导语 `18px / 1.6`，兼顾几何利落感与长阅读清晰度。
 - **标签与编码：`font.label`**：`IBM Plex Mono`（500 / 700）负责全部按钮、日期码、票号、声压指数与舞台编号；配合 `font-variant-numeric: tabular-nums` 让时间与编码严丝合缝对齐。`label-caps` 采用 `11px / 700 / tracking: 0.14em` 全大写等宽呈现。
 

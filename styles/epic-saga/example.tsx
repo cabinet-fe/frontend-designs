@@ -77,21 +77,21 @@ const ERAS: EraChronicle[] = [
 
 const HERO_LEGENDS = [
   {
-    rank: 'LEGEND // 01',
+    rank: 'LEGEND · I',
     title: '不熄誓剑 · 洛萨安',
     faction: '铁冠守望者',
     deed: '于裂谷关独守石桥三日三夜，剑刃折断仍以断铁旗杆钉死北境门闸，保住三万平民撤入地宫。',
     relic: '断锋玄铁重剑',
   },
   {
-    rank: 'LEGEND // 02',
+    rank: 'LEGEND · II',
     title: '星穹女祭 · 瑟蕾娜',
     faction: '日蚀观星塔',
     deed: '在日蚀最暗的冬至之夜校准十二座青铜日晷，以天火信号指引散失海上的远征舰队返航。',
     relic: '黄金星盘冠冕',
   },
   {
-    rank: 'LEGEND // 03',
+    rank: 'LEGEND · III',
     title: '熔炉统帅 · 巴尔多',
     faction: '赤壁火炮营',
     deed: '征集全境废铁与陨星铜，在七日内铸就九尊巨型守城火炮，击碎围城百日的黑石攻城塔。',
@@ -220,7 +220,7 @@ export default function Example() {
         <section className="section wrap" id="chronicle">
           <header className="sec-head">
             <div>
-              <p className="eyebrow">WAR TABLE // THREE ERAS</p>
+              <p className="eyebrow">WAR TABLE · THREE ERAS</p>
               <h2>三大纪元疆域沙盘</h2>
             </div>
             <p className="t-caption sec-desc">切换历史纪元，查验对应时代的战旗号令、孤城坐标与盟约集结进程。</p>
@@ -274,7 +274,7 @@ export default function Example() {
         <section className="section wrap" id="heroes">
           <header className="sec-head">
             <div>
-              <p className="eyebrow">HALL OF VALOR // LEGENDS</p>
+              <p className="eyebrow">HALL OF VALOR · LEGENDS</p>
               <h2>铁石英雄谱与传世圣物</h2>
             </div>
             <p className="t-caption sec-desc">凡于长夜中挺身而出者，其名与所持圣物皆铭刻于圣殿黑石柱廊。</p>
@@ -304,7 +304,7 @@ export default function Example() {
         <section className="section wrap" id="battles">
           <header className="sec-head">
             <div>
-              <p className="eyebrow">CHRONICLES // ARCHIVE</p>
+              <p className="eyebrow">CHRONICLES · ARCHIVE</p>
               <h2>诸王战役编年简表</h2>
             </div>
             <p className="t-caption sec-desc">记录决定北境与圣殿命运的四次关键会战。</p>
@@ -321,7 +321,7 @@ export default function Example() {
         <section className="section wrap" id="premiere">
           <div className="premiere-grid">
             <div className="premiere-copy">
-              <p className="eyebrow">IMPERIAL PREMIERE // INVITATION</p>
+              <p className="eyebrow">IMPERIAL PREMIERE · INVITATION</p>
               <h2>签发你的午夜首映火漆令</h2>
               <p className="t-lede premiere-lede">
                 全球同步点映仅于零点钟声敲响时开启。输入受邀人名讳，即刻铸造编号烫金火漆观影凭证。

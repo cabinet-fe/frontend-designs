@@ -245,19 +245,19 @@
   }
 
   & .hero-copy > * {
-    animation: cold-solitude-emerge 840ms var(--motion-ease) both;
+    animation: cold-solitude-emerge 360ms var(--motion-ease) both;
   }
 
   & .hero-copy > :nth-child(2) {
-    animation-delay: 100ms;
+    animation-delay: 40ms;
   }
 
   & .hero-copy > :nth-child(3) {
-    animation-delay: 200ms;
+    animation-delay: 80ms;
   }
 
   & .hero-copy > :nth-child(4) {
-    animation-delay: 300ms;
+    animation-delay: 120ms;
   }
 
   & .hero-title-group {
@@ -292,7 +292,7 @@
     display: grid;
     gap: var(--space-md);
     min-width: 0;
-    animation: cold-solitude-emerge 960ms var(--motion-ease) 160ms both;
+    animation: cold-solitude-emerge 420ms var(--motion-ease) 60ms both;
   }
 
   & .aperture-mat {
@@ -474,8 +474,8 @@
   & .aperture-hud-top,
   & .aperture-hud-bottom {
     position: absolute;
-    left: 24px;
-    right: 24px;
+    left: 22px;
+    right: 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -484,16 +484,22 @@
     font: var(--type-label-caps-weight) var(--type-label-caps-size) / 1 var(--type-label-caps-font);
     letter-spacing: var(--type-label-caps-tracking);
     font-variant-numeric: tabular-nums;
+  }
+
+  & .aperture-hud-top > span,
+  & .aperture-hud-bottom > span {
+    padding: 4px 8px;
+    background: color-mix(in srgb, var(--color-void-deep) 68%, transparent);
     color: var(--color-surface);
-    text-shadow: 0 1px 4px color-mix(in srgb, var(--color-void-deep) 55%, transparent);
+    backdrop-filter: blur(4px);
   }
 
   & .aperture-hud-top {
-    top: 22px;
+    top: 20px;
   }
 
   & .aperture-hud-bottom {
-    bottom: 22px;
+    bottom: 20px;
   }
 
   /* 光影时刻交互控制条 */

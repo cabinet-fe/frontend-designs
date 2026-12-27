@@ -37,7 +37,7 @@ color:
   dusk-beam: '#F8D9C6'
   dusk-shade: '#E0BA9F'
 font:
-  display: "'Instrument Serif', 'Newsreader Variable', 'Noto Serif SC Variable', serif"
+  display: "'Instrument Serif', 'Noto Serif SC Variable', serif"
   body: "'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
   label: "'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
 type:
@@ -163,7 +163,7 @@ motion:
 
 以出版物级衬线撑起情绪高度，用干净人文无衬线承接长文与界面交互。
 
-- **展示与标题（`font.display`）**：`'Instrument Serif', 'Newsreader Variable', 'Noto Serif SC Variable', serif`。`Instrument Serif` 的修长笔势与斜体（400 italic）负责西文刊头与时刻数字，中文自然落入思源宋体（400 字重，绝不加粗）。
+- **展示与标题（`font.display`）**：`'Instrument Serif', 'Noto Serif SC Variable', serif`。`Instrument Serif` 的修长笔势与斜体（400 italic）负责西文刊头与时刻数字，中文自然落入思源宋体（400 字重，绝不加粗）。
 - **正文（`font.body`）**：`'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`。16px 字号搭配 `1.7` 宽裕行高，单行中文控制在 28–36 字以内。
 - **界面与标签（`font.label`）**：同族无衬线，13px / 500 / `0.04em` 字距用于操作按钮与标签；眉标用 `type.label-caps`（11px / 600 / `0.14em`）。
 - **数字排版**：计时器、日期与时刻编号统一开启 `font-variant-numeric: tabular-nums`，确保秒数跳动时不发生左右位移。

@@ -49,9 +49,9 @@ const FILMS: FilmSpec[] = [
   {
     id: 'harbor',
     index: 'REEL 01',
-    tab: '01 雾港回声',
-    title: '雾港回声',
-    en: 'Echoes of the Fog Harbor',
+    tab: '01 夜潮回声',
+    title: '夜潮回声',
+    en: 'Echoes of the Night Tide',
     year: '2026',
     runtime: '118 MIN',
     format: '70MM 5-PERF',
@@ -116,10 +116,10 @@ const FILMS: FilmSpec[] = [
 
 const SCHEDULE_HEAD = ['映期', '片名', '拷贝制式', '映厅', '状态']
 const SCHEDULE_BODY = [
-  ['周三 19:30', '雾港回声 · Echoes of the Fog Harbor', '70MM 5-PERF', 'SALLE 07', '余 19 席'],
+  ['周三 19:30', '夜潮回声 · Echoes of the Night Tide', '70MM 5-PERF', 'SALLE 07', '余 19 席'],
   ['周三 21:45', '钠灯公路 · Sodium Highway', '2.39:1 SCOPE', 'SALLE 07', '余 11 席'],
   ['周四 20:00', '冬日暗室 · Winter Darkroom', '35MM SCOPE', 'SALLE 03', '余 27 席'],
-  ['周五 19:30', '雾港回声（主创映后谈）', '70MM 5-PERF', 'SALLE 07', '少量余席'],
+  ['周五 19:30', '夜潮回声（主创映后谈）', '70MM 5-PERF', 'SALLE 07', '少量余席'],
   ['周六 22:30', '午夜宽幕联映：钠灯公路 + 映前短片', '2.39:1 SCOPE', 'SALLE 07', '开放预订'],
 ]
 
@@ -206,8 +206,8 @@ function Hero({ onSelectPremiere }: { onSelectPremiere: () => void }) {
       <div className="hero-grid">
         <div className="hero-editorial">
           <p className="eyebrow">开幕胶片首映 · SALLE 07</p>
-          <h1 className="hero-title">雾港回声</h1>
-          <p className="hero-en">Echoes of the Fog Harbor</p>
+          <h1 className="hero-title">夜潮回声</h1>
+          <p className="hero-en">Echoes of the Night Tide</p>
           <p className="hero-lede">
             场灯渐熄，深黑绒幕退至视野之外。第七映厅冬季 70mm 宽银幕季以三部实景胶片夜戏启幕，在钨丝炽橙与冰青寒影之间重逢影院暗场。
           </p>

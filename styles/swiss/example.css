@@ -19,10 +19,11 @@
 
   & .ui-switch {
     width: 44px;
-    height: 24px;
+    height: 44px;
   }
 
   & .ui-switch-track {
+    inset: 10px 0;
     border: var(--border-width) solid var(--color-ink-line);
     background: var(--color-surface);
   }
@@ -147,6 +148,7 @@
   & .brand-name {
     font: var(--type-h3-weight) var(--type-h3-size) / 1 var(--type-h3-font);
     letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
   & .brand-sub {
@@ -823,7 +825,8 @@
   & .foot-col a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
     color: var(--color-text-muted);
     text-decoration: none;
     transition: color var(--motion-fast) var(--motion-ease);
@@ -915,6 +918,10 @@
 
     & .grid-overlay-col:nth-child(n + 5) {
       display: none;
+    }
+
+    & .nav {
+      gap: var(--space-sm);
     }
 
     & .grid-toggle {

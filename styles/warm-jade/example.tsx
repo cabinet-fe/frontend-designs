@@ -331,8 +331,14 @@ function CraftPlate({ type }: { type: 'light' | 'grid' | 'grit' | 'patina' }) {
       <div className="craft-plate-inner">
         {type === 'light' && (
           <>
+            <div className="plate-stone" />
             <div className="plate-beam" />
-            <div className="plate-ruler" />
+            <div className="plate-callout">侧光透照 · 云絮交织度 94%</div>
+            <div className="plate-ruler">
+              <span>0 mm</span>
+              <span>15 mm</span>
+              <span>30 mm</span>
+            </div>
           </>
         )}
         {type === 'grid' && (

@@ -116,7 +116,7 @@
   /* Hero 非对称双栏 */
   & .hero {
     display: grid;
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(var(--space-xl), 4vw, var(--space-2xl));
     align-items: center;
     padding-block: clamp(var(--space-xl), 5vw, var(--space-2xl)) var(--section);
@@ -126,6 +126,7 @@
     display: grid;
     gap: var(--space-lg);
     justify-items: start;
+    min-width: 0;
   }
 
   & .hero-copy > * {
@@ -171,6 +172,7 @@
     --glow-tint: var(--color-accent-soft);
 
     position: relative;
+    min-width: 0;
     overflow: hidden;
     padding: clamp(var(--space-lg), 3.6vw, var(--space-2xl));
     border-radius: var(--radius-xl);
@@ -247,6 +249,8 @@
     position: relative;
     z-index: 1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
     gap: var(--space-lg);
     padding: clamp(var(--space-lg), 3vw, var(--space-xl));
     background: color-mix(in srgb, var(--color-surface) 95%, transparent);
@@ -254,6 +258,8 @@
   }
 
   & .desk-tabs {
+    min-width: 0;
+    max-width: 100%;
     gap: var(--space-md);
     overflow-x: auto;
     scrollbar-width: none;
@@ -676,16 +682,16 @@
     }
 
     & .hero {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-xl);
     }
 
     & .editorial {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     & .footer {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
     }
   }

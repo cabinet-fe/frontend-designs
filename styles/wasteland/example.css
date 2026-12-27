@@ -172,6 +172,7 @@
     font: 700 22px / 1 var(--font-display);
     letter-spacing: 0.06em;
     color: var(--color-text);
+    white-space: nowrap;
   }
 
   & .brand-sub {
@@ -1038,6 +1039,14 @@
 
     & .bench-grid {
       grid-template-columns: 1fr;
+    }
+
+    & .nav {
+      gap: var(--space-sm);
+    }
+
+    & .brand-word {
+      font-size: 18px;
     }
 
     & .brand-sub {

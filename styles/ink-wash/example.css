@@ -141,6 +141,8 @@
   & .nav-links a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     padding-inline: var(--space-xs);
     color: var(--color-text-muted);
@@ -914,6 +916,8 @@
   & .footer-links a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
     letter-spacing: var(--type-label-tracking);

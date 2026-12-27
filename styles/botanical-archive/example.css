@@ -102,13 +102,38 @@
     stroke-linejoin: round;
   }
 
-  & .plate .vein {
-    stroke: var(--color-ochre);
+  & .plate .frame-rule {
+    stroke: var(--color-border);
+    stroke-width: 1;
   }
 
-  & .plate .flower {
-    fill: var(--color-primary-soft);
+  & .plate .tint,
+  & .drawing .tint {
+    fill: color-mix(in srgb, var(--color-primary-soft) 55%, transparent);
+    stroke: none;
+  }
+
+  & .plate .vein,
+  & .drawing .vein {
+    stroke: var(--color-ochre);
+    stroke-width: 0.85;
+  }
+
+  & .plate .flower,
+  & .drawing .flower {
+    fill: color-mix(in srgb, var(--color-accent-soft) 72%, var(--color-primary-soft));
     stroke: var(--color-olive);
+  }
+
+  & .plate .scale-bar {
+    stroke: var(--color-text-faint);
+    stroke-width: 1;
+  }
+
+  & .plate .plate-id {
+    fill: var(--color-text-faint);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
   }
 
   & .plate .leader {
@@ -521,6 +546,11 @@
 
     & .plate-frame {
       width: 100%;
+    }
+
+    & .hero-copy h1 {
+      font-size: clamp(2rem, 8.2vw, 2.35rem);
+      line-height: 1.24;
     }
 
     & .block-head {

@@ -1,7 +1,5 @@
 // 复古桌面用到的字体包，自托管，不依赖字体 CDN
-// Pixelify Sans 负责像素标题，Silkscreen 负责像素正文，VT323 负责等宽的菜单栏与状态栏
+// Pixelify Sans 负责西文像素大标题，缝合像素 12px SC 比例/等宽体统一承接简中与等宽标签
 import '@fontsource-variable/pixelify-sans'
-import '@fontsource/silkscreen/400.css'
-import '@fontsource/silkscreen/700.css'
-import '@fontsource/vt323/400.css'
-import '@fontsource-variable/noto-sans-sc'
+import '@fontsource/fusion-pixel-12px-proportional-sc'
+import '@fontsource/fusion-pixel-12px-monospaced-sc'

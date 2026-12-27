@@ -187,7 +187,11 @@ export default function Example() {
           <div className="hero-inner wrap">
             <div className="hero-copy">
               <p className="eyebrow">OPTICAL SPATIAL SYSTEM · LUMO 02</p>
-              <h1>让光退到玻璃后面。</h1>
+              <h1>
+                让光退到
+                <br />
+                玻璃后面。
+              </h1>
               <p className="lede">
                 柔光 Lumo 将空间照明收束为一块安静的光学亚克力切片。没有裸露灯珠，只有经过三层漫射的均匀柔雾与精准色温。
               </p>

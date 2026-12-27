@@ -135,6 +135,8 @@
   & .nav-links a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     color: var(--color-text-muted);
     transition: color var(--motion-fast) var(--motion-ease);
@@ -184,28 +186,28 @@
   }
 
   & .hero-copy > * {
-    animation: frosted-acrylic-rise var(--motion-slow) var(--motion-ease) both;
+    animation: frosted-acrylic-rise var(--motion-base) var(--motion-ease) both;
   }
 
   & .hero-copy > :nth-child(2) {
-    animation-delay: 70ms;
+    animation-delay: 40ms;
   }
 
   & .hero-copy > :nth-child(3) {
-    animation-delay: 140ms;
+    animation-delay: 80ms;
   }
 
   & .hero-copy > :nth-child(4) {
-    animation-delay: 210ms;
+    animation-delay: 120ms;
   }
 
   & .hero-copy > :nth-child(5) {
-    animation-delay: 280ms;
+    animation-delay: 160ms;
   }
 
   & .hero h1 {
-    font-size: clamp(2.5rem, 4.6vw, var(--type-display-size));
-    line-height: var(--type-display-line);
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.12;
     letter-spacing: var(--type-display-tracking);
   }
 
@@ -243,11 +245,12 @@
     background: var(--color-success);
   }
 
-  /* 双层错落控制台 */
+  /* 双层错落控制台：非对称错位排布，确保前方读数切面不遮挡主面板底部开关 */
   & .hero-console {
     position: relative;
+    display: grid;
+    gap: var(--space-md);
     min-width: 0;
-    padding-bottom: var(--space-xl);
   }
 
   & .console-main {
@@ -257,7 +260,7 @@
     width: min(100%, 540px);
     margin-left: auto;
     padding: var(--space-xl);
-    animation: frosted-acrylic-rise var(--motion-slow) var(--motion-ease) 240ms both;
+    animation: frosted-acrylic-rise var(--motion-base) var(--motion-ease) 100ms both;
   }
 
   & .console-head {
@@ -426,22 +429,21 @@
     font: var(--type-caption-weight) var(--type-caption-size) / 1.3 var(--type-caption-font);
   }
 
-  /* 前方错位悬浮读数切面 */
+  /* 前方错位悬浮读数切面：靠左错位独立落位，透出底层光球且零遮挡 */
   & .console-readout {
-    position: absolute;
-    bottom: 0;
-    left: 0;
+    position: relative;
     z-index: 2;
     display: grid;
     gap: var(--space-sm);
-    width: min(68%, 296px);
+    width: min(82%, 340px);
+    justify-self: start;
     padding: var(--space-lg);
     background: var(--color-surface);
     border: var(--border-width) solid var(--color-glass-edge);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-float);
     backdrop-filter: var(--effect-surface);
-    animation: frosted-acrylic-rise var(--motion-slow) var(--motion-ease) 380ms both;
+    animation: frosted-acrylic-rise var(--motion-base) var(--motion-ease) 160ms both;
   }
 
   & .readout-top {
@@ -641,18 +643,19 @@
 
   & .specimen-stack {
     position: relative;
-    width: min(100%, 420px);
-    height: 320px;
+    width: min(100%, 440px);
+    height: 364px;
   }
 
   & .specimen-slice {
     position: absolute;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    width: 78%;
-    height: 196px;
-    padding: var(--space-lg);
+    justify-content: flex-start;
+    gap: var(--space-xs);
+    width: 82%;
+    height: 184px;
+    padding: var(--space-md) var(--space-lg);
     text-align: left;
     border: var(--border-width) solid var(--color-glass-edge);
     border-radius: var(--radius-card);
@@ -672,16 +675,16 @@
   }
 
   & .specimen-slice--2 {
-    top: 56px;
-    left: 11%;
+    top: 84px;
+    left: 9%;
     z-index: 2;
     background: var(--color-surface);
     backdrop-filter: blur(20px) saturate(170%);
   }
 
   & .specimen-slice--3 {
-    top: 112px;
-    left: 22%;
+    top: 168px;
+    left: 18%;
     z-index: 3;
     background: var(--color-surface);
     backdrop-filter: blur(32px) saturate(195%);
@@ -831,6 +834,8 @@
   & .footer-links a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     color: var(--color-text-muted);
     transition: color var(--motion-fast) var(--motion-ease);
@@ -876,9 +881,7 @@
     }
 
     & .console-readout {
-      position: static;
       width: 100%;
-      margin-top: var(--space-md);
     }
 
     & .preset-grid {
@@ -891,23 +894,23 @@
     }
 
     & .specimen-stack {
-      height: 280px;
+      height: 328px;
     }
 
     & .specimen-slice {
-      width: 84%;
+      width: 88%;
       height: 164px;
       padding: var(--space-md);
     }
 
     & .specimen-slice--2 {
-      top: 48px;
-      left: 8%;
+      top: 78px;
+      left: 6%;
     }
 
     & .specimen-slice--3 {
-      top: 96px;
-      left: 16%;
+      top: 156px;
+      left: 12%;
     }
 
     & .invite-form {

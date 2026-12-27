@@ -35,14 +35,14 @@ color:
   signal-glow: 'rgb(92 230 53 / 0.22)'
   chassis-shadow: '#040605'
 font:
-  display: "'Anton', 'Archivo Variable', 'Noto Sans SC Variable', sans-serif"
+  display: "'Big Shoulders Display Variable', 'Noto Sans SC Variable', sans-serif"
   body: "'Space Grotesk Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
   label: "'IBM Plex Mono', 'Noto Sans SC Variable', monospace"
 type:
-  display: { font: display, size: 76px, weight: 400, line: 0.96, tracking: '0.01em' }
-  h1: { font: display, size: 44px, weight: 400, line: 1.04, tracking: '0.01em' }
-  h2: { font: display, size: 30px, weight: 400, line: 1.12, tracking: '0.01em' }
-  h3: { font: body, size: 19px, weight: 700, line: 1.28 }
+  display: { font: display, size: 78px, weight: 800, line: 0.96, tracking: '0.02em' }
+  h1: { font: display, size: 46px, weight: 800, line: 1.06, tracking: '0.01em' }
+  h2: { font: display, size: 30px, weight: 700, line: 1.16, tracking: '0.01em' }
+  h3: { font: body, size: 19px, weight: 600, line: 1.3 }
   lede: { font: body, size: 17px, weight: 400, line: 1.6 }
   body: { font: body, size: 15px, weight: 400, line: 1.65 }
   caption: { font: body, size: 13px, weight: 400, line: 1.5 }
@@ -144,7 +144,7 @@ Acronym 机能织带、Nike ACG 暗夜野训装备与客制化掌上黑盒合成
 
 采用「超压缩无衬线海报字 + 现代几何无衬线 + 等宽洗水标」三段式体系：
 
-- **展示字 (`font.display`)**：`Anton` 为首，配 `Archivo Variable` 与 `Noto Sans SC Variable`。`display` 字号 `76px / line 0.96`，自带潮牌海报与鞋盒侧标般的挤压冲击力。
+- **展示字 (`font.display`)**：`Big Shoulders Display Variable`（100–900 可变窄黑体）配 `Noto Sans SC Variable`，`display` 与 `h1` 均使用 `800` 重字重、`h2` 使用 `700` 字重，保证英文高压缩海报冲击力与中文标题粗黑层级同步成立（不再出现单字重拉丁字拖累中文变细的问题）。
 - **正文字 (`font.body`)**：`Space Grotesk Variable` 配 `Noto Sans SC Variable`，`15px / line 1.65`，兼顾数字机能感与长句清晰度。
 - **标尺与洗水标 (`font.label`)**：`IBM Plex Mono`（`700` 字重，`tracking 0.08em–0.18em`），所有编号、材质克重、防水等级与条码均使用等宽大写排版，并启用 `font-variant-numeric: tabular-nums`。
 - **禁用字体**：衬线体、手写花体、圆润卡通字体。

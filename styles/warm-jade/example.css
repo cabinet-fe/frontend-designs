@@ -139,7 +139,7 @@
   /* Hero：左侧静谧器物排版 + 右侧纯 CSS 光学透玉标本鉴赏台 */
   & .hero {
     display: grid;
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: 5.5fr 6.5fr;
     gap: var(--space-2xl);
     align-items: center;
     padding-block: var(--space-2xl) var(--section);
@@ -154,27 +154,27 @@
   }
 
   & .hero-copy > * {
-    animation: warm-jade-rise var(--motion-slow) var(--motion-ease) both;
+    animation: warm-jade-rise var(--motion-base) var(--motion-ease) both;
   }
 
   & .hero-copy > :nth-child(2) {
-    animation-delay: 80ms;
+    animation-delay: 40ms;
   }
 
   & .hero-copy > :nth-child(3) {
-    animation-delay: 160ms;
+    animation-delay: 80ms;
   }
 
   & .hero-copy > :nth-child(4) {
-    animation-delay: 240ms;
+    animation-delay: 120ms;
   }
 
   & .hero-copy > :nth-child(5) {
-    animation-delay: 320ms;
+    animation-delay: 160ms;
   }
 
   & .hero h1 {
-    font: var(--type-display-weight) clamp(2.35rem, 4.4vw, var(--type-display-size)) / var(--type-display-line) var(--type-display-font);
+    font: var(--type-display-weight) clamp(2.1rem, 3.6vw, 3.25rem) / var(--type-display-line) var(--type-display-font);
     letter-spacing: var(--type-display-tracking);
   }
 
@@ -269,7 +269,7 @@
     background: linear-gradient(160deg, var(--color-surface) 0%, var(--color-surface-muted) 100%);
     border: var(--border-width) solid var(--color-border);
     box-shadow: var(--shadow-card), var(--shadow-ring);
-    animation: warm-jade-rise var(--motion-slow) var(--motion-ease) 140ms both;
+    animation: warm-jade-rise var(--motion-base) var(--motion-ease) 80ms both;
   }
 
   & .specimen-frame-gold {
@@ -644,13 +644,41 @@
   /* 01 选料：斜向手电打光透玉切面 */
   & .craft-plate.is-light .craft-plate-inner {
     background:
-      radial-gradient(62% 78% at 68% 42%, color-mix(in srgb, var(--color-accent-soft) 92%, transparent) 0%, color-mix(in srgb, var(--color-jade-mutton) 80%, transparent) 44%, var(--color-surface-strong) 100%);
+      radial-gradient(64% 82% at 62% 46%, color-mix(in srgb, var(--color-accent-soft) 96%, transparent) 0%, color-mix(in srgb, var(--color-primary-soft) 72%, var(--color-jade-mutton)) 48%, color-mix(in srgb, var(--color-jade-spinach) 24%, var(--color-surface-strong)) 100%);
+  }
+
+  & .plate-stone {
+    position: relative;
+    width: 176px;
+    height: 112px;
+    border-radius: 56% 44% 50% 50% / 58% 46% 54% 42%;
+    background:
+      radial-gradient(48% 42% at 60% 44%, color-mix(in srgb, var(--color-surface) 92%, transparent) 0%, color-mix(in srgb, var(--color-accent-soft) 78%, transparent) 46%, color-mix(in srgb, var(--color-jade-spinach) 52%, var(--color-jade-mutton)) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-jade-gold) 70%, transparent);
+    box-shadow:
+      0 14px 32px -12px color-mix(in srgb, var(--color-primary) 34%, transparent),
+      inset 0 2px 10px color-mix(in srgb, var(--color-surface) 85%, transparent),
+      inset -12px -10px 24px color-mix(in srgb, var(--color-jade-spinach) 26%, transparent);
   }
 
   & .plate-beam {
     position: absolute;
     inset: 0;
-    background: linear-gradient(125deg, transparent 22%, color-mix(in srgb, var(--color-surface) 60%, transparent) 48%, transparent 74%);
+    background: linear-gradient(125deg, transparent 18%, color-mix(in srgb, var(--color-surface) 64%, transparent) 48%, transparent 72%);
+    pointer-events: none;
+  }
+
+  & .plate-callout {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-lg);
+    padding: 3px 10px;
+    border-radius: var(--radius-control);
+    border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    color: var(--color-text-muted);
+    font: var(--type-label-caps-weight) 11px / 1.2 var(--font-label);
+    letter-spacing: 0.08em;
   }
 
   & .plate-ruler {
@@ -658,13 +686,22 @@
     bottom: var(--space-md);
     left: var(--space-lg);
     right: var(--space-lg);
-    height: 12px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 14px;
+    color: var(--color-text-muted);
+    font: var(--type-caption-weight) 11px / 1 var(--font-label);
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 34%, transparent);
     background-image: repeating-linear-gradient(
       90deg,
-      color-mix(in srgb, var(--color-text) 32%, transparent) 0 1px,
+      color-mix(in srgb, var(--color-text) 36%, transparent) 0 1px,
       transparent 1px 16px
     );
+    background-size: 100% 10px;
+    background-position: bottom;
+    background-repeat: no-repeat;
   }
 
   /* 02 开料：好肉 1:3 比例方寸规制线 */

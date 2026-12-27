@@ -75,7 +75,7 @@ shadow:
   float: '0 22px 44px -18px rgba(30, 25, 20, 0.30)'
 control:
   height: 44px
-  height-sm: 40px
+  height-sm: 44px
   padding-x: 22px
   press: scale(0.98)
   focus-width: 2px

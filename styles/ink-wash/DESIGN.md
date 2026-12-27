@@ -45,9 +45,9 @@ color:
   paper-sheen: 'rgb(250 251 249 / 0.84)'
   seal-ring: 'rgb(250 251 249 / 0.85)'
 font:
-  display: "'Noto Serif SC Variable', 'Shippori Mincho B1', 'Cormorant Garamond Variable', serif"
-  body: "'Noto Serif SC Variable', 'Cormorant Garamond Variable', 'Songti SC', serif"
-  label: "'Noto Serif SC Variable', 'Cormorant Garamond Variable', serif"
+  display: "'Noto Serif SC Variable', 'Songti SC', serif"
+  body: "'Noto Serif SC Variable', 'Songti SC', serif"
+  label: "'Noto Serif SC Variable', 'Songti SC', serif"
   seal: "'Ma Shan Zheng', 'Noto Serif SC Variable', serif"
 type:
   display: { font: display, size: 60px, weight: 600, line: 1.25, tracking: 0.06em }
@@ -170,8 +170,8 @@ motion:
 
 告别连绵草书做界面主标题带来的杂乱感，确立**高雅宋明体主导、拉丁人文衬线辅佐、行楷仅守印章单字**的三层体系。
 
-- **标题：`font.display`**。`Noto Serif SC Variable` 为先，辅以 `Shippori Mincho B1`（处理特定繁体异体及数字符号韵味）与 `Cormorant Garamond Variable`（处理西文衬线字偶）。主标题 `display` 为 `60px / weight 600 / line 1.25 / tracking 0.06em`，`h1` `40px / 1.3`，`h2` `28px / 1.38`，`h3` `20px / 1.45`。字骨挺拔，横细竖粗，自带宋版雕版印刷的端严气度。
-- **正文：`font.body`**。`Noto Serif SC Variable` 配 `Cormorant Garamond Variable`，字号 `16px`，行高 `1.85`，导语 `18px / 1.8`，图注 `14px / 1.7`。正文行宽控制在 `34–38` 个汉字以内。
+- **标题：`font.display`**。`Noto Serif SC Variable` 贯穿宋版刻本标题。主标题 `display` 为 `60px / weight 600 / line 1.25 / tracking 0.06em`，`h1` `40px / 1.3`，`h2` `28px / 1.38`，`h3` `20px / 1.45`。字骨挺拔，横细竖粗，自带宋版雕版印刷的端严气度。
+- **正文：`font.body`**。`Noto Serif SC Variable`，字号 `16px`，行高 `1.85`，导语 `18px / 1.8`，图注 `14px / 1.7`。正文行宽控制在 `34–38` 个汉字以内。
 - **标签与眉标：`font.label`**。`13px / weight 500 / line 1.3 / tracking 0.08em`；眉标 `label-caps` 收紧到 `12px / 0.16em`，拉出金石题跋般的呼吸感。
 - **印章专用字：`font.seal`**。`Ma Shan Zheng`（`400`）严格限定用于朱砂印章内的单双字或宣纸墨晕深处极低透明度的单字水印，绝不用于按钮、导航或正文标题。
 - **排式切换**：诗笺支持横排书版与竖排行款（`writing-mode: vertical-rl`）交互切换；竖排仅用于短诗正文与竖排题签，长段散记始终保持横排。

@@ -37,7 +37,7 @@ color:
 font:
   display: "'Oxanium Variable', 'Chakra Petch', 'Noto Sans SC Variable', sans-serif"
   body: "'Chakra Petch', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
-  label: "'JetBrains Mono Variable', 'Share Tech Mono', 'Noto Sans SC Variable', monospace"
+  label: "'JetBrains Mono Variable', 'Noto Sans SC Variable', monospace"
 type:
   display: { font: display, size: 66px, weight: 700, line: 1.04, tracking: '-0.02em' }
   h1: { font: display, size: 42px, weight: 700, line: 1.12, tracking: '-0.015em' }
@@ -140,7 +140,7 @@ motion:
 
 - **展示字 (`font.display`)**：`Oxanium Variable`（带科幻切角骨架）配 `Chakra Petch` 与 `Noto Sans SC Variable`。`66px` Display 具强硬件 HUD 辨识度。
 - **正文字 (`font.body`)**：`Chakra Petch`（`500` 中等字重，棱角切面）配 `Noto Sans SC Variable`，`15px / line 1.65`。
-- **终端等宽字 (`font.label`)**：`JetBrains Mono Variable` 配 `Share Tech Mono`，用于 IP/端口、十六进制指令与时间码，启用 `font-variant-numeric: tabular-nums`。
+- **终端等宽字 (`font.label`)**：`JetBrains Mono Variable` 配 `Noto Sans SC Variable`，用于 IP/端口、十六进制指令与时间码，启用 `font-variant-numeric: tabular-nums`。
 - **禁用字体**：衬线体、手写体、软绵圆体。
 
 ## 4. 组件规范

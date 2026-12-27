@@ -37,7 +37,7 @@ color:
 font:
   display: "'Oswald Variable', 'Noto Sans SC Variable', sans-serif"
   body: "'Barlow', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
-  label: "'IBM Plex Mono', 'Share Tech Mono', 'Noto Sans SC Variable', monospace"
+  label: "'IBM Plex Mono', 'Noto Sans SC Variable', monospace"
 type:
   display: { font: display, size: 72px, weight: 700, line: 0.98, tracking: '0.03em' }
   h1: { font: display, size: 44px, weight: 700, line: 1.08, tracking: '0.02em' }
@@ -162,7 +162,7 @@ motion:
   - `h3`: `20px / 1.3 / weight 600`
 - **正文与参数说明 `font.body`**：`'Barlow', 'Noto Sans SC Variable', 'PingFang SC', sans-serif`。工程感十足的无衬线体，克制而中性，数字统一开启 `font-variant-numeric: tabular-nums`。
   - `lede`: `17px / 1.62`，`body`: `15px / 1.68`，`caption`: `13px / 1.55`
-- **遥测与标签 `font.label`**：`'IBM Plex Mono', 'Share Tech Mono', 'Noto Sans SC Variable', monospace`。所有硬件代号、频率读数、控制台日志流、表格头与控件标签均使用等宽字。
+- **遥测与标签 `font.label`**：`'IBM Plex Mono', 'Noto Sans SC Variable', monospace`。所有硬件代号、频率读数、控制台日志流、表格头与控件标签均使用等宽字。
   - `label`: `12px / 1.2 / weight 500 / tracking 0.08em`
   - `label-caps`: `11px / 1.2 / weight 500 / tracking 0.16em`
 

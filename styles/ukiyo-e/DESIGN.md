@@ -40,9 +40,9 @@ color:
   wisteria: '#8E7CA8'
   sumi-wash: '#3D352C'
 font:
-  display: "'Shippori Mincho B1', 'Noto Serif SC Variable', serif"
+  display: "'Noto Serif SC Variable', 'Songti SC', serif"
   body: "'EB Garamond Variable', 'Noto Serif SC Variable', 'Songti SC', serif"
-  label: "'Kaisei Decol', 'Noto Serif SC Variable', serif"
+  label: "'Spectral', 'Noto Serif SC Variable', serif"
 type:
   display: { font: display, size: 64px, weight: 800, line: 1.15, tracking: 0.02em }
   h1: { font: display, size: 40px, weight: 800, line: 1.25, tracking: 0.02em }
@@ -78,7 +78,7 @@ shadow:
   control-active: 'none'
 control:
   height: 48px
-  height-sm: 40px
+  height-sm: 44px
   padding-x: 20px
   press: translate(2px, 2px)
   focus-width: 2px
@@ -172,9 +172,9 @@ motion:
 
 三套刻本衬线字族各司其职，全部自托管导入：
 
-- **展示与标题 `font.display`**：`'Shippori Mincho B1', 'Noto Serif SC Variable', serif`。Shippori Mincho B1 以 700/800 字重接管数字、拉丁字母与日文汉字，中文由 Noto Serif SC Variable 承接，保持刀刻明朝体的锐利起落。`display` 为 `64px / 1.15 / 800`（窄屏随 `clamp` 缩放），`h1` 为 `40px / 1.25 / 800`，`h2` 为 `28px / 1.3 / 700`，`h3` 为 `20px / 1.4 / 700`。
+- **展示与标题 `font.display`**：`'Noto Serif SC Variable', 'Songti SC', serif`。以 700/800 重字重思源宋体承担中文与西文主标题，保持木版刻本的锐利刀锋与简体字形一致性（避免日文字库缺简体字导致的混排断层）。`display` 为 `64px / 1.15 / 800`（窄屏随 `clamp` 缩放），`h1` 为 `40px / 1.25 / 800`，`h2` 为 `28px / 1.3 / 700`，`h3` 为 `20px / 1.4 / 700`。
 - **正文 `font.body`**：`'EB Garamond Variable', 'Noto Serif SC Variable', 'Songti SC', serif`。`lede` 18px / 1.7，`body` 16px / 1.75，`caption` 14px / 1.6。典雅古典的衬线数字与汉字共同构成长文阅读节奏。
-- **标签与数据 `font.label`**：`'Kaisei Decol', 'Noto Serif SC Variable', serif`。Kaisei Decol 的微圆角笔锋赋予价目、标签、按钮独特的明治印本辨识度。`label` 为 `13px / 1.2 / 700 / 0.06em`，`label-caps` 为 `12px / 1.2 / 700 / 0.14em`。价目与统计数值必须开启 `font-variant-numeric: tabular-nums`。
+- **标签与数据 `font.label`**：`'Spectral', 'Noto Serif SC Variable', serif`。Spectral 700 负责拉丁品名、罗马音与价目数字，简体中文由思源宋体 700 承接，保证粗细与字形统一。`label` 为 `13px / 1.2 / 700 / 0.06em`，`label-caps` 为 `12px / 1.2 / 700 / 0.14em`。价目与统计数值必须开启 `font-variant-numeric: tabular-nums`。
 - **竖排特权**：仅用于海报竖排短册题签、区块序签与朱赤落款印（`writing-mode: vertical-rl`），正文与表单永远横排。
 
 ## 4. 布局与空间

@@ -1114,6 +1114,12 @@
       align-items: stretch;
     }
 
+    & .checker-band {
+      flex: none;
+      width: 100%;
+      height: 24px;
+    }
+
     & .checker-code {
       padding: 4px var(--space-xs);
       text-align: center;

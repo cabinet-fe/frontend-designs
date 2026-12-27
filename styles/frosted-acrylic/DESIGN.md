@@ -36,7 +36,7 @@ color:
   inverse: '#16212B'
   on-inverse: '#F2F6FA'
 font:
-  display: "'Outfit Variable', 'Plus Jakarta Sans Variable', 'Noto Sans SC Variable', sans-serif"
+  display: "'Outfit Variable', 'Noto Sans SC Variable', sans-serif"
   body: "'Geist Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif"
   label: "'Geist Mono Variable', 'Noto Sans SC Variable', monospace"
 type:
@@ -72,7 +72,7 @@ shadow:
   float: 'inset 0 1px 0 rgb(255 255 255 / 0.96), inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 28px 56px -24px rgb(22 33 43 / 0.22)'
 control:
   height: 48px
-  height-sm: 40px
+  height-sm: 44px
   padding-x: 22px
   press: translateY(1px)
   focus-width: 2px
@@ -160,7 +160,7 @@ motion:
 
 几何精密与工业工程感并重，三种字体各司其职：
 
-- **展示与标题：`font.display`**。`Outfit Variable` 与 `Plus Jakarta Sans Variable` 搭配 `Noto Sans SC Variable`。`display` 达到 `64px / 1.08 / -0.03em`（小屏用 `clamp` 平滑缩放），`h1` `40px`、`h2` `28px`、`h3` `20px`，统一采用 `500` 中等字重，靠紧凑负字距和比例形成纪念碑式的清晰层级，绝不堆砌粗黑字重。
+- **展示与标题：`font.display`**。`Outfit Variable` 搭配 `Noto Sans SC Variable`。`display` 达到 `64px / 1.08 / -0.03em`（小屏用 `clamp` 平滑缩放），`h1` `40px`、`h2` `28px`、`h3` `20px`，统一采用 `500` 中等字重，靠紧凑负字距和比例形成纪念碑式的清晰层级，绝不堆砌粗黑字重。
 - **正文：`font.body`**。`Geist Variable` 搭配 `Noto Sans SC Variable`，`lede` `18px / 1.65`、`body` `16px / 1.68`、`caption` `14px / 1.55`，行宽控制在 52–65 字符以内。
 - **仪表读数与标签：`font.label`**。`Geist Mono Variable` 负责所有标签、眉标、按钮文案与控制台仪表标识。`label` `12px / 500 / 0.06em`，`label-caps` `11px / 500 / 0.14em`。所有流明、开尔文色温与层片编号启用 `font-variant-numeric: tabular-nums`。
 

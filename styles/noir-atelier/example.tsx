@@ -76,7 +76,7 @@ export default function Example() {
             <p className="index">Studio · 自二〇一八</p>
             <h1>少做一点，做准一点。</h1>
             <p className="t-lede">静物工作室是一家三人的独立设计工作室。我们做品牌、界面与印刷品，每季只接两个项目。</p>
-            <Button href="#works" variant="ghost">
+            <Button href="#works" variant="secondary">
               查看作品
             </Button>
           </div>

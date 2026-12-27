@@ -111,9 +111,10 @@
   }
 
   & .brand-stamp {
+    flex: none;
     display: inline-grid;
     place-items: center;
-    min-width: 44px;
+    min-width: 56px;
     height: 32px;
     padding-inline: var(--space-sm);
     background: var(--color-primary);
@@ -122,6 +123,7 @@
     font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
     letter-spacing: var(--type-label-tracking);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   & .brand-titles {
@@ -875,6 +877,24 @@
 
     & .filmstrip-fps {
       display: none;
+    }
+
+    & .masthead-nav {
+      gap: var(--space-sm);
+    }
+
+    & .brand {
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    & .brand-zh {
+      display: none;
+    }
+
+    & .brand-en {
+      font-size: 16px;
+      white-space: nowrap;
     }
 
     & .darkroom-screen {
