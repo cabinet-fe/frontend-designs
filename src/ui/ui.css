@@ -274,12 +274,14 @@
   background: var(--color-on-primary);
 }
 
-/* 开关 */
+/* 开关：视觉轨道 48×28 居中在 48×44 触控区内 */
 .ui-switch {
   position: relative;
   display: inline-flex;
+  align-items: center;
+  flex: none;
   width: 48px;
-  height: 28px;
+  height: 44px;
   cursor: pointer;
 }
 
@@ -292,7 +294,7 @@
 
 .ui-switch-track {
   position: absolute;
-  inset: 0;
+  inset: 8px 0;
   border-radius: var(--radius-control);
   background: var(--color-surface-strong);
 }
@@ -548,13 +550,20 @@
 }
 
 .ui-tabs button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   margin-bottom: calc(var(--border-width) * -1);
-  padding: 10px 0;
+  padding: 10px 4px;
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
   color: var(--color-text-muted);
   font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -571,12 +580,15 @@
 }
 
 .ui-menu-trigger {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-md);
   border-radius: var(--radius-control);
+  white-space: nowrap;
 }
 
 .ui-menu-trigger svg {

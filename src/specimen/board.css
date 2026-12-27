@@ -46,6 +46,8 @@
 }
 
 .board-head b {
+  flex: none;
+  white-space: nowrap;
   font: var(--type-label-weight) var(--type-label-size) / 1 var(--type-label-font);
 }
 
