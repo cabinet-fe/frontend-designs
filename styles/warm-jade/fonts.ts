@@ -1,4 +1,4 @@
-// 温润玉石用到的字体包，自托管，不依赖字体 CDN
+// 青瓷古玉用到的字体包，自托管，不依赖字体 CDN
 import '@fontsource-variable/cormorant-garamond'
 import '@fontsource-variable/cormorant-garamond/wght-italic.css'
 import '@fontsource-variable/lora'

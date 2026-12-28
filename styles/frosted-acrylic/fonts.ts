@@ -1,4 +1,4 @@
-// 磨砂亚克力用到的自托管字体包，不依赖外部 CDN
+// 光学磨砂用到的自托管字体包，不依赖外部 CDN
 import '@fontsource-variable/outfit'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'

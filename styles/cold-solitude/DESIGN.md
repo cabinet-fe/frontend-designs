@@ -1,6 +1,6 @@
 ---
-name: 清冷疏离
-en: Cold Solitude
+name: 清水展馆
+en: Concrete Gallery
 summary: 冬雾降临海岸美术馆，混凝土墙面只余光缝、细线与静默回声。
 theme: light
 order: 4
@@ -86,7 +86,7 @@ motion:
   ease: cubic-bezier(0.45, 0, 0.25, 1)
 ---
 
-# 清冷疏离 · Cold Solitude
+# 清水展馆 · Concrete Gallery
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下文说明这套北欧独立美术馆图录与建筑光影系统的设计准则。
 

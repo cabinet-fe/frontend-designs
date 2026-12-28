@@ -1,4 +1,4 @@
-// 怀旧老电影（Criterion 出版物与 35mm 柯达暗房美学）自托管字体，不依赖外链 CDN
+// 银盐胶片（Criterion 出版物与 35mm 柯达暗房美学）自托管字体，不依赖外链 CDN
 import '@fontsource-variable/bodoni-moda'
 import '@fontsource-variable/bodoni-moda/wght-italic.css'
 import '@fontsource/instrument-serif/400.css'

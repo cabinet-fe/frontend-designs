@@ -1,5 +1,5 @@
 ---
-name: 宽幕夜映
+name: 宽幕影院
 en: Cinema Scope
 summary: 放映厅深黑为幕、钨丝炽橙与变形镜冰青分光，高对比银幕衬线与 2.39:1 宽幅画框构成的当代影院美学。
 theme: dark
@@ -88,7 +88,7 @@ motion:
   ease: cubic-bezier(0.22, 1, 0.36, 1)
 ---
 
-# 宽幕夜映 · Cinema Scope
+# 宽幕影院 · Cinema Scope
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明这套当代 70mm 影院与宽银幕界面的建立方式。
 

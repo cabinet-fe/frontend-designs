@@ -1,4 +1,4 @@
-// 末日废土用到的自托管字体包（Oswald Variable / Barlow / IBM Plex Mono / Noto Sans SC Variable）
+// 粗野工业用到的自托管字体包（Oswald Variable / Barlow / IBM Plex Mono / Noto Sans SC Variable）
 import '@fontsource-variable/oswald'
 import '@fontsource/barlow/400.css'
 import '@fontsource/barlow/500.css'

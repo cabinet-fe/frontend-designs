@@ -1,6 +1,6 @@
 ---
-name: 末日废土
-en: Wasteland
+name: 粗野工业
+en: Brutalist Industrial
 summary: 冷铁灰黑与工业锈橙铸就的粗野荒原美学，不靠虚饰，一切只认可靠的参数。
 theme: dark
 order: 11
@@ -91,7 +91,7 @@ motion:
   ease: cubic-bezier(0.2, 0, 0, 1)
 ---
 
-# 末日废土 · Wasteland
+# 粗野工业 · Brutalist Industrial
 
 > 用法：front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。正文规范面向工业级界面重构，严禁偏离色板、字体阶梯与材质边界。
 

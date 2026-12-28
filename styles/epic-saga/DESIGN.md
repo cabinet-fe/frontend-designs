@@ -1,6 +1,6 @@
 ---
-name: 史诗
-en: Epic Saga
+name: 黑曜史诗
+en: Obsidian Epic
 summary: 黑曜铁石穹下的熔金日蚀、战旗绯红与巨型镌刻衬线构成电影级宏大史诗。
 theme: dark
 order: 6
@@ -90,7 +90,7 @@ motion:
   ease: cubic-bezier(0.28, 0, 0.12, 1)
 ---
 
-# 史诗 · Epic Saga
+# 黑曜史诗 · Obsidian Epic
 
 > 用法：front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面说明电影级宏大史诗美学的苍穹构图、色板与礼制排印规范。
 

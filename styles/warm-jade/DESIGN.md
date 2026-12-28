@@ -1,6 +1,6 @@
 ---
-name: 温润玉石
-en: Warm Jade
+name: 青瓷古玉
+en: Celadon Jade
 summary: 一块握久了的玉。不凉，不亮，光被吃进去再温和透出来。
 theme: light
 order: 15
@@ -89,7 +89,7 @@ motion:
   ease: cubic-bezier(0.22, 0.61, 0.36, 1)
 ---
 
-# 温润玉石 · Warm Jade
+# 青瓷古玉 · Celadon Jade
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下文规则与 token 共同定义「不亮、不凉、光被吃进去再温和透出来」的东方器物志体系。
 

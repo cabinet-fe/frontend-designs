@@ -1,6 +1,6 @@
 ---
-name: 硬件面板
-en: Hardware Tactile
+name: 实体仪控
+en: Tactile Hardware
 summary: 浅暖灰磨砂塑壳、微凹陷按键与实体开关手感，信号橙点亮的工业操控面板。
 theme: light
 order: 22
@@ -87,7 +87,7 @@ effect:
   grain: 0.05
 ---
 
-# 硬件面板 · Hardware Tactile
+# 实体仪控 · Tactile Hardware
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
 

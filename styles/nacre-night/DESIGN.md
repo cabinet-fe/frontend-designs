@@ -1,6 +1,6 @@
 ---
-name: "螺钿夜色"
-en: "Nacre Night"
+name: "螺钿漆艺"
+en: "Nacre Lacquer"
 summary: "乌紫漆面上嵌入青贝与碎金，竖排宋体沿器物边缘展开，移光时才显出虹彩。"
 theme: dark
 order: 27
@@ -67,7 +67,7 @@ motion: { fast: 180ms, base: 420ms, slow: 820ms, ease: 'cubic-bezier(.25,.7,.2,1
 effect: { grain: 0.045 }
 ---
 
-# 螺钿夜色 · Nacre Night
+# 螺钿漆艺 · Nacre Lacquer
 
 ## 1. 氛围与气质
 

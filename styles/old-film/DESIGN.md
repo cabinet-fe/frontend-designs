@@ -1,6 +1,6 @@
 ---
-name: 怀旧老电影
-en: Old Film
+name: 银盐胶片
+en: Silver Halide
 summary: 银盐相纸与 35mm 柯达暗红，Criterion 出版物秩序里的胶片修复美学。
 theme: light
 order: 7
@@ -91,7 +91,7 @@ motion:
   ease: cubic-bezier(0.32, 0.08, 0.24, 1)
 ---
 
-# 怀旧老电影 · Old Film
+# 银盐胶片 · Silver Halide
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。正文九节说明色彩、排印、版式与质感准则，供实现与审查对照。
 

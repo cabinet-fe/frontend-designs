@@ -1,6 +1,6 @@
 ---
-name: 未来科幻
-en: Future Sci-Fi
+name: 全息终端
+en: Holographic HUD
 summary: 科幻电影全息投影与黑客渗透终端：深渊青黑、蓝绿体积光锥、3D 透视网与实时协议流。
 theme: dark
 order: 17
@@ -91,7 +91,7 @@ motion:
   ease: cubic-bezier(0.16, 1, 0.3, 1)
 ---
 
-# 未来科幻 · Future Sci-Fi
+# 全息终端 · Holographic HUD
 
 > 用法：front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面九节正文定义蓝绿全息投影与黑客渗透终端美学的视觉约束。
 

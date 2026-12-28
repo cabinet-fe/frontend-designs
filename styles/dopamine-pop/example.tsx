@@ -694,7 +694,7 @@ function Footer() {
           ))}
         </ul>
       </div>
-      <p className="colophon wrap">© 2026 PULSE · 热烈多巴胺（Dopamine Pop）</p>
+      <p className="colophon wrap">© 2026 PULSE · 当代波普（Contemporary Pop）</p>
     </footer>
   )
 }

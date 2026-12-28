@@ -1,6 +1,6 @@
 ---
-name: 磨砂亚克力
-en: Frosted Acrylic
+name: 光学磨砂
+en: Optical Acrylic
 summary: 光穿过冷雾光学亚克力，在层叠高光边缘间安静折射。
 theme: light
 order: 13
@@ -88,7 +88,7 @@ motion:
   drift: 26s
 ---
 
-# 磨砂亚克力 · Frosted Acrylic
+# 光学磨砂 · Optical Acrylic
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。正文说明每个 token 为什么存在、该怎么用，实现界面时需将 token 与规则一并遵循。
 

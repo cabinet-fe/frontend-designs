@@ -1,6 +1,6 @@
 ---
-name: 复古桌面
-en: Retro OS
+name: 单色视窗
+en: Monochrome OS
 summary: 冷灰窗口底、纯黑硬描边与点阵硬阴影，单色极客怀旧的早期桌面系统。
 theme: light
 order: 24
@@ -83,7 +83,7 @@ effect:
   grain: 0
 ---
 
-# 复古桌面 · Retro OS
+# 单色视窗 · Monochrome OS
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
 

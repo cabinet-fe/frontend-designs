@@ -1,5 +1,5 @@
 ---
-name: 新中式水墨
+name: 宣纸水墨
 en: Ink Wash
 summary: 玉版生宣留白，墨分五色晕染山水气脉，朱砂闲章仅寸方压角。
 theme: light
@@ -99,7 +99,7 @@ motion:
   ease: cubic-bezier(0.33, 0, 0.2, 1)
 ---
 
-# 新中式水墨 · Ink Wash
+# 宣纸水墨 · Ink Wash
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的正文说明每条设计原则如何落地。
 

@@ -1,6 +1,6 @@
 ---
-name: 深夜爵士
-en: Midnight Vinyl
+name: 模拟黑胶
+en: Analog Vinyl
 summary: 黑胶炭黑与胡桃木底上的暖钨丝琥珀光，深色里少有的松弛与温度。
 theme: dark
 order: 20
@@ -83,7 +83,7 @@ effect:
   grain: 0.08
 ---
 
-# 深夜爵士 · Midnight Vinyl
+# 模拟黑胶 · Analog Vinyl
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`）。下面的文字说明每个 token 为什么存在、该怎么用。交给代理实现界面时，token 和规则一起给。
 

@@ -1,6 +1,6 @@
 ---
-name: 热烈多巴胺
-en: Dopamine Pop
+name: 当代波普
+en: Contemporary Pop
 summary: 高饱和撞色、锐利墨线描边与实体偏移影，像一张会互动的当代平面海报。
 theme: light
 order: 5
@@ -88,7 +88,7 @@ motion:
   ease: cubic-bezier(0.34, 1.56, 0.64, 1)
 ---
 
-# 热烈多巴胺 · Dopamine Pop
+# 当代波普 · Contemporary Pop
 
 > 用法：上面的 front matter 是这套风格的全部 token，按「组-键」对应 CSS 变量（`color.primary` → `--color-primary`，`type.h1.size` → `--type-h1-size`）。下面的文字说明这套当代平面波普系统为什么成立、该怎么落地。
 
